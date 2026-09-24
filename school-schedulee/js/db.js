@@ -1,41 +1,47 @@
-// ==================== РАБОТА С FIRESTORE ====================
+// ==================== РАБОТА С FIRESTORE (мультишкольная версия) ====================
 
-// Загрузка всех данных при входе админа
+// --- Пути в Firestore ---
+function schoolRoot() {
+    return db.collection('schools').doc(currentSchoolId);
+}
+function settingsCol() {
+    return schoolRoot().collection('settings');
+}
+function scheduleCol() {
+    return schoolRoot().collection('schedule');
+}
+
+// --- Загрузка всех данных при входе админа (только чтение, без автосоздания) ---
 async function loadAllFromFirestore() {
     try {
-        // Настройки
-        const settingsDoc = await db.collection('settings').doc('main').get();
+        // settings/main — только читаем
+        const settingsDoc = await settingsCol().doc('main').get();
         if (settingsDoc.exists) {
             const data = settingsDoc.data();
             bellTimes = data.bellTimes || [...DEFAULT_BELL_TIMES];
             lessonsPerDay = data.lessonsPerDay || 7;
         } else {
+            // Нет документа — используем дефолты в памяти, НЕ пишем в базу
             bellTimes = [...DEFAULT_BELL_TIMES];
-            await db.collection('settings').doc('main').set({
-                bellTimes: bellTimes,
-                lessonsPerDay: lessonsPerDay
-            });
+            lessonsPerDay = 7;
         }
 
-        // Учителя
-        const teachersDoc = await db.collection('settings').doc('teachers').get();
+        // Учителя — только читаем
+        const teachersDoc = await settingsCol().doc('teachers').get();
         if (teachersDoc.exists) {
             teachersList = teachersDoc.data().list || [];
         } else {
             teachersList = [...DEFAULT_TEACHERS];
-            await db.collection('settings').doc('teachers').set({ list: teachersList });
         }
 
-        // Предметы
-        const subjectsDoc = await db.collection('settings').doc('subjects').get();
+        // Предметы — только читаем
+        const subjectsDoc = await settingsCol().doc('subjects').get();
         if (subjectsDoc.exists) {
             subjectsList = subjectsDoc.data().list || [];
         } else {
             subjectsList = [...DEFAULT_SUBJECTS];
-            await db.collection('settings').doc('subjects').set({ list: subjectsList });
         }
 
-        // Расписание на текущий день
         await loadScheduleForDay(currentDay);
     } catch (e) {
         console.error('Ошибка загрузки из Firestore:', e);
@@ -43,11 +49,10 @@ async function loadAllFromFirestore() {
     }
 }
 
-// Загрузка данных для гостя (только чтение, без записи дефолтов)
+// --- Загрузка данных для гостя (только чтение) ---
 async function loadPublicData() {
     try {
-        // Настройки
-        const settingsDoc = await db.collection('settings').doc('main').get();
+        const settingsDoc = await settingsCol().doc('main').get();
         if (settingsDoc.exists) {
             const data = settingsDoc.data();
             bellTimes = data.bellTimes || [...DEFAULT_BELL_TIMES];
@@ -57,27 +62,23 @@ async function loadPublicData() {
             lessonsPerDay = 7;
         }
 
-        // Учителя
-        const teachersDoc = await db.collection('settings').doc('teachers').get();
+        const teachersDoc = await settingsCol().doc('teachers').get();
         if (teachersDoc.exists) {
             teachersList = teachersDoc.data().list || [];
         } else {
             teachersList = [...DEFAULT_TEACHERS];
         }
 
-        // Предметы
-        const subjectsDoc = await db.collection('settings').doc('subjects').get();
+        const subjectsDoc = await settingsCol().doc('subjects').get();
         if (subjectsDoc.exists) {
             subjectsList = subjectsDoc.data().list || [];
         } else {
             subjectsList = [...DEFAULT_SUBJECTS];
         }
 
-        // Расписание на текущий день
         await loadScheduleForDay(currentDay);
     } catch (e) {
         console.error('Ошибка загрузки публичных данных:', e);
-        // Не показываем уведомление гостю, просто молча используем дефолты
         bellTimes = [...DEFAULT_BELL_TIMES];
         teachersList = [...DEFAULT_TEACHERS];
         subjectsList = [...DEFAULT_SUBJECTS];
@@ -85,12 +86,10 @@ async function loadPublicData() {
     }
 }
 
-// Загрузка расписания на конкретный день
+// --- Загрузка расписания на конкретный день ---
 async function loadScheduleForDay(day) {
     try {
-        const snapshot = await db.collection('schedule')
-            .where('day', '==', day)
-            .get();
+        const snapshot = await scheduleCol().where('day', '==', day).get();
         scheduleData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
     } catch (e) {
         console.error('Ошибка загрузки расписания:', e);
@@ -98,28 +97,28 @@ async function loadScheduleForDay(day) {
     }
 }
 
-// Сохранение настроек
+// --- Сохранение настроек ---
 async function saveSettingsToFirestore() {
-    await db.collection('settings').doc('main').set({
+    await settingsCol().doc('main').set({
         bellTimes: bellTimes,
         lessonsPerDay: lessonsPerDay
     });
 }
 
-// Сохранение учителей
+// --- Сохранение учителей ---
 async function saveTeachersToFirestore() {
-    await db.collection('settings').doc('teachers').set({ list: teachersList });
+    await settingsCol().doc('teachers').set({ list: teachersList });
 }
 
-// Сохранение предметов
+// --- Сохранение предметов ---
 async function saveSubjectsToFirestore() {
-    await db.collection('settings').doc('subjects').set({ list: subjectsList });
+    await settingsCol().doc('subjects').set({ list: subjectsList });
 }
 
-// Сохранение занятия
+// --- Сохранение занятия ---
 async function saveLessonToFirestore(lesson) {
     const docId = lesson.day + '_' + lesson.lesson + '_' + lesson.class;
-    await db.collection('schedule').doc(docId).set({
+    await scheduleCol().doc(docId).set({
         class: lesson.class,
         day: lesson.day,
         lesson: lesson.lesson,
@@ -130,8 +129,8 @@ async function saveLessonToFirestore(lesson) {
     });
 }
 
-// Удаление занятия
+// --- Удаление занятия ---
 async function deleteLessonFromFirestore(day, lesson, cls) {
     const docId = day + '_' + lesson + '_' + cls;
-    await db.collection('schedule').doc(docId).delete();
+    await scheduleCol().doc(docId).delete();
 }

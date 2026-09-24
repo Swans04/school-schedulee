@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Супер-админ — Школьное Расписание</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+    <header class="landing-header">
+        <a href="/" class="logo" style="text-decoration:none;">
+            <div class="logo-icon">Р</div>
+            <span>Школьное Расписание — Админ платформы</span>
+        </a>
+    </header>
+
+    <main class="superadmin-main">
+        <!-- Экран входа -->
+        <div id="saLogin" class="sa-card" style="display:none;">
+            <h1>Вход супер-администратора</h1>
+            <div class="register-field">
+                <label>Email</label>
+                <input type="email" id="saEmail" placeholder="admin@example.com" autocomplete="off">
+            </div>
+            <div class="register-field">
+                <label>Пароль</label>
+                <input type="password" id="saPassword" placeholder="Пароль">
+            </div>
+            <div class="register-error" id="saError" style="display:none;"></div>
+            <button class="btn btn-primary btn-block" onclick="saLogin()">Войти</button>
+        </div>
+
+        <!-- Панель -->
+        <div id="saPanel" style="display:none;">
+            <div class="sa-header">
+                <h1>Панель платформы</h1>
+                <button class="btn btn-secondary" onclick="saLogout()">Выйти</button>
+            </div>
+
+            <div class="sa-stats">
+                <div class="sa-stat">
+                    <span class="sa-stat-value" id="saCountPending">0</span>
+                    <span class="sa-stat-label">Заявок</span>
+                </div>
+                <div class="sa-stat">
+                    <span class="sa-stat-value" id="saCountActive">0</span>
+                    <span class="sa-stat-label">Активных школ</span>
+                </div>
+                <div class="sa-stat">
+                    <span class="sa-stat-value" id="saCountUsers">0</span>
+                    <span class="sa-stat-label">Пользователей</span>
+                </div>
+            </div>
+
+            <div class="sa-section">
+                <h2>Новые заявки</h2>
+                <div id="saPendingList" class="sa-list"></div>
+            </div>
+
+            <div class="sa-section">
+                <h2>Активные школы</h2>
+                <div id="saActiveList" class="sa-list"></div>
+            </div>
+
+            <div class="sa-section">
+                <h2>Отклонённые / заблокированные</h2>
+                <div id="saBlockedList" class="sa-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <script src="js/firebase-init.js?v=3"></script>
+    <script src="js/superadmin.js?v=3"></script>
+</body>
+</html>

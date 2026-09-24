@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Регистрация школы — Школьное Расписание</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+    <header class="landing-header">
+        <a href="/" class="logo" style="text-decoration:none;">
+            <div class="logo-icon">Р</div>
+            <span>Школьное Расписание</span>
+        </a>
+    </header>
+
+    <main class="register-main">
+        <div class="register-card">
+            <h1>Регистрация школы</h1>
+            <p class="register-sub">
+                Заполните заявку. После проверки администратором платформы
+                ваша школа появится на сайте, и вы сможете войти в панель управления.
+            </p>
+
+            <!-- Форма -->
+            <div id="registerForm">
+                <div class="register-field">
+                    <label>Название школы *</label>
+                    <input type="text" id="regName" placeholder="Школа №5" autocomplete="off">
+                </div>
+
+                <div class="register-field">
+                    <label>Город *</label>
+                    <input type="text" id="regCity" placeholder="Москва" autocomplete="off">
+                </div>
+
+                <div class="register-field">
+                    <label>Короткий ID школы *</label>
+                    <input type="text" id="regShortId" placeholder="school-5" autocomplete="off">
+                    <span class="register-hint">
+                        Латиница, цифры, дефис. Только строчные буквы. Например: <code>gimnazia-12</code>.<br>
+                        По этому ID будет адрес: <code>school-schedulee.web.app/<b id="regShortIdPreview">school-5</b></code>
+                    </span>
+                    <span class="register-error" id="errShortId"></span>
+                </div>
+
+                <div class="register-field">
+                    <label>Email администратора *</label>
+                    <input type="email" id="regEmail" placeholder="director@school5.ru" autocomplete="off">
+                    <span class="register-hint">
+                        На этот email вы будете входить в панель управления школой.
+                    </span>
+                </div>
+
+                <div class="register-field">
+                    <label>Пароль *</label>
+                    <input type="password" id="regPassword" placeholder="Минимум 6 символов" autocomplete="new-password">
+                </div>
+
+                <div class="register-field">
+                    <label>Пароль ещё раз *</label>
+                    <input type="password" id="regPassword2" placeholder="Повторите пароль" autocomplete="new-password">
+                </div>
+
+                <div class="register-error" id="regError" style="display:none;"></div>
+
+                <button class="btn btn-primary btn-block" onclick="submitRegister()" id="regSubmitBtn">
+                    Отправить заявку
+                </button>
+
+                <div class="register-footer">
+                    Уже зарегистрированы? <a href="/">Вернуться на главную</a>
+                </div>
+            </div>
+
+            <!-- Успех -->
+            <div id="registerSuccess" style="display:none;">
+                <div class="register-success">
+                    <h2>Заявка отправлена!</h2>
+                    <p>
+                        Администратор платформы проверит вашу заявку.
+                        Обычно это занимает несколько часов.
+                    </p>
+                    <p>
+                        После подтверждения вы сможете войти по адресу:
+                    </p>
+                    <p class="register-link">
+                        <a id="successLink" href="#">school-schedulee.web.app/school-5</a>
+                    </p>
+                    <a href="/" class="btn btn-secondary">На главную</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <script src="js/firebase-init.js?v=3"></script>
+    <script src="js/register.js?v=3"></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
 let currentUser = null;
+let currentSchoolId = null;   // определяется из URL; null = лендинг
 let currentDay = 0;
 let scheduleData = [];
 let bellTimes = [];

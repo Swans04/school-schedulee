@@ -1,10 +1,35 @@
 // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-document.addEventListener('DOMContentLoaded', () => {
+
+// Определяем ID школы из URL: /school-xxx → school-xxx, иначе null (лендинг)
+function detectSchoolId() {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    if (!path || path === 'index' || path === 'index.html' || path === 'migrate.html') {
+        return null;
+    }
+    const first = path.split('/')[0].replace(/\.html$/, '');
+    if (!first || first === 'register' || first === 'superadmin') return null;
+    return first;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    currentSchoolId = detectSchoolId();
+
+    // Если это лендинг или специальная страница — не запускаем приложение
+    if (!currentSchoolId) {
+        console.log('Лендинг');
+        return;
+    }
+
+    console.log('Школа:', currentSchoolId);
+
     initAdminSelects();
     initMobileClassSelect();
     initFilters();
     setupContextMenu();
     setupKeyboard();
+
+    await loadPublicData();
+    refreshUI();
 });
 
 function initAdminSelects() {

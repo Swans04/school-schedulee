@@ -1,11 +1,11 @@
 // ==================== ПОЛНЫЙ СБРОС ====================
 async function resetAllData() {
     if (!checkAdmin()) return;
-    if (!confirm('Сбросить всё расписание и настройки?')) return;
+    if (!confirm('Сбросить всё расписание и настройки этой школы?')) return;
     if (!confirm('Точно? Данные будут удалены безвозвратно.')) return;
 
     try {
-        const snapshot = await db.collection('schedule').get();
+        const snapshot = await scheduleCol().get();
         const batch = db.batch();
         snapshot.docs.forEach(doc => batch.delete(doc.ref));
         await batch.commit();

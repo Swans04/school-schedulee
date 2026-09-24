@@ -6,14 +6,15 @@ function exportData() {
         teachers: teachersList,
         subjects: subjectsList,
         lessonsPerDay: lessonsPerDay,
+        schoolId: currentSchoolId,
         exportedAt: new Date().toISOString(),
-        version: '2.0'
+        version: '3.0'
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'schedule_' + new Date().toISOString().split('T')[0] + '.json';
+    a.download = 'schedule_' + currentSchoolId + '_' + new Date().toISOString().split('T')[0] + '.json';
     a.click();
     URL.revokeObjectURL(url);
     showNotification('Данные экспортированы', 'success');
@@ -33,7 +34,6 @@ async function importData(input) {
                 return;
             }
 
-            // Загружаем настройки
             if (data.bellTimes) bellTimes = data.bellTimes;
             if (data.teachers) teachersList = data.teachers;
             if (data.subjects) subjectsList = data.subjects;
@@ -43,17 +43,17 @@ async function importData(input) {
             await saveTeachersToFirestore();
             await saveSubjectsToFirestore();
 
-            // Удаляем старое расписание
-            const snap = await db.collection('schedule').get();
+            // Удаляем старое расписание этой школы
+            const snap = await scheduleCol().get();
             const batch = db.batch();
             snap.docs.forEach(d => batch.delete(d.ref));
             await batch.commit();
 
-            // Загружаем новое
+            // Записываем новое
             const batch2 = db.batch();
             data.schedule.forEach(l => {
                 const docId = l.day + '_' + l.lesson + '_' + l.class;
-                batch2.set(db.collection('schedule').doc(docId), {
+                batch2.set(scheduleCol().doc(docId), {
                     class: l.class,
                     day: l.day,
                     lesson: l.lesson,
