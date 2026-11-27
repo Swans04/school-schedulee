@@ -20,6 +20,9 @@ firebase-debug.log
 firestore-debug.log
 ui-debug.log
 
+# Impeccable skill runtime
+.impeccable/
+
 # Secrets and local env
 .env
 .env.*
