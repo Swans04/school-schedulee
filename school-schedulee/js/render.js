@@ -19,7 +19,7 @@ async function selectDay(day) {
 // Превращает "Васильев Н.И. / Петрова М.С." в две строки
 function formatTeachers(str) {
     if (!str) return '';
-    return str.split('/').map(s => s.trim()).filter(Boolean).join('<br>');
+    return str.split('/').map(s => escapeHtml(s.trim())).filter(Boolean).join('<br>');
 }
 
 // Проверяет, входит ли учитель в список (даже если их несколько через /)
@@ -83,14 +83,14 @@ function renderMobileSchedule() {
         html += '<div class="mobile-lesson-card">';
         html +=   '<div class="mobile-lesson-head">';
         html +=     '<div class="mobile-lesson-num">' + (num + 1) + '</div>';
-        html +=     '<div class="mobile-lesson-time">' + time + '</div>';
+        html +=     '<div class="mobile-lesson-time">' + escapeHtml(time) + '</div>';
         html +=   '</div>';
         html +=   '<div class="mobile-lesson-body">';
         byLesson[num].forEach(l => {
             html += '<div class="mobile-lesson-item">';
-            html +=   '<div class="mobile-subject">' + l.subject + '</div>';
+            html +=   '<div class="mobile-subject">' + escapeHtml(l.subject) + '</div>';
             if (l.teacher) html += '<div class="mobile-teacher">' + formatTeachers(l.teacher) + '</div>';
-            if (l.room) html += '<div class="mobile-room">' + l.room + '</div>';
+            if (l.room) html += '<div class="mobile-room">' + escapeHtml(l.room) + '</div>';
             html += '</div>';
         });
         html +=   '</div>';
@@ -120,7 +120,7 @@ function renderSchedule() {
 
     classesToShow.forEach(cls => {
         const th = document.createElement('th');
-        th.innerHTML = '<div class="class-header"><span class="class-name">' + cls + '</span></div>';
+        th.innerHTML = '<div class="class-header"><span class="class-name">' + escapeHtml(cls) + '</span></div>';
         headerRow.appendChild(th);
     });
     thead.appendChild(headerRow);
@@ -131,7 +131,7 @@ function renderSchedule() {
 
         const numCell = document.createElement('td');
         const timeStr = bellTimes[lessonNum] || (DEFAULT_BELL_TIMES[lessonNum] || '');
-        numCell.innerHTML = '<div class="lesson-number-cell">' + (lessonNum + 1) + '</div><div class="lesson-time-cell">' + timeStr + '</div>';
+        numCell.innerHTML = '<div class="lesson-number-cell">' + (lessonNum + 1) + '</div><div class="lesson-time-cell">' + escapeHtml(timeStr) + '</div>';
         row.appendChild(numCell);
 
         classesToShow.forEach(cls => {
@@ -154,9 +154,9 @@ function renderSchedule() {
                         ? '<div class="lesson-teacher">' + formatTeachers(l.teacher) + '</div>'
                         : '';
                     const roomHtml = l.room
-                        ? '<div class="lesson-room">' + l.room + '</div>'
+                        ? '<div class="lesson-room">' + escapeHtml(l.room) + '</div>'
                         : '';
-                    return '<div class="lesson-subject">' + l.subject + '</div>' +
+                    return '<div class="lesson-subject">' + escapeHtml(l.subject) + '</div>' +
                            teacherHtml +
                            roomHtml;
                 }).join('<hr style="border:none;border-top:1px solid var(--color-border);margin:0.3rem 0;">');

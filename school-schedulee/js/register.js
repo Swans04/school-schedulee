@@ -78,12 +78,12 @@ async function submitRegister() {
         const uid = cred.user.uid;
 
         // 3. Создаём документ школы со статусом pending
+        // Контактный email не храним в публичном документе: он уходит в users/{uid}.
         await db.collection('schools').doc(shortId).set({
             name: name,
             city: city,
             shortId: shortId,
             status: 'pending',
-            adminEmail: email,
             adminUid: uid,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });

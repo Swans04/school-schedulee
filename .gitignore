@@ -1,0 +1,32 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.local
+
+# Local tools and browser profiles (never commit)
+FreeDeepseekAPI/
+.chrome-for-testing-profile-*/
+deepseek-auth.json
+auth.json

@@ -8,7 +8,7 @@ function renderTeachersEditor() {
         const row = document.createElement('div');
         row.className = 'list-edit-row';
         row.innerHTML =
-            '<span class="list-edit-value">' + t + '</span>' +
+            '<span class="list-edit-value">' + escapeHtml(t) + '</span>' +
             '<button class="btn btn-danger btn-small" onclick="removeTeacher(' + i + ')">Удалить</button>';
         container.appendChild(row);
     });
@@ -22,7 +22,7 @@ function renderSubjectsEditor() {
         const row = document.createElement('div');
         row.className = 'list-edit-row';
         row.innerHTML =
-            '<span class="list-edit-value">' + s + '</span>' +
+            '<span class="list-edit-value">' + escapeHtml(s) + '</span>' +
             '<button class="btn btn-danger btn-small" onclick="removeSubject(' + i + ')">Удалить</button>';
         container.appendChild(row);
     });

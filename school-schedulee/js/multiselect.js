@@ -25,8 +25,8 @@ function renderTeacherMultiselect(selectedArray) {
         const row = document.createElement('label');
         row.className = 'multiselect-item';
         row.innerHTML =
-            '<input type="checkbox" value="' + t + '" ' + checked + ' onchange="updateMultiselectText(\'teacherMultiselect\')">' +
-            '<span>' + t + '</span>';
+            '<input type="checkbox" value="' + escapeHtml(t) + '" ' + checked + ' onchange="updateMultiselectText(\'teacherMultiselect\')">' +
+            '<span>' + escapeHtml(t) + '</span>';
         dropdown.appendChild(row);
     });
     updateMultiselectText('teacherMultiselect');

@@ -1,0 +1,86 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isSuperAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/superAdmins/$(request.auth.uid));
+    }
+
+    function isSchoolAdmin(schoolId) {
+      return signedIn()
+        && userData().schoolId == schoolId
+        && userData().status == 'active'
+        && userData().role == 'admin';
+    }
+
+    function validSchoolId(schoolId) {
+      return schoolId.matches('[a-z0-9-]{3,40}');
+    }
+
+    // Супер-админы платформы. Клиент читает только свою запись.
+    match /superAdmins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Пользователи. Свою запись видит владелец, все — супер-админ.
+    match /users/{uid} {
+      allow get: if isSuperAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list: if isSuperAdmin();
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'admin'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.email == request.auth.token.email;
+      allow update, delete: if isSuperAdmin();
+    }
+
+    match /schools/{schoolId} {
+      // Публичное чтение одного документа нужно форме регистрации (проверка занятости ID).
+      // Списком школы перечислять нельзя: это закрывает сбор email администраторов.
+      allow get: if validSchoolId(schoolId);
+      allow list: if isSuperAdmin();
+      allow create: if signedIn()
+        && validSchoolId(schoolId)
+        && request.resource.data.status == 'pending'
+        && request.resource.data.adminUid == request.auth.uid;
+      allow update, delete: if isSuperAdmin();
+
+      // Публичные данные расписания: звонки, учителя, предметы.
+      match /settings/{docId} {
+        allow read: if true;
+        allow write: if isSchoolAdmin(schoolId) || isSuperAdmin();
+      }
+
+      match /schedule/{docId} {
+        allow read: if true;
+        allow write: if isSchoolAdmin(schoolId) || isSuperAdmin();
+      }
+
+      // Замены поверх шаблона расписания.
+      match /overrides/{docId} {
+        allow read: if true;
+        allow write: if isSchoolAdmin(schoolId) || isSuperAdmin();
+      }
+
+      // Приватные данные школы: контактный email администратора.
+      match /private/{docId} {
+        allow read, write: if isSuperAdmin();
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

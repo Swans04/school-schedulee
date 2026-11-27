@@ -9,9 +9,9 @@ function renderBellTimesEditor() {
         const parts = time.split(' - ');
         row.innerHTML =
             '<label>' + (i + 1) + ' урок:</label>' +
-            '<input type="text" id="bellStart' + i + '" value="' + (parts[0] || '') + '" placeholder="08:00">' +
+            '<input type="text" id="bellStart' + i + '" value="' + escapeHtml(parts[0] || '') + '" placeholder="08:00">' +
             '<span>—</span>' +
-            '<input type="text" id="bellEnd' + i + '" value="' + (parts[1] || '') + '" placeholder="08:40">';
+            '<input type="text" id="bellEnd' + i + '" value="' + escapeHtml(parts[1] || '') + '" placeholder="08:40">';
         grid.appendChild(row);
     }
 }

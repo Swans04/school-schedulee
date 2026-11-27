@@ -103,44 +103,53 @@ function renderSchools(containerId, schools, users, showActions) {
         return;
     }
 
+    const SAFE_STATUS = ['pending', 'active', 'blocked', 'rejected'];
+
     schools.forEach(s => {
         const adminUser = users.find(u => u.schoolId === s.id && u.role === 'admin');
         const card = document.createElement('div');
         card.className = 'sa-card-item';
 
+        // ID школы участвует в onclick, поэтому только безопасный алфавит.
+        const safeId = /^[a-z0-9-]{3,40}$/.test(s.id) ? s.id : '';
+        const statusClass = SAFE_STATUS.includes(s.status) ? s.status : 'unknown';
+
         let actionsHtml = '';
         if (showActions) {
-            actionsHtml =
-                '<div class="sa-actions">' +
-                '  <button class="btn btn-success" onclick="approveSchool(\'' + s.id + '\')">Подтвердить</button>' +
-                '  <button class="btn btn-danger" onclick="rejectSchool(\'' + s.id + '\')">Отклонить</button>' +
-                '</div>';
+            actionsHtml = safeId
+                ? '<div class="sa-actions">' +
+                  '  <button class="btn btn-success" onclick="approveSchool(\'' + safeId + '\')">Подтвердить</button>' +
+                  '  <button class="btn btn-danger" onclick="rejectSchool(\'' + safeId + '\')">Отклонить</button>' +
+                  '</div>'
+                : '';
         } else if (s.status === 'active') {
-            actionsHtml =
-                '<div class="sa-actions">' +
-                '  <a class="btn btn-secondary" href="/' + s.id + '" target="_blank">Открыть</a>' +
-                '  <button class="btn btn-danger" onclick="blockSchool(\'' + s.id + '\')">Заблокировать</button>' +
-                '</div>';
+            actionsHtml = safeId
+                ? '<div class="sa-actions">' +
+                  '  <a class="btn btn-secondary" href="/' + safeId + '" target="_blank">Открыть</a>' +
+                  '  <button class="btn btn-danger" onclick="blockSchool(\'' + safeId + '\')">Заблокировать</button>' +
+                  '</div>'
+                : '';
         } else {
-            actionsHtml =
-                '<div class="sa-actions">' +
-                '  <button class="btn btn-success" onclick="approveSchool(\'' + s.id + '\')">Восстановить</button>' +
-                '  <button class="btn btn-danger" onclick="deleteSchool(\'' + s.id + '\')">Удалить</button>' +
-                '</div>';
+            actionsHtml = safeId
+                ? '<div class="sa-actions">' +
+                  '  <button class="btn btn-success" onclick="approveSchool(\'' + safeId + '\')">Восстановить</button>' +
+                  '  <button class="btn btn-danger" onclick="deleteSchool(\'' + safeId + '\')">Удалить</button>' +
+                  '</div>'
+                : '';
         }
 
         card.innerHTML =
             '<div class="sa-card-head">' +
             '  <div>' +
-            '    <div class="sa-card-title">' + (s.name || '—') + '</div>' +
-            '    <div class="sa-card-sub">' + (s.city || '') + ' • <code>' + s.id + '</code></div>' +
+            '    <div class="sa-card-title">' + escapeHtml(s.name || '—') + '</div>' +
+            '    <div class="sa-card-sub">' + escapeHtml(s.city || '') + ' • <code>' + escapeHtml(s.id) + '</code></div>' +
             '  </div>' +
-            '  <span class="sa-badge sa-badge-' + s.status + '">' + s.status + '</span>' +
+            '  <span class="sa-badge sa-badge-' + statusClass + '">' + escapeHtml(s.status || '') + '</span>' +
             '</div>' +
             '<div class="sa-card-body">' +
-            '  <div>Email админа: <b>' + (s.adminEmail || '—') + '</b></div>' +
-            '  <div>UID админа: <code>' + (s.adminUid || '—') + '</code></div>' +
-            '  <div>Статус пользователя: ' + (adminUser ? '<b>' + adminUser.status + '</b>' : '<i>не найден</i>') + '</div>' +
+            '  <div>Email админа: <b>' + escapeHtml((adminUser && adminUser.email) || s.adminEmail || '—') + '</b></div>' +
+            '  <div>UID админа: <code>' + escapeHtml(s.adminUid || '—') + '</code></div>' +
+            '  <div>Статус пользователя: ' + (adminUser ? '<b>' + escapeHtml(adminUser.status) + '</b>' : '<i>не найден</i>') + '</div>' +
             '</div>' +
             actionsHtml;
 
@@ -249,5 +258,30 @@ async function deleteSchool(schoolId) {
     } catch (e) {
         console.error(e);
         alert('Ошибка: ' + e.message);
+    }
+}
+
+// Перенос контактного email из публичного документа школы в приватную подколлекцию
+async function migrateSchoolEmails() {
+    if (!confirm('Перенести email администраторов из публичных документов школ в приватную подколлекцию?')) return;
+    try {
+        const snap = await db.collection('schools').get();
+        let moved = 0;
+        for (const doc of snap.docs) {
+            const data = doc.data();
+            if (!data.adminEmail) continue;
+            await db.collection('schools').doc(doc.id).collection('private').doc('contact').set({
+                adminEmail: data.adminEmail
+            });
+            await db.collection('schools').doc(doc.id).update({
+                adminEmail: firebase.firestore.FieldValue.delete()
+            });
+            moved++;
+        }
+        alert('Перенесено: ' + moved);
+        await loadAll();
+    } catch (e) {
+        console.error(e);
+        alert('Ошибка миграции: ' + e.message);
     }
 }
