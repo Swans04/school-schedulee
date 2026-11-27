@@ -102,18 +102,33 @@ async function loadPublicData() {
         CLASSES = [...DEFAULT_CLASSES];
         holidaysData = [];
         scheduleData = [];
+        scheduleStatus = 'error';
     }
 }
 
 // --- Загрузка расписания на конкретный день ---
 async function loadScheduleForDay(day) {
+    scheduleStatus = 'loading';
+    scheduleData = [];
+    refreshScheduleViews();
+
     try {
         const snapshot = await scheduleCol().where('day', '==', day).get();
         scheduleData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        scheduleStatus = 'ready';
     } catch (e) {
         console.error('Ошибка загрузки расписания:', e);
         scheduleData = [];
+        scheduleStatus = 'error';
     }
+    refreshScheduleViews();
+}
+
+// Повторная загрузка после ошибки.
+async function retrySchedule() {
+    await loadScheduleForDay(currentDay);
+    if (currentDate) await loadOverridesForDate(currentDate);
+    refreshScheduleViews();
 }
 
 // --- Сохранение настроек ---
@@ -218,5 +233,5 @@ async function deleteOverrideFromFirestore(date, lesson, cls) {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    schoolRoot, settingsCol, scheduleCol, overridesCol, loadAllFromFirestore, loadPublicData, loadScheduleForDay, saveSettingsToFirestore, saveTeachersToFirestore, saveSubjectsToFirestore, conflictError, isConflictError, sameVersion, saveLessonToFirestore, deleteLessonFromFirestore, saveOverrideToFirestore, deleteOverrideFromFirestore
+    schoolRoot, settingsCol, scheduleCol, overridesCol, loadAllFromFirestore, loadPublicData, loadScheduleForDay, retrySchedule, saveSettingsToFirestore, saveTeachersToFirestore, saveSubjectsToFirestore, conflictError, isConflictError, sameVersion, saveLessonToFirestore, deleteLessonFromFirestore, saveOverrideToFirestore, deleteOverrideFromFirestore
 });

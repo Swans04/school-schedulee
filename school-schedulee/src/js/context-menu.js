@@ -50,9 +50,10 @@ function editFromContext() {
         ? lesson.teacher.split('/').map(s => s.trim()).filter(Boolean)
         : [];
     setSelectedTeachers(teachers);
+    updateAdminContext();
 
     document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
-    showNotification('Данные подставлены в форму. Измените и нажмите "Добавить"');
+    showNotification('Данные подставлены в форму. Измените и нажмите «Сохранить урок»');
 }
 
 async function deleteFromContext() {
@@ -61,15 +62,9 @@ async function deleteFromContext() {
 
     if (currentDate) {
         if (!checkAdmin()) return;
-        try {
-            await deleteOverrideFromFirestore(currentDate, contextTarget.lesson, contextTarget.cls);
-            await loadOverridesForDate(currentDate);
-            refreshScheduleViews();
-            showNotification('Замена удалена', 'success');
-        } catch (e) {
-            console.error('Ошибка удаления замены:', e);
-            showNotification('Ошибка удаления замены', 'error');
-        }
+        fillOverrideForm(contextTarget.lesson, contextTarget.cls);
+        document.getElementById('overrideDate').value = currentDate;
+        await deleteOverride();
         return;
     }
 

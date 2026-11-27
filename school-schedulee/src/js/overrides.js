@@ -86,17 +86,24 @@ async function selectDate(iso) {
     await loadOverridesForDate(currentDate);
 
     updateScheduleTitles();
+    setDateControls();
+    updateUrlState();
     refreshScheduleViews();
+
+    const adminDaySel = document.getElementById('adminDay');
+    if (adminDaySel) adminDaySel.value = currentDay;
+    updateAdminContext();
 }
 
-// Переключение на предыдущий/следующий день от выбранной даты или от сегодня.
+// Переключение на предыдущий/следующий день от выбранной даты.
 function shiftDate(delta) {
-    const base = currentDate || todayISO();
-    const next = addDaysISO(base, delta);
+    if (!currentDate) return;
+    const next = addDaysISO(currentDate, delta);
     if (next) selectDate(next);
 }
 
-function initOverrideSelects() {    const lessonSel = document.getElementById('overrideLesson');
+function initOverrideSelects() {
+    const lessonSel = document.getElementById('overrideLesson');
     if (lessonSel) {
         const current = lessonSel.value;
         lessonSel.innerHTML = '';
@@ -212,15 +219,42 @@ async function deleteOverride() {
     }
 
     try {
+        const docId = date + '_' + lesson + '_' + cls;
+        const snap = await overridesCol().doc(docId).get();
+        if (!snap.exists) {
+            showNotification('Замены на эту дату нет', 'error');
+            return;
+        }
+        const existing = snap.data();
+        if (!confirm('Удалить замену ' + cls + ' на ' + formatDateRu(date) + ', ' + (lesson + 1) + '-й урок?')) return;
+
         await deleteOverrideFromFirestore(date, lesson, cls);
         if (currentDate === date) {
             await loadOverridesForDate(date);
             refreshScheduleViews();
         }
-        showNotification('Замена удалена', 'success');
+        showNotification('Замена удалена', 'success', {
+            label: 'Вернуть',
+            onClick: async () => {
+                await saveOverrideToFirestore({
+                    date: date,
+                    lesson: lesson,
+                    class: cls,
+                    cancel: !!existing.cancel,
+                    subject: existing.subject || '',
+                    teacher: existing.teacher || '',
+                    room: existing.room || ''
+                }, null);
+                if (currentDate === date) {
+                    await loadOverridesForDate(date);
+                    refreshScheduleViews();
+                }
+                showNotification('Замена восстановлена', 'success');
+            }
+        });
     } catch (e) {
         console.error('Ошибка удаления замены:', e);
-        showNotification('Ошибка удаления замены', 'error');
+        showNotification('Не удалось удалить замену', 'error');
     }
 }
 

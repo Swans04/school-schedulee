@@ -1,7 +1,12 @@
 // ==================== ВЫБОР ДНЯ ====================
 function syncDayButtons() {
+    const today = weekdayIndex(todayISO());
     document.querySelectorAll('.day-btn').forEach(btn => {
-        btn.classList.toggle('active', parseInt(btn.dataset.day) === currentDay);
+        const day = parseInt(btn.dataset.day);
+        const active = day === currentDay;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('is-today', day === today);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     // На телефоне активный день может быть за краем: подкручиваем только полосу дней.
@@ -18,6 +23,18 @@ function syncDayButtons() {
     }
 }
 
+// Стрелки дат работают только в режиме даты, не в шаблоне недели.
+function setDateControls() {
+    document.querySelectorAll('.date-bar [data-date-shift]').forEach(btn => {
+        btn.disabled = !currentDate;
+        btn.setAttribute('aria-disabled', currentDate ? 'false' : 'true');
+    });
+}
+
+function formatTimeRange(value) {
+    return String(value || '').replace(' - ', '–');
+}
+
 async function selectDay(day) {
     currentDay = day;
     currentDate = null;
@@ -25,6 +42,7 @@ async function selectDay(day) {
     if (picker) picker.value = '';
 
     syncDayButtons();
+    setDateControls();
 
     await loadScheduleForDay(day);
     overridesData = [];
@@ -34,6 +52,11 @@ async function selectDay(day) {
     renderMobileSchedule();
     updateStats();
     updateConflicts();
+    updateUrlState();
+
+    const adminDaySel = document.getElementById('adminDay');
+    if (adminDaySel) adminDaySel.value = day;
+    updateAdminContext();
 }
 
 // ==================== ЗАГОЛОВКИ ====================
@@ -48,12 +71,20 @@ function updateScheduleTitles() {
         titleText = 'Выходной день';
     } else {
         titleText = 'Расписание на ' + (DAYS_ACCUSATIVE[currentDay] || DAYS[currentDay].toLowerCase());
+        if (currentDay === weekdayIndex(todayISO())) titleText += ' · сегодня';
     }
 
     const title = document.getElementById('scheduleTitle');
     if (title) title.textContent = titleText;
     const titleMobile = document.getElementById('scheduleTitleMobile');
     if (titleMobile) titleMobile.textContent = titleText;
+
+    const chip = document.getElementById('modeChip');
+    if (chip) {
+        chip.textContent = currentDate ? 'Режим: дата' : 'Режим: шаблон';
+        chip.classList.toggle('is-date', !!currentDate);
+    }
+    setDateControls();
 }
 
 // ==================== ФОРМАТИРОВАНИЕ УЧИТЕЛЕЙ ====================
@@ -80,6 +111,34 @@ function initMobileClassSelect() {
         opt.textContent = c;
         sel.appendChild(opt);
     });
+    const saved = getSavedClass();
+    if (saved && CLASSES.includes(saved)) sel.value = saved;
+    renderMobileSchedule();
+}
+
+// Выбранный класс запоминается и попадает в URL.
+function getSavedClass() {
+    try {
+        const saved = localStorage.getItem('schedule.class');
+        if (saved) return saved;
+    } catch (e) { /* приватный режим */ }
+    return '';
+}
+
+function saveClassChoice(cls) {
+    try {
+        if (cls) localStorage.setItem('schedule.class', cls);
+    } catch (e) { /* приватный режим */ }
+}
+
+function onMobileClassChange() {
+    const sel = document.getElementById('mobileClassSelect');
+    if (sel) {
+        saveClassChoice(sel.value);
+        const filter = document.getElementById('filterClass');
+        if (filter) filter.value = '';
+    }
+    updateUrlState();
     renderMobileSchedule();
 }
 
@@ -88,6 +147,15 @@ function renderMobileSchedule() {
     const list = document.getElementById('mobileScheduleList');
     const sel = document.getElementById('mobileClassSelect');
     if (!list || !sel) return;
+
+    if (scheduleStatus === 'loading') {
+        list.innerHTML = '<div class="mobile-empty">Загружаем расписание…</div>';
+        return;
+    }
+    if (scheduleStatus === 'error') {
+        list.innerHTML = '<div class="mobile-empty">Не удалось загрузить расписание.<br><button class="btn btn-secondary btn-small" onclick="retrySchedule()">Повторить</button></div>';
+        return;
+    }
 
     const cls = sel.value;
     if (!cls) {
@@ -106,6 +174,11 @@ function renderMobileSchedule() {
         return;
     }
 
+    if (scheduleData.length === 0) {
+        list.innerHTML = '<div class="mobile-empty">На этот день уроков нет</div>';
+        return;
+    }
+
     const filterTeacher = document.getElementById('filterTeacher').value;
     const filterSubject = document.getElementById('filterSubject').value;
 
@@ -118,7 +191,8 @@ function renderMobileSchedule() {
     if (filterSubject) lessons = lessons.filter(l => l.subject === filterSubject);
 
     if (lessons.length === 0) {
-        list.innerHTML = '<div class="mobile-empty">На этот день уроков нет</div>';
+        const filtered = !!(filterTeacher || filterSubject);
+        list.innerHTML = '<div class="mobile-empty">' + (filtered ? 'Нет уроков по выбранным фильтрам' : 'В этот день уроков нет') + '</div>';
         return;
     }
 
@@ -136,7 +210,7 @@ function renderMobileSchedule() {
         html += '<div class="mobile-lesson-card">';
         html +=   '<div class="mobile-lesson-head">';
         html +=     '<div class="mobile-lesson-num">' + (num + 1) + '</div>';
-        html +=     '<div class="mobile-lesson-time">' + escapeHtml(time) + '</div>';
+        html +=     '<div class="mobile-lesson-time">' + escapeHtml(formatTimeRange(time)) + '</div>';
         html +=   '</div>';
         html +=   '<div class="mobile-lesson-body">';
         byLesson[num].forEach(l => {
@@ -171,36 +245,72 @@ function renderSchedule() {
 
     const headerRow = document.createElement('tr');
     const thNum = document.createElement('th');
+    thNum.scope = 'col';
     thNum.innerHTML = '<div class="th-num">№</div><div class="th-time">время</div>';
     headerRow.appendChild(thNum);
 
     classesToShow.forEach(cls => {
         const th = document.createElement('th');
+        th.scope = 'col';
         th.innerHTML = '<div class="class-header"><span class="class-name">' + escapeHtml(cls) + '</span></div>';
         headerRow.appendChild(th);
     });
     thead.appendChild(headerRow);
 
+    const colspan = classesToShow.length + 1;
+    const stateRow = (html) => '<tr><td class="empty-day" colspan="' + colspan + '">' + html + '</td></tr>';
+
+    if (scheduleStatus === 'loading') {
+        tbody.innerHTML = stateRow('Загружаем расписание…');
+        return;
+    }
+    if (scheduleStatus === 'error') {
+        tbody.innerHTML = stateRow('Не удалось загрузить расписание.<br><button class="btn btn-secondary btn-small" onclick="retrySchedule()">Повторить</button>');
+        return;
+    }
+
     // Выходной без единой замены: таблицу не рисуем.
     if (currentDay > 4 && overridesData.length === 0) {
-        tbody.innerHTML = '<tr><td class="empty-day" colspan="' + (classesToShow.length + 1) + '">Выходной день</td></tr>';
+        tbody.innerHTML = stateRow('Выходной день');
         return;
     }
 
     // Каникулы без замен: показываем название, уроки не рисуем.
     const holiday = currentDate ? holidayForDate(currentDate) : null;
     if (holiday && overridesData.length === 0) {
-        tbody.innerHTML = '<tr><td class="empty-day" colspan="' + (classesToShow.length + 1) + '">' + escapeHtml(holiday.name || 'Каникулы') + '</td></tr>';
+        tbody.innerHTML = stateRow(escapeHtml(holiday.name || 'Каникулы'));
         return;
+    }
+
+    if (scheduleData.length === 0) {
+        const hint = currentUser ? ' Администратор может добавить урок в панели ниже.' : '';
+        tbody.innerHTML = stateRow('На этот день уроков нет.' + hint);
+        return;
+    }
+
+    const filterActive = !!(filterClass || filterTeacher || filterSubject);
+    if (filterActive) {
+        const hasMatch = scheduleData.some(l => {
+            if (filterClass && l.class !== filterClass) return false;
+            if (filterTeacher && !lessonHasTeacher(l, filterTeacher)) return false;
+            if (filterSubject && l.subject !== filterSubject) return false;
+            return true;
+        });
+        if (!hasMatch) {
+            tbody.innerHTML = stateRow('Нет уроков по выбранным фильтрам.<br><button class="btn btn-secondary btn-small" onclick="resetFilters()">Сбросить фильтры</button>');
+            return;
+        }
     }
 
     for (let lessonNum = 0; lessonNum < lessonsPerDay; lessonNum++) {
         const row = document.createElement('tr');
         row.className = 'lesson-row';
 
-        const numCell = document.createElement('td');
+        const numCell = document.createElement('th');
+        numCell.scope = 'row';
+        numCell.className = 'row-head';
         const timeStr = bellTimes[lessonNum] || (DEFAULT_BELL_TIMES[lessonNum] || '');
-        numCell.innerHTML = '<div class="lesson-number-cell">' + (lessonNum + 1) + '</div><div class="lesson-time-cell">' + escapeHtml(timeStr) + '</div>';
+        numCell.innerHTML = '<div class="lesson-number-cell">' + (lessonNum + 1) + '</div><div class="lesson-time-cell">' + escapeHtml(formatTimeRange(timeStr)) + '</div>';
         row.appendChild(numCell);
 
         classesToShow.forEach(cls => {
@@ -241,17 +351,25 @@ function renderSchedule() {
             cell.dataset.day = currentDay;
             cell.dataset.lesson = lessonNum;
             cell.dataset.cls = cls;
+            cell.setAttribute('aria-label', cls + ', ' + (lessonNum + 1) + '-й урок');
+            if (currentUser) cell.tabIndex = 0;
+
+            const openCell = () => {
+                if (!currentUser) return;
+                if (currentDate) {
+                    fillOverrideForm(lessonNum, cls);
+                } else {
+                    prefillAdminForm(lessonNum, cls);
+                }
+                document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+            };
+
             cell.addEventListener('contextmenu', (e) => showContextMenu(e, currentDay, lessonNum, cls));
-            cell.addEventListener('click', () => {
-                if (currentUser) {
-                    if (currentDate) {
-                        fillOverrideForm(lessonNum, cls);
-                    } else {
-                        document.getElementById('adminDay').value = currentDay;
-                        document.getElementById('adminLesson').value = lessonNum;
-                        document.getElementById('adminClass').value = cls;
-                    }
-                    document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+            cell.addEventListener('click', openCell);
+            cell.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openCell();
                 }
             });
 
@@ -264,5 +382,5 @@ function renderSchedule() {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    syncDayButtons, selectDay, updateScheduleTitles, formatTeachers, lessonHasTeacher, initMobileClassSelect, renderMobileSchedule, renderSchedule
+    syncDayButtons, selectDay, updateScheduleTitles, formatTeachers, lessonHasTeacher, formatTimeRange, setDateControls, initMobileClassSelect, renderMobileSchedule, renderSchedule, getSavedClass, saveClassChoice, onMobileClassChange
 });

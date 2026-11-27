@@ -5,11 +5,27 @@ function openLoginModal() {
     document.getElementById('loginUsername').focus();
     document.getElementById('loginError').style.display = 'none';
 }
-
 function closeLoginModal() {
     document.getElementById('loginModal').classList.remove('active');
-    document.getElementById('loginUsername').value = '';
-    document.getElementById('loginPassword').value = '';
+}
+
+// Фокус не уходит из окна входа.
+function trapLoginFocus(e) {
+    const modal = document.getElementById('loginModal');
+    if (!modal.classList.contains('active') || e.key !== 'Tab') return;
+
+    const focusable = modal.querySelectorAll('input, button, a[href]');
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+    }
 }
 
 async function performLogin() {
@@ -214,5 +230,5 @@ function checkAdmin() {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    openLoginModal, closeLoginModal, performLogin, logout, resetPassword, resolveAccess, refreshUI, checkAdmin
+    openLoginModal, closeLoginModal, performLogin, logout, resetPassword, resolveAccess, refreshUI, checkAdmin, trapLoginFocus
 });

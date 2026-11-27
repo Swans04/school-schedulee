@@ -22,9 +22,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     console.log('Школа:', currentSchoolId);
 
-    // По умолчанию показываем сегодняшний день недели.
-    const todayIndex = weekdayIndex(todayISO());
-    currentDay = todayIndex <= 4 ? todayIndex : 0;
+    // День и дата из URL, иначе сегодняшний день.
+    const params = new URLSearchParams(window.location.search);
+    const dateParam = params.get('date');
+    const dayParam = params.get('day');
+
+    if (dateParam && parseISODate(dateParam)) {
+        currentDate = dateParam;
+        currentDay = weekdayIndex(dateParam);
+    } else if (dayParam !== null && Number.isInteger(parseInt(dayParam)) && parseInt(dayParam) >= 0 && parseInt(dayParam) <= 4) {
+        currentDay = parseInt(dayParam);
+    } else {
+        const todayIndex = weekdayIndex(todayISO());
+        currentDay = todayIndex <= 4 ? todayIndex : 0;
+    }
 
     initAdminSelects();
     initOverrideSelects();
@@ -32,11 +43,105 @@ document.addEventListener('DOMContentLoaded', async () => {
     initFilters();
     setupContextMenu();
     setupKeyboard();
+    bindAdminContext();
+    updateAdminContext();
+    foldAdminSections();
     syncDayButtons();
+    setDateControls();
 
     await loadPublicData();
+
+    const initialClass = params.get('class') || getSavedClass();
+    if (initialClass && CLASSES.includes(initialClass)) {
+        const mobileSel = document.getElementById('mobileClassSelect');
+        if (mobileSel) mobileSel.value = initialClass;
+        if (params.get('class')) {
+            const classFilter = document.getElementById('filterClass');
+            if (classFilter) classFilter.value = initialClass;
+        }
+        saveClassChoice(initialClass);
+    }
+
+    if (currentDate) {
+        const picker = document.getElementById('datePicker');
+        if (picker) picker.value = currentDate;
+        await loadOverridesForDate(currentDate);
+    }
+
     refreshUI();
+    syncDayButtons();
+    setDateControls();
+
+    const adminDaySel = document.getElementById('adminDay');
+    if (adminDaySel && currentDay <= 4) adminDaySel.value = currentDay;
+    const adminClassSel = document.getElementById('adminClass');
+    const preferredClass = params.get('class') || getSavedClass();
+    if (adminClassSel && preferredClass && CLASSES.includes(preferredClass)) {
+        adminClassSel.value = preferredClass;
+    }
+    updateAdminContext();
 });
+
+// Состояние страницы в URL: день/дата и класс. ny=... сохраняется.
+function updateUrlState() {
+    if (!currentSchoolId) return;
+
+    const params = new URLSearchParams(window.location.search);
+    params.delete('day');
+    params.delete('date');
+    params.delete('class');
+
+    if (currentDate) params.set('date', currentDate);
+    else params.set('day', String(currentDay));
+
+    const classFilter = document.getElementById('filterClass');
+    const mobileSel = document.getElementById('mobileClassSelect');
+    const cls = (classFilter && classFilter.value)
+        || (window.innerWidth <= 768 && mobileSel ? mobileSel.value : '')
+        || '';
+
+    if (cls) params.set('class', cls);
+
+    const qs = params.toString();
+    history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+}
+
+// Нечасто используемые секции панели сворачиваются, чтобы форма не растягивалась на 2000 px.
+function foldAdminSections() {
+    const panel = document.getElementById('adminPanel');
+    if (!panel) return;
+
+    const names = [
+        'Расписание звонков',
+        'Количество уроков в день',
+        'Классы',
+        'Каникулы и нерабочие дни',
+        'Списки учителей и предметов'
+    ];
+
+    [...panel.querySelectorAll(':scope > .admin-section-title')].forEach(title => {
+        if (!names.includes(title.textContent.trim())) return;
+
+        const details = document.createElement('details');
+        details.className = 'admin-block';
+        const summary = document.createElement('summary');
+        summary.className = 'admin-section-title';
+        summary.textContent = title.textContent;
+        details.appendChild(summary);
+
+        let node = title.nextElementSibling;
+        while (node) {
+            if (node.classList.contains('admin-section-title')) break;
+            if (node.classList.contains('admin-actions') && node.querySelector('[onclick*="exportData"]')) break;
+            const next = node.nextElementSibling;
+            details.appendChild(node);
+            node = next;
+        }
+
+        panel.insertBefore(details, title);
+        title.remove();
+    });
+}
 
 function initAdminSelects() {
     const daySel = document.getElementById('adminDay');
@@ -60,5 +165,5 @@ function initAdminSelects() {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    detectSchoolId, initAdminSelects
+    detectSchoolId, initAdminSelects, updateUrlState, foldAdminSections
 });

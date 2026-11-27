@@ -91,6 +91,7 @@
         </header>
 
         <main class="main-container">
+            <h1 class="visually-hidden">Расписание уроков школы</h1>
             <div class="stats-bar admin-only" id="statsBar">
                 <div class="stat-item"><span>Классов:</span><span class="stat-value" id="statClasses">0</span></div>
                 <div class="stat-item"><span>Учителей:</span><span class="stat-value" id="statTeachers">0</span></div>
@@ -111,16 +112,17 @@
             <!-- Выбор даты -->
             <div class="date-bar">
                 <label class="filter-label" for="datePicker">Дата:</label>
-                <button class="btn btn-secondary btn-small" onclick="shiftDate(-1)" title="Предыдущий день" aria-label="Предыдущий день">←</button>
+                <button class="btn btn-secondary btn-small" data-date-shift onclick="shiftDate(-1)" title="Предыдущий день" aria-label="Предыдущий день">←</button>
                 <input type="date" id="datePicker" class="form-input date-input" onchange="selectDate(this.value)">
-                <button class="btn btn-secondary btn-small" onclick="shiftDate(1)" title="Следующий день" aria-label="Следующий день">→</button>
+                <button class="btn btn-secondary btn-small" data-date-shift onclick="shiftDate(1)" title="Следующий день" aria-label="Следующий день">→</button>
                 <button class="btn btn-secondary btn-small" onclick="selectDate('')">Шаблон недели</button>
                 <button class="btn btn-secondary btn-small" onclick="selectDate(todayISO())">Сегодня</button>
+                <span id="modeChip" class="mode-chip">Режим: шаблон</span>
             </div>
 
             <!-- Фильтры -->
             <div class="filters-panel">
-                <div class="filter-group">
+                <div class="filter-group filter-class-group">
                     <label class="filter-label" for="filterClass">Класс</label>
                     <select id="filterClass" class="filter-select" onchange="applyFilters()">
                         <option value="">Все классы</option>
@@ -140,7 +142,6 @@
                 </div>
                 <div class="filter-group">
                     <button class="btn btn-secondary" onclick="resetFilters()">Сбросить фильтры</button>
-                    <button class="btn btn-danger" onclick="resetAllData()">Сброс расписания</button>
                 </div>
             </div>
 
@@ -162,13 +163,14 @@
                 <div class="schedule-title" id="scheduleTitleMobile">Расписание на понедельник</div>
                 <div class="mobile-class-selector">
                     <label for="mobileClassSelect">Класс:</label>
-                    <select id="mobileClassSelect" onchange="renderMobileSchedule()"></select>
+                    <select id="mobileClassSelect" onchange="onMobileClassChange()"></select>
                 </div>
                 <div id="mobileScheduleList" class="mobile-schedule-list"></div>
             </div>
             <!-- Панель администратора -->
             <div id="adminPanel" class="admin-panel" style="display:none;">
                 <div class="admin-title">Панель администратора</div>
+                <div id="adminContext" class="admin-context">Новый урок</div>
 
                 <div class="admin-section-title">Редактор занятий</div>
                 <div class="form-grid">
@@ -206,8 +208,7 @@
                     </div>
                 </div>
                 <div class="admin-actions">
-                    <button class="btn btn-success" onclick="addLesson()">Добавить</button>
-                    <button class="btn btn-primary" onclick="updateLesson()">Обновить</button>
+                    <button class="btn btn-primary" onclick="saveAdminLesson()">Сохранить урок</button>
                     <button class="btn btn-danger" onclick="deleteLesson()">Удалить</button>
                     <button class="btn btn-secondary" onclick="clearAdminForm()">Очистить</button>
                 </div>
@@ -319,6 +320,7 @@
                 <div class="admin-actions" style="margin-top:1.5rem; border-top:1px solid var(--border); padding-top:1rem;">
                     <button class="btn btn-secondary" onclick="exportData()">Экспорт JSON</button>
                     <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">Импорт JSON</button>
+                    <button class="btn btn-danger" onclick="resetAllData()">Удалить всё расписание</button>
                     <input type="file" id="importFile" accept=".json" style="display:none;" aria-label="Файл импорта" onchange="importData(this)">
                 </div>
             </div>
@@ -328,8 +330,8 @@
 
     <!-- Модальное окно входа -->
     <div id="loginModal" class="modal-overlay">
-        <div class="modal">
-            <div class="modal-header">Вход в систему</div>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+            <div class="modal-header" id="loginModalTitle">Вход в систему</div>
             <div class="modal-body">
                 <div class="input-group">
                     <label for="loginUsername">Email</label>
@@ -339,7 +341,7 @@
                     <label for="loginPassword">Пароль</label>
                     <input type="password" id="loginPassword" placeholder="Введите пароль">
                 </div>
-                <div class="error-msg" id="loginError">Неверный email или пароль</div>
+                <div class="error-msg" id="loginError" role="alert">Неверный email или пароль</div>
                 <div style="margin-top:0.5rem;text-align:right;">
                     <a href="#" onclick="resetPassword(); return false;" style="font-size:0.85rem;">Забыли пароль?</a>
                 </div>
@@ -361,7 +363,7 @@
     </div>
 
     <!-- Уведомление -->
-    <div id="notification" class="notification"></div>
+    <div id="notification" class="notification" role="status" aria-live="polite"></div>
 
     <!-- Приложение: один модульный бандл, Firebase SDK из npm -->
     <script type="module" src="/src/main.js"></script>

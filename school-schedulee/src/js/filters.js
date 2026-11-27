@@ -72,6 +72,13 @@ function updateFilterOptions() {
 }
 
 function applyFilters() {
+    const classFilter = document.getElementById('filterClass');
+    const mobileSel = document.getElementById('mobileClassSelect');
+    if (classFilter && classFilter.value) {
+        saveClassChoice(classFilter.value);
+        if (mobileSel) mobileSel.value = classFilter.value;
+    }
+    updateUrlState();
     renderSchedule();
     renderMobileSchedule();
 }
@@ -80,6 +87,7 @@ function resetFilters() {
     document.getElementById('filterClass').value = '';
     document.getElementById('filterTeacher').value = '';
     document.getElementById('filterSubject').value = '';
+    updateUrlState();
     renderSchedule();
     renderMobileSchedule();
 }
