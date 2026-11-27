@@ -32,3 +32,8 @@ async function resetAllData() {
         showNotification('Ошибка сброса', 'error');
     }
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    resetAllData
+});

@@ -58,3 +58,8 @@ function getSelectedTeachers() {
 function setSelectedTeachers(arr) {
     renderTeacherMultiselect(arr || []);
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    toggleMultiselect, renderTeacherMultiselect, updateMultiselectText, getSelectedTeachers, setSelectedTeachers
+});

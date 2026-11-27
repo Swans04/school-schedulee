@@ -36,3 +36,8 @@ function formatDateRu(iso) {
     if (!date) return '';
     return date.getDate() + ' ' + MONTHS_RU[date.getMonth()] + ' ' + date.getFullYear();
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    MONTHS_RU, parseISODate, toISODate, todayISO, weekdayIndex, formatDateRu
+});

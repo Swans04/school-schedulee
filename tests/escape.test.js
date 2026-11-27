@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(
-    path.join(__dirname, '..', 'school-schedulee', 'public', 'js', 'escape.js'),
+    path.join(__dirname, '..', 'school-schedulee', 'src', 'js', 'escape.js'),
     'utf8'
 );
 const context = {};

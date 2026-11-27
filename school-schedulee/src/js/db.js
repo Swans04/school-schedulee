@@ -207,3 +207,8 @@ async function deleteOverrideFromFirestore(date, lesson, cls) {
     const docId = date + '_' + lesson + '_' + cls;
     await overridesCol().doc(docId).delete();
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    schoolRoot, settingsCol, scheduleCol, overridesCol, loadAllFromFirestore, loadPublicData, loadScheduleForDay, saveSettingsToFirestore, saveTeachersToFirestore, saveSubjectsToFirestore, conflictError, isConflictError, sameVersion, saveLessonToFirestore, deleteLessonFromFirestore, saveOverrideToFirestore, deleteOverrideFromFirestore
+});

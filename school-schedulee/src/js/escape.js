@@ -8,3 +8,8 @@ function escapeHtml(value) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    escapeHtml
+});

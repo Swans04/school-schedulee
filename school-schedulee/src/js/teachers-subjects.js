@@ -79,3 +79,8 @@ async function removeSubject(index) {
     updateFilterOptions();
     showNotification('Предмет удалён', 'success');
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    renderTeachersEditor, renderSubjectsEditor, addTeacher, removeTeacher, addSubject, removeSubject
+});

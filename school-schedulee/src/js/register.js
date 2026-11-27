@@ -127,3 +127,8 @@ async function submitRegister() {
         errEl.style.display = 'block';
     }
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    shortIdTimer, checkShortIdAvailability, submitRegister
+});

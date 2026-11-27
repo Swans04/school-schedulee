@@ -241,3 +241,8 @@ function updateConflicts() {
         '<div class="conflicts-title">Конфликты в расписании</div>' +
         '<ul>' + conflicts.map(c => '<li>' + escapeHtml(conflictText(c)) + '</li>').join('') + '</ul>';
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    applyOverride, getOverrideFor, lessonsForCell, currentDayLessons, refreshScheduleViews, loadOverridesForDate, selectDate, initOverrideSelects, fillOverrideForm, saveOverride, deleteOverride, updateConflicts
+});

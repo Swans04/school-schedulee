@@ -6,3 +6,8 @@ function showNotification(message, type) {
     notif.className = 'notification show ' + (type || '');
     setTimeout(() => notif.classList.remove('show'), 3000);
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    showNotification
+});

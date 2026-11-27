@@ -93,3 +93,8 @@ function clearAdminForm() {
     document.getElementById('adminRoom').value = '';
     setSelectedTeachers([]);
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    addLesson, updateLesson, deleteLesson, clearAdminForm
+});

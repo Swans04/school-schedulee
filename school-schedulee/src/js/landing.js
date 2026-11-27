@@ -18,3 +18,8 @@ function initLanding() {
 }
 
 document.addEventListener('DOMContentLoaded', initLanding);
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    initLanding
+});

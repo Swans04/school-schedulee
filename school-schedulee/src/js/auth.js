@@ -210,3 +210,8 @@ function checkAdmin() {
     }
     return true;
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    openLoginModal, closeLoginModal, performLogin, logout, resetPassword, resolveAccess, refreshUI, checkAdmin
+});

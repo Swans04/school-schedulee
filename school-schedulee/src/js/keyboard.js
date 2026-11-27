@@ -10,3 +10,8 @@ function setupKeyboard() {
         }
     });
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    setupKeyboard
+});

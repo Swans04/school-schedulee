@@ -77,3 +77,8 @@ async function importData(input) {
     reader.readAsText(file);
     input.value = '';
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    exportData, importData
+});

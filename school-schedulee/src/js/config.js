@@ -24,8 +24,11 @@ for (let g = 5; g <= 9; g++) {
 DEFAULT_CLASSES.push('10');
 DEFAULT_CLASSES.push('11');
 
-// Список классов школы. Загружается из settings/classes, по умолчанию — DEFAULT_CLASSES.
-let CLASSES = [...DEFAULT_CLASSES];
+// Список классов школы. Живёт в глобальной области, потому что его меняют
+// несколько модулей: загрузка из Firestore, редактор классов, отрисовка.
+const GLOBAL = typeof window !== 'undefined' ? window : globalThis;
+GLOBAL.DEFAULT_CLASSES = DEFAULT_CLASSES;
+GLOBAL.CLASSES = [...DEFAULT_CLASSES];
 
 const DEFAULT_TEACHERS = [
     'Иванова А.П.','Петров С.В.','Сидорова М.К.','Кузнецов Д.А.',
@@ -39,3 +42,8 @@ const DEFAULT_SUBJECTS = [
     'Английский язык','Физкультура','Музыка','ИЗО','Технология',
     'ОБЖ','Алгебра','Геометрия'
 ];
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    DAYS, DAYS_ACCUSATIVE, DEFAULT_BELL_TIMES, DEFAULT_CLASSES, GLOBAL, DEFAULT_TEACHERS, DEFAULT_SUBJECTS
+});

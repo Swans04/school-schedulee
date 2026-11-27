@@ -1,8 +1,9 @@
 // ==================== SERVICE WORKER ====================
 // Стратегия network-first: свежие данные в приоритете, кеш — только когда сети нет.
-// Firestore и Firebase SDK не кешируем: это живые данные и чужие домены.
+// Хешированные бандлы (/assets) кешируются в рантайме при первой загрузке.
+// Firestore и Firebase — живые данные и чужие домены, их не трогаем.
 
-const CACHE = 'school-schedule-v3';
+const CACHE = 'school-schedule-v4';
 
 const ASSETS = [
     '/',
@@ -12,36 +13,7 @@ const ASSETS = [
     '/manifest.webmanifest',
     '/icons/icon-192.png',
     '/icons/icon-512.png',
-    '/icons/icon-maskable-512.png',
-    '/js/escape.js',
-    '/js/config.js',
-    '/js/theme.js',
-    '/js/firebase-init.js',
-    '/js/state.js',
-    '/js/notifications.js',
-    '/js/landing.js',
-    '/js/db.js',
-    '/js/auth.js',
-    '/js/bell-times.js',
-    '/js/teachers-subjects.js',
-    '/js/classes.js',
-    '/js/multiselect.js',
-    '/js/lessons-count.js',
-    '/js/reset.js',
-    '/js/filters.js',
-    '/js/date-utils.js',
-    '/js/conflicts.js',
-    '/js/overrides.js',
-    '/js/render.js',
-    '/js/admin-ops.js',
-    '/js/context-menu.js',
-    '/js/import-export.js',
-    '/js/stats.js',
-    '/js/keyboard.js',
-    '/js/init.js',
-    '/js/pwa.js',
-    '/js/register.js',
-    '/js/superadmin.js'
+    '/icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -58,7 +30,7 @@ self.addEventListener('activate', (event) => {
             .then((keys) => Promise.all(
                 keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))
             ))
-            .then(() => self.clients.claim())
+            .then(() => clients.claim())
     );
 });
 

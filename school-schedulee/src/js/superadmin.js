@@ -285,3 +285,8 @@ async function migrateSchoolEmails() {
         alert('Ошибка миграции: ' + e.message);
     }
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    saCurrentUser, isSuperAdmin, saLogin, saLogout, loadAll, renderSchools, approveSchool, rejectSchool, blockSchool, deleteSchool, migrateSchoolEmails
+});

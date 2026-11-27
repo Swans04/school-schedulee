@@ -83,3 +83,8 @@ function resetFilters() {
     renderSchedule();
     renderMobileSchedule();
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    initFilters, updateFilterOptions, applyFilters, resetFilters
+});

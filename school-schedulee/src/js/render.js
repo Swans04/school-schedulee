@@ -231,3 +231,8 @@ function renderSchedule() {
         tbody.appendChild(row);
     }
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    syncDayButtons, selectDay, updateScheduleTitles, formatTeachers, lessonHasTeacher, initMobileClassSelect, renderMobileSchedule, renderSchedule
+});

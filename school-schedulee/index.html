@@ -327,38 +327,7 @@
     <!-- Уведомление -->
     <div id="notification" class="notification"></div>
 
-    <!-- Firebase SDK (compat) -->
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
-
-    <!-- Скрипты приложения -->
-    <script src="/js/escape.js"></script>
-    <script src="/js/config.js"></script>
-    <script src="/js/theme.js"></script>
-    <script src="/js/firebase-init.js"></script>
-    <script src="/js/state.js"></script>
-    <script src="/js/notifications.js"></script>
-    <script src="/js/landing.js"></script>
-    <script src="/js/db.js"></script>
-    <script src="/js/classes.js"></script>
-    <script src="/js/auth.js"></script>
-    <script src="/js/bell-times.js"></script>
-    <script src="/js/teachers-subjects.js"></script>
-    <script src="/js/multiselect.js"></script>
-    <script src="/js/lessons-count.js"></script>
-    <script src="/js/reset.js"></script>
-    <script src="/js/filters.js"></script>
-    <script src="/js/date-utils.js"></script>
-    <script src="/js/conflicts.js"></script>
-    <script src="/js/overrides.js"></script>
-    <script src="/js/render.js"></script>
-    <script src="/js/admin-ops.js"></script>
-    <script src="/js/context-menu.js"></script>
-    <script src="/js/import-export.js"></script>
-    <script src="/js/stats.js"></script>
-    <script src="/js/keyboard.js"></script>
-    <script src="/js/init.js"></script>
-    <script src="/js/pwa.js"></script>
+    <!-- Приложение: один модульный бандл, Firebase SDK из npm -->
+    <script type="module" src="/src/main.js"></script>
 </body>
 </html>

@@ -54,3 +54,8 @@ function conflictText(conflict) {
         : 'Кабинет ' + conflict.value;
     return who + ': ' + conflict.classes.join(', ') + ' — урок ' + (conflict.lesson + 1);
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    splitTeachers, findConflicts, conflictText
+});

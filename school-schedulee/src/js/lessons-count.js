@@ -42,3 +42,8 @@ function renderAdminLessonSelect() {
     }
     if (parseInt(cur) < lessonsPerDay) lessonSel.value = cur;
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    changeLessonsCount, updateLessonsCountUI, renderAdminLessonSelect
+});

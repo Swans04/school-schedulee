@@ -132,3 +132,8 @@ function refreshClassViews() {
     updateConflicts();
     renderSchedule();
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    CLASS_NAME_RE, MAX_CLASSES, sortClasses, normalizeClasses, applyClasses, saveClassesToFirestore, renderClassesEditor, addClass, removeClass, refreshClassViews
+});

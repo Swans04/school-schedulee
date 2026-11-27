@@ -14,3 +14,8 @@ function updateStats() {
     document.getElementById('statTeachers').textContent = teachers.size;
     document.getElementById('statLessons').textContent = scheduleData.length;
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    updateStats
+});

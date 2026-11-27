@@ -15,3 +15,8 @@ function updateThemeButton() {
 }
 
 document.addEventListener('DOMContentLoaded', updateThemeButton);
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    toggleTheme, updateThemeButton
+});

@@ -1,0 +1,17 @@
+// ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
+// Состояние лежит в глобальной области намеренно: его читают и меняют
+// почти все модули, а объект-обёртка потребовал бы правок в сотнях мест.
+const GLOBAL = typeof window !== 'undefined' ? window : globalThis;
+
+GLOBAL.currentUser = null;
+GLOBAL.currentSchoolId = null;   // определяется из URL; null = лендинг
+GLOBAL.currentDay = 0;
+GLOBAL.currentDate = null;       // выбранная дата YYYY-MM-DD; null = шаблон недели
+GLOBAL.scheduleData = [];
+GLOBAL.overridesData = [];
+GLOBAL.bellTimes = [];
+GLOBAL.teachersList = [];
+GLOBAL.subjectsList = [];
+GLOBAL.lessonsPerDay = 7;
+GLOBAL.clipboardLesson = null;
+GLOBAL.contextTarget = null;

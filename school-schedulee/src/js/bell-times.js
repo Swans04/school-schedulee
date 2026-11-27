@@ -62,3 +62,8 @@ async function resetBellTimes() {
     renderSchedule();
     showNotification('Звонки сброшены', 'success');
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    renderBellTimesEditor, saveBellTimes, resetBellTimes
+});

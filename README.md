@@ -16,8 +16,9 @@
 
 ## Стек
 
-- Vite: сборка, dev-сервер, хеширование CSS.
-- HTML, CSS, JavaScript. Классические скрипты пока живут в `public/js` и подключаются как есть.
+- Vite: сборка, dev-сервер, один хешированный JS-бандл на страницу и хешированный CSS.
+- JavaScript: исходники в `src/js`, каждый файл — ES-модуль; общие имена пока вынесены в `window`.
+- Firebase SDK ставится из npm и собирается Vite, CDN не используется. API пока compat.
 - Firebase Hosting.
 - Firebase Authentication (email и пароль).
 - Cloud Firestore (compat SDK 10.7).
@@ -36,17 +37,21 @@ school-schedulee/
   firestore.rules       правила доступа к базе
   firestore.indexes.json
   css/styles.css        обрабатывается Vite, попадает в /assets с хешем
-  public/
-    js/                 скрипты приложения (копируются как есть)
+  src/
+    main.js             точка входа страницы школы
+    register.js         точка входа регистрации
+    superadmin.js       точка входа панели платформы
+    js/                 модули приложения
       config.js         дни, классы, значения по умолчанию
       classes.js        редактор классов, нормализация списка
-      firebase-init.js  инициализация Firebase
-      state.js          глобальное состояние
+      firebase-init.js  Firebase из npm
+      state.js          общее состояние
       db.js             Firestore, транзакции, версии документов
       auth.js           вход, выход, проверка доступа
       render.js         отрисовка расписания
       admin-ops.js      операции администратора
       ...
+  public/
     manifest.webmanifest
     sw.js               service worker
     icons/              иконки приложения
@@ -168,7 +173,7 @@ node --test tests/*.test.js
 
 ## Безопасность
 
-- Ключ Firebase в `public/js/firebase-init.js` публичный по дизайну. Доступ ограничивают правила `firestore.rules`.
+- Ключ Firebase в `src/js/firebase-init.js` публичный по дизайну. Доступ ограничивают правила `firestore.rules`.
 - Контактный email администратора не хранится в публичном документе школы. Для старых записей есть кнопка миграции в панели супер-админа.
 - Любые данные, попадающие в `innerHTML`, проходят через `escapeHtml()`.
 - Запись урока и замены идёт транзакцией с проверкой версии `updatedAt`: одновременная правка двумя админами не затирается молча.

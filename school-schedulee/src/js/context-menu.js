@@ -132,3 +132,8 @@ async function pasteLesson() {
     }
     document.getElementById('contextMenu').classList.remove('active');
 }
+
+// --- экспорт для inline-обработчиков и соседних модулей ---
+Object.assign(typeof window !== 'undefined' ? window : globalThis, {
+    setupContextMenu, showContextMenu, editFromContext, deleteFromContext, copyLesson, pasteLesson
+});

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const jsDir = path.join(__dirname, '..', 'school-schedulee', 'public', 'js');
+const jsDir = path.join(__dirname, '..', 'school-schedulee', 'src', 'js');
 
 function loadContext(files) {
     const context = {};
