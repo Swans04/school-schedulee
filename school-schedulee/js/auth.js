@@ -78,6 +78,27 @@ async function logout() {
     await auth.signOut();
 }
 
+async function resetPassword() {
+    const email = document.getElementById('loginUsername').value.trim();
+    const errEl = document.getElementById('loginError');
+
+    if (!email) {
+        errEl.textContent = 'Сначала введите email';
+        errEl.style.display = 'block';
+        return;
+    }
+
+    try {
+        await auth.sendPasswordResetEmail(email);
+        errEl.style.display = 'none';
+        showNotification('Письмо для сброса пароля отправлено на ' + email, 'success');
+    } catch (e) {
+        console.error('Ошибка сброса пароля:', e);
+        errEl.textContent = 'Не удалось отправить письмо';
+        errEl.style.display = 'block';
+    }
+}
+
 // Читает профиль пользователя из Firestore. Возвращает null, если доступа нет.
 async function resolveAccess(user) {
     try {
