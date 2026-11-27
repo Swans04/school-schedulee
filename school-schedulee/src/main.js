@@ -30,4 +30,5 @@ import './js/import-export.js';
 import './js/stats.js';
 import './js/keyboard.js';
 import './js/init.js';
+import './js/season.js';
 import './js/pwa.js';
