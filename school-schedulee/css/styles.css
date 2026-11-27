@@ -2078,10 +2078,19 @@ button {
 .snow-canvas {
     position: fixed;
     inset: 0;
-    z-index: 55;
+    z-index: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
+}
+
+#appView,
+.landing,
+.landing-header,
+.register-main,
+.superadmin-main {
+    position: relative;
+    z-index: 1;
 }
 
 @media print {
