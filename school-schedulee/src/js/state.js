@@ -13,5 +13,6 @@ GLOBAL.bellTimes = [];
 GLOBAL.teachersList = [];
 GLOBAL.subjectsList = [];
 GLOBAL.lessonsPerDay = 7;
+GLOBAL.holidaysData = [];
 GLOBAL.clipboardLesson = null;
 GLOBAL.contextTarget = null;

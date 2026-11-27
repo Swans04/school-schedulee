@@ -15,6 +15,7 @@ function load(relativePath, extra = {}) {
 const dates = load('date-utils.js');
 const conflicts = load('conflicts.js');
 const overrides = load('overrides.js');
+const holidays = load('holidays.js', { holidaysData: [] });
 
 test('parseISODate не сдвигает дату', () => {
     const d = dates.parseISODate('2026-12-01');
@@ -112,4 +113,35 @@ test('отменённый урок не участвует в конфликт�
         { lesson: 0, class: '7Б', teacher: 'Иванов И.И.', room: '305' }
     ]);
     assert.equal(result.length, 0);
+});
+
+
+test('addDaysISO переходит через месяц', () => {
+    assert.equal(dates.addDaysISO('2026-11-30', 1), '2026-12-01');
+    assert.equal(dates.addDaysISO('2026-12-01', -1), '2026-11-30');
+});
+
+test('addDaysISO переходит через год', () => {
+    assert.equal(dates.addDaysISO('2026-12-31', 1), '2027-01-01');
+});
+
+test('normalizeHolidays отбрасывает кривые диапазоны', () => {
+    const result = holidays.normalizeHolidays([
+        { start: '2026-12-27', end: '2027-01-10', name: 'Зимние' },
+        { start: '2026-11-01', end: '2026-10-01', name: 'Наоборот' },
+        { start: 'мусор', end: '2027-01-10' },
+        { start: '2026-10-26', end: '2026-11-01' }
+    ]);
+    assert.equal(result.length, 2);
+    assert.equal(result[0].name, 'Каникулы');
+});
+
+test('holidayForDate включает границы', () => {
+    holidays.holidaysData = [
+        { start: '2026-12-27', end: '2027-01-10', name: 'Зимние' }
+    ];
+    assert.equal(holidays.holidayForDate('2026-12-27').name, 'Зимние');
+    assert.equal(holidays.holidayForDate('2027-01-10').name, 'Зимние');
+    assert.equal(holidays.holidayForDate('2027-01-11'), null);
+    assert.equal(holidays.holidayForDate(''), null);
 });

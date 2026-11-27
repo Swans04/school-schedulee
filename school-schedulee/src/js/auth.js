@@ -186,6 +186,7 @@ function refreshUI() {
     renderTeachersEditor();
     renderSubjectsEditor();
     renderClassesEditor();
+    renderHolidaysEditor();
     updateLessonsCountUI();
     renderBellTimesEditor();
     updateFilterOptions();

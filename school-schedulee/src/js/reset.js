@@ -16,6 +16,7 @@ async function resetAllData() {
         teachersList = [...DEFAULT_TEACHERS];
         subjectsList = [...DEFAULT_SUBJECTS];
         CLASSES = [...DEFAULT_CLASSES];
+        holidaysData = [];
         lessonsPerDay = 7;
         scheduleData = [];
         overridesData = [];
@@ -24,6 +25,7 @@ async function resetAllData() {
         await saveTeachersToFirestore();
         await saveSubjectsToFirestore();
         await saveClassesToFirestore();
+        await saveHolidaysToFirestore();
 
         refreshUI();
         showNotification('Данные сброшены', 'success');

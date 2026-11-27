@@ -1,35 +1,101 @@
 // ==================== ИМПОРТ И ЭКСПОРТ ====================
-function exportData() {
-    const data = {
-        schedule: scheduleData,
-        bellTimes: bellTimes,
-        teachers: teachersList,
-        subjects: subjectsList,
-        lessonsPerDay: lessonsPerDay,
-        schoolId: currentSchoolId,
-        exportedAt: new Date().toISOString(),
-        version: '3.0'
+// Бэкап содержит всё: расписание всех дней, замены, классы, каникулы,
+// звонки, учителей, предметы и количество уроков.
+
+const IMPORT_OVERRIDE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function lessonToBackup(doc) {
+    const d = doc.data();
+    return {
+        class: d.class,
+        day: d.day,
+        lesson: d.lesson,
+        subject: d.subject || '',
+        teacher: d.teacher || '',
+        room: d.room || ''
     };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'schedule_' + currentSchoolId + '_' + new Date().toISOString().split('T')[0] + '.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    showNotification('Данные экспортированы', 'success');
+}
+
+function overrideToBackup(doc) {
+    const d = doc.data();
+    return {
+        date: d.date,
+        lesson: d.lesson,
+        class: d.class,
+        cancel: !!d.cancel,
+        subject: d.subject || '',
+        teacher: d.teacher || '',
+        room: d.room || ''
+    };
+}
+
+async function exportData() {
+    try {
+        const [scheduleSnap, overridesSnap] = await Promise.all([
+            scheduleCol().get(),
+            overridesCol().get()
+        ]);
+
+        const data = {
+            version: '4.0',
+            schoolId: currentSchoolId,
+            exportedAt: new Date().toISOString(),
+            schedule: scheduleSnap.docs.map(lessonToBackup),
+            overrides: overridesSnap.docs.map(overrideToBackup),
+            classes: [...CLASSES],
+            holidays: [...holidaysData],
+            bellTimes: [...bellTimes],
+            teachers: [...teachersList],
+            subjects: [...subjectsList],
+            lessonsPerDay: lessonsPerDay
+        };
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'schedule_' + currentSchoolId + '_' + new Date().toISOString().split('T')[0] + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showNotification('Бэкап сохранён', 'success');
+    } catch (e) {
+        console.error('Ошибка экспорта:', e);
+        showNotification('Не удалось сделать бэкап', 'error');
+    }
+}
+
+// Firestore принимает не больше 500 операций на batch.
+async function commitInChunks(operations) {
+    const LIMIT = 450;
+    for (let i = 0; i < operations.length; i += LIMIT) {
+        const batch = db.batch();
+        operations.slice(i, i + LIMIT).forEach(add => add(batch));
+        await batch.commit();
+    }
 }
 
 async function importData(input) {
     const file = input.files[0];
     if (!file) return;
+
     const reader = new FileReader();
     reader.onload = async (e) => {
         try {
             const data = JSON.parse(e.target.result);
             if (!data.schedule || !Array.isArray(data.schedule)) throw new Error('Invalid');
 
-            if (!confirm('Импортировать ' + data.schedule.length + ' записей? Текущие данные будут заменены.')) {
+            const overridesIncluded = Array.isArray(data.overrides);
+            const classesIncluded = Array.isArray(data.classes);
+            const holidaysIncluded = Array.isArray(data.holidays);
+
+            const parts = [
+                data.schedule.length + ' уроков',
+                overridesIncluded ? data.overrides.length + ' замен' : null,
+                classesIncluded ? data.classes.length + ' классов' : null,
+                holidaysIncluded ? data.holidays.length + ' каникул' : null
+            ].filter(Boolean);
+
+            if (!confirm('Импортировать ' + parts.join(', ') + '? Текущие данные будут заменены.')) {
                 input.value = '';
                 return;
             }
@@ -38,47 +104,89 @@ async function importData(input) {
             if (data.teachers) teachersList = data.teachers;
             if (data.subjects) subjectsList = data.subjects;
             if (data.lessonsPerDay) lessonsPerDay = data.lessonsPerDay;
+            if (classesIncluded) CLASSES = applyClasses(data.classes);
+            if (holidaysIncluded) holidaysData = normalizeHolidays(data.holidays);
 
-            // Сначала пишем новое расписание, потом удаляем лишнее.
-            // Так падение посередине не оставляет школу без расписания.
-            const snap = await scheduleCol().get();
-            const incoming = new Set();
+            // Расписание: сначала пишем новое, потом удаляем лишнее.
+            const scheduleSnap = await scheduleCol().get();
+            const incomingSchedule = new Set();
+            const scheduleOps = [];
 
-            const batch = db.batch();
             data.schedule.forEach(l => {
                 const docId = l.day + '_' + l.lesson + '_' + l.class;
-                incoming.add(docId);
-                batch.set(scheduleCol().doc(docId), {
+                incomingSchedule.add(docId);
+                scheduleOps.push(batch => batch.set(scheduleCol().doc(docId), {
                     class: l.class,
                     day: l.day,
                     lesson: l.lesson,
-                    subject: l.subject,
-                    teacher: l.teacher,
-                    room: l.room
+                    subject: l.subject || '',
+                    teacher: l.teacher || '',
+                    room: l.room || '',
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }));
+            });
+            scheduleSnap.docs.forEach(d => {
+                if (!incomingSchedule.has(d.id)) {
+                    scheduleOps.push(batch => batch.delete(d.ref));
+                }
+            });
+            await commitInChunks(scheduleOps);
+
+            // Замены: заменяем целиком, но только если они есть в файле.
+            if (overridesIncluded) {
+                const overridesSnap = await overridesCol().get();
+                const incomingOverrides = new Set();
+                const overrideOps = [];
+
+                data.overrides.forEach(o => {
+                    if (!o) return;
+                    if (!IMPORT_OVERRIDE_DATE_RE.test(String(o.date || ''))) return;
+                    if (!Number.isInteger(o.lesson)) return;
+                    if (!CLASSES.includes(o.class)) return;
+
+                    const docId = o.date + '_' + o.lesson + '_' + o.class;
+                    incomingOverrides.add(docId);
+                    overrideOps.push(batch => batch.set(overridesCol().doc(docId), {
+                        date: o.date,
+                        lesson: o.lesson,
+                        class: o.class,
+                        cancel: !!o.cancel,
+                        subject: o.subject || '',
+                        teacher: o.teacher || '',
+                        room: o.room || '',
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }));
                 });
-            });
-            snap.docs.forEach(d => {
-                if (!incoming.has(d.id)) batch.delete(d.ref);
-            });
-            await batch.commit();
+
+                overridesSnap.docs.forEach(d => {
+                    if (!incomingOverrides.has(d.id)) {
+                        overrideOps.push(batch => batch.delete(d.ref));
+                    }
+                });
+                await commitInChunks(overrideOps);
+            }
 
             await saveSettingsToFirestore({ bellTimes, lessonsPerDay });
             await saveTeachersToFirestore();
             await saveSubjectsToFirestore();
+            if (classesIncluded) await saveClassesToFirestore();
+            if (holidaysIncluded) await saveHolidaysToFirestore();
 
             await loadScheduleForDay(currentDay);
+            if (currentDate) await loadOverridesForDate(currentDate);
             refreshUI();
             showNotification('Данные импортированы', 'success');
         } catch (err) {
-            console.error(err);
+            console.error('Ошибка импорта:', err);
             showNotification('Ошибка импорта: неверный формат', 'error');
         }
     };
+
     reader.readAsText(file);
     input.value = '';
 }
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    exportData, importData
+    lessonToBackup, overrideToBackup, commitInChunks, exportData, importData
 });

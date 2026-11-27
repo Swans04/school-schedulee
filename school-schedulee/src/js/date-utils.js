@@ -37,7 +37,15 @@ function formatDateRu(iso) {
     return date.getDate() + ' ' + MONTHS_RU[date.getMonth()] + ' ' + date.getFullYear();
 }
 
+// Сдвиг даты на N дней. Возвращает YYYY-MM-DD.
+function addDaysISO(iso, delta) {
+    const date = parseISODate(iso);
+    if (!date) return '';
+    date.setDate(date.getDate() + delta);
+    return toISODate(date);
+}
+
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    MONTHS_RU, parseISODate, toISODate, todayISO, weekdayIndex, formatDateRu
+    MONTHS_RU, parseISODate, toISODate, todayISO, weekdayIndex, formatDateRu, addDaysISO
 });

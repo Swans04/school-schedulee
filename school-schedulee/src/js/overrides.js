@@ -88,8 +88,14 @@ async function selectDate(iso) {
     refreshScheduleViews();
 }
 
-function initOverrideSelects() {
-    const lessonSel = document.getElementById('overrideLesson');
+// Переключение на предыдущий/следующий день от выбранной даты или от сегодня.
+function shiftDate(delta) {
+    const base = currentDate || todayISO();
+    const next = addDaysISO(base, delta);
+    if (next) selectDate(next);
+}
+
+function initOverrideSelects() {    const lessonSel = document.getElementById('overrideLesson');
     if (lessonSel) {
         const current = lessonSel.value;
         lessonSel.innerHTML = '';
@@ -244,5 +250,5 @@ function updateConflicts() {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    applyOverride, getOverrideFor, lessonsForCell, currentDayLessons, refreshScheduleViews, loadOverridesForDate, selectDate, initOverrideSelects, fillOverrideForm, saveOverride, deleteOverride, updateConflicts
+    applyOverride, getOverrideFor, lessonsForCell, currentDayLessons, refreshScheduleViews, loadOverridesForDate, selectDate, shiftDate, initOverrideSelects, fillOverrideForm, saveOverride, deleteOverride, updateConflicts
 });

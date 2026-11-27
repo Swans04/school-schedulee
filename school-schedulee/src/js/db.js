@@ -49,6 +49,10 @@ async function loadAllFromFirestore() {
         const classesDoc = await settingsCol().doc('classes').get();
         CLASSES = classesDoc.exists ? applyClasses(classesDoc.data().list) : [...DEFAULT_CLASSES];
 
+        // Каникулы — только читаем
+        const holidaysDoc = await settingsCol().doc('holidays').get();
+        holidaysData = holidaysDoc.exists ? normalizeHolidays(holidaysDoc.data().ranges) : [];
+
         await loadScheduleForDay(currentDay);
     } catch (e) {
         console.error('Ошибка загрузки из Firestore:', e);
@@ -86,6 +90,9 @@ async function loadPublicData() {
         const classesDoc = await settingsCol().doc('classes').get();
         CLASSES = classesDoc.exists ? applyClasses(classesDoc.data().list) : [...DEFAULT_CLASSES];
 
+        const holidaysDoc = await settingsCol().doc('holidays').get();
+        holidaysData = holidaysDoc.exists ? normalizeHolidays(holidaysDoc.data().ranges) : [];
+
         await loadScheduleForDay(currentDay);
     } catch (e) {
         console.error('Ошибка загрузки публичных данных:', e);
@@ -93,6 +100,7 @@ async function loadPublicData() {
         teachersList = [...DEFAULT_TEACHERS];
         subjectsList = [...DEFAULT_SUBJECTS];
         CLASSES = [...DEFAULT_CLASSES];
+        holidaysData = [];
         scheduleData = [];
     }
 }

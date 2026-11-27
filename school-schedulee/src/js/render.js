@@ -26,7 +26,10 @@ async function selectDay(day) {
 function updateScheduleTitles() {
     let titleText;
     if (currentDate) {
-        titleText = 'Расписание на ' + formatDateRu(currentDate);
+        const holiday = holidayForDate(currentDate);
+        titleText = holiday
+            ? (holiday.name || 'Каникулы') + ' — ' + formatDateRu(currentDate)
+            : 'Расписание на ' + formatDateRu(currentDate);
     } else if (currentDay > 4) {
         titleText = 'Выходной день';
     } else {
@@ -80,6 +83,12 @@ function renderMobileSchedule() {
 
     if (currentDay > 4 && overridesData.length === 0) {
         list.innerHTML = '<div class="mobile-empty">Выходной день</div>';
+        return;
+    }
+
+    const holiday = currentDate ? holidayForDate(currentDate) : null;
+    if (holiday && overridesData.length === 0) {
+        list.innerHTML = '<div class="mobile-empty">' + escapeHtml(holiday.name || 'Каникулы') + '</div>';
         return;
     }
 
@@ -161,6 +170,13 @@ function renderSchedule() {
     // Выходной без единой замены: таблицу не рисуем.
     if (currentDay > 4 && overridesData.length === 0) {
         tbody.innerHTML = '<tr><td class="empty-day" colspan="' + (classesToShow.length + 1) + '">Выходной день</td></tr>';
+        return;
+    }
+
+    // Каникулы без замен: показываем название, уроки не рисуем.
+    const holiday = currentDate ? holidayForDate(currentDate) : null;
+    if (holiday && overridesData.length === 0) {
+        tbody.innerHTML = '<tr><td class="empty-day" colspan="' + (classesToShow.length + 1) + '">' + escapeHtml(holiday.name || 'Каникулы') + '</td></tr>';
         return;
     }
 

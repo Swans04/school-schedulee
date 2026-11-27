@@ -17,6 +17,7 @@ import './js/lessons-count.js';
 import './js/reset.js';
 import './js/filters.js';
 import './js/date-utils.js';
+import './js/holidays.js';
 import './js/conflicts.js';
 import './js/overrides.js';
 import './js/render.js';
