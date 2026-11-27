@@ -6,19 +6,24 @@ async function resetAllData() {
 
     try {
         const snapshot = await scheduleCol().get();
+        const overridesSnapshot = await overridesCol().get();
         const batch = db.batch();
         snapshot.docs.forEach(doc => batch.delete(doc.ref));
+        overridesSnapshot.docs.forEach(doc => batch.delete(doc.ref));
         await batch.commit();
 
         bellTimes = [...DEFAULT_BELL_TIMES];
         teachersList = [...DEFAULT_TEACHERS];
         subjectsList = [...DEFAULT_SUBJECTS];
+        CLASSES = [...DEFAULT_CLASSES];
         lessonsPerDay = 7;
         scheduleData = [];
+        overridesData = [];
 
-        await saveSettingsToFirestore();
+        await saveSettingsToFirestore({ bellTimes, lessonsPerDay });
         await saveTeachersToFirestore();
         await saveSubjectsToFirestore();
+        await saveClassesToFirestore();
 
         refreshUI();
         showNotification('Данные сброшены', 'success');

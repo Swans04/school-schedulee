@@ -12,7 +12,7 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <link rel="stylesheet" href="css/styles.css?v=4">
+    <link rel="stylesheet" href="/css/styles.css">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
@@ -184,6 +184,16 @@
                     <button class="btn btn-danger" onclick="deleteOverride()">Удалить замену</button>
                 </div>
 
+                <div class="admin-section-title">Классы</div>
+                <div class="list-editor" id="classesEditorList"></div>
+                <div class="list-editor-actions">
+                    <input type="text" id="newClassInput" placeholder="5В" maxlength="5">
+                    <button class="btn btn-success" onclick="addClass()">Добавить класс</button>
+                </div>
+                <p style="margin:0.4rem 0 0;font-size:0.8rem;color:var(--color-text-light);">
+                    Уроки удалённого класса остаются в базе. Добавьте класс обратно — они вернутся.
+                </p>
+
                 <div class="admin-section-title">Списки учителей и предметов</div>
                 <div class="lists-grid">
                     <div>
@@ -323,31 +333,32 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
 
     <!-- Скрипты приложения -->
-    <script src="js/escape.js?v=4"></script>
-    <script src="js/config.js?v=4"></script>
-    <script src="js/theme.js?v=4"></script>
-    <script src="js/firebase-init.js?v=4"></script>
-    <script src="js/state.js?v=4"></script>
-    <script src="js/notifications.js?v=4"></script>
-    <script src="js/landing.js?v=4"></script>
-    <script src="js/db.js?v=4"></script>
-    <script src="js/auth.js?v=4"></script>
-    <script src="js/bell-times.js?v=4"></script>
-    <script src="js/teachers-subjects.js?v=4"></script>
-    <script src="js/multiselect.js?v=4"></script>
-    <script src="js/lessons-count.js?v=4"></script>
-    <script src="js/reset.js?v=4"></script>
-    <script src="js/filters.js?v=5"></script>
-    <script src="js/date-utils.js?v=5"></script>
-    <script src="js/conflicts.js?v=5"></script>
-    <script src="js/overrides.js?v=5"></script>
-    <script src="js/render.js?v=5"></script>
-    <script src="js/admin-ops.js?v=4"></script>
-    <script src="js/context-menu.js?v=4"></script>
-    <script src="js/import-export.js?v=4"></script>
-    <script src="js/stats.js?v=4"></script>
-    <script src="js/keyboard.js?v=4"></script>
-    <script src="js/init.js?v=4"></script>
-    <script src="js/pwa.js?v=4"></script>
+    <script src="/js/escape.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/firebase-init.js"></script>
+    <script src="/js/state.js"></script>
+    <script src="/js/notifications.js"></script>
+    <script src="/js/landing.js"></script>
+    <script src="/js/db.js"></script>
+    <script src="/js/classes.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/bell-times.js"></script>
+    <script src="/js/teachers-subjects.js"></script>
+    <script src="/js/multiselect.js"></script>
+    <script src="/js/lessons-count.js"></script>
+    <script src="/js/reset.js"></script>
+    <script src="/js/filters.js"></script>
+    <script src="/js/date-utils.js"></script>
+    <script src="/js/conflicts.js"></script>
+    <script src="/js/overrides.js"></script>
+    <script src="/js/render.js"></script>
+    <script src="/js/admin-ops.js"></script>
+    <script src="/js/context-menu.js"></script>
+    <script src="/js/import-export.js"></script>
+    <script src="/js/stats.js"></script>
+    <script src="/js/keyboard.js"></script>
+    <script src="/js/init.js"></script>
+    <script src="/js/pwa.js"></script>
 </body>
 </html>

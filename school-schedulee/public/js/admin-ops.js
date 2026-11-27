@@ -31,12 +31,17 @@ async function addLesson() {
     }
 
     try {
+        const existing = scheduleData.find(l =>
+            l.day === day && l.lesson === lesson && l.class === cls
+        );
+        const expected = existing ? (existing.updatedAt || null) : null;
+
         await saveLessonToFirestore({
             class: cls, day: day, lesson: lesson,
             subject: subject,
             teacher: teacher,
             room: room
-        });
+        }, expected);
         if (currentDay === day) {
             await loadScheduleForDay(currentDay);
         }
@@ -47,6 +52,12 @@ async function addLesson() {
         showNotification('Занятие сохранено', 'success');
     } catch (e) {
         console.error(e);
+        if (isConflictError(e)) {
+            if (currentDay === day) await loadScheduleForDay(currentDay);
+            refreshScheduleViews();
+            showNotification('Урок уже изменил другой администратор. Данные обновлены, попробуйте снова.', 'error');
+            return;
+        }
         showNotification('Ошибка сохранения', 'error');
     }
 }

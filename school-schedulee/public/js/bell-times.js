@@ -34,7 +34,7 @@ async function saveBellTimes() {
     const previous = bellTimes;
     bellTimes = newTimes;
     try {
-        await saveSettingsToFirestore();
+        await saveSettingsToFirestore({ bellTimes, lessonsPerDay });
     } catch (e) {
         console.error('Ошибка сохранения звонков:', e);
         bellTimes = previous;
@@ -51,7 +51,7 @@ async function resetBellTimes() {
     const previous = bellTimes;
     bellTimes = [...DEFAULT_BELL_TIMES];
     try {
-        await saveSettingsToFirestore();
+        await saveSettingsToFirestore({ bellTimes, lessonsPerDay });
     } catch (e) {
         console.error('Ошибка сброса звонков:', e);
         bellTimes = previous;

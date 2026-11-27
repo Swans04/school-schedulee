@@ -62,7 +62,7 @@ async function importData(input) {
             });
             await batch.commit();
 
-            await saveSettingsToFirestore();
+            await saveSettingsToFirestore({ bellTimes, lessonsPerDay });
             await saveTeachersToFirestore();
             await saveSubjectsToFirestore();
 

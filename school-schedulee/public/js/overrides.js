@@ -160,9 +160,16 @@ async function saveOverride() {
     if (!cancel && !subject) { showNotification('Укажите предмет', 'error'); return; }
 
     try {
+        // Если эта дата открыта, знаем версию замены и ловим одновременную правку.
+        let expected;
+        if (currentDate === date) {
+            const current = overridesData.find(o => o.lesson === lesson && o.class === cls);
+            expected = current ? (current.updatedAt || null) : null;
+        }
+
         await saveOverrideToFirestore({
             date, lesson, class: cls, cancel, subject, teacher, room
-        });
+        }, expected);
         if (currentDate === date) {
             await loadOverridesForDate(date);
             refreshScheduleViews();
@@ -170,6 +177,14 @@ async function saveOverride() {
         showNotification('Замена сохранена', 'success');
     } catch (e) {
         console.error('Ошибка сохранения замены:', e);
+        if (isConflictError(e)) {
+            if (currentDate === date) {
+                await loadOverridesForDate(date);
+                refreshScheduleViews();
+            }
+            showNotification('Замену уже изменил другой администратор. Данные обновлены, попробуйте снова.', 'error');
+            return;
+        }
         showNotification('Ошибка сохранения замены', 'error');
     }
 }

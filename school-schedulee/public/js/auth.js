@@ -185,6 +185,7 @@ auth.onAuthStateChanged(async (user) => {
 function refreshUI() {
     renderTeachersEditor();
     renderSubjectsEditor();
+    renderClassesEditor();
     updateLessonsCountUI();
     renderBellTimesEditor();
     updateFilterOptions();

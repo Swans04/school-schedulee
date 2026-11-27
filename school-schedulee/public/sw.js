@@ -2,14 +2,13 @@
 // Стратегия network-first: свежие данные в приоритете, кеш — только когда сети нет.
 // Firestore и Firebase SDK не кешируем: это живые данные и чужие домены.
 
-const CACHE = 'school-schedule-v2';
+const CACHE = 'school-schedule-v3';
 
 const ASSETS = [
     '/',
     '/index.html',
     '/register.html',
     '/superadmin.html',
-    '/css/styles.css',
     '/manifest.webmanifest',
     '/icons/icon-192.png',
     '/icons/icon-512.png',
@@ -25,6 +24,7 @@ const ASSETS = [
     '/js/auth.js',
     '/js/bell-times.js',
     '/js/teachers-subjects.js',
+    '/js/classes.js',
     '/js/multiselect.js',
     '/js/lessons-count.js',
     '/js/reset.js',

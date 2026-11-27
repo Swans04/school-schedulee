@@ -16,13 +16,16 @@ const DEFAULT_BELL_TIMES = [
     '15:50 - 16:30'
 ];
 
-const CLASSES = [];
+const DEFAULT_CLASSES = [];
 for (let g = 5; g <= 9; g++) {
-    CLASSES.push(g + 'А');
-    CLASSES.push(g + 'Б');
+    DEFAULT_CLASSES.push(g + 'А');
+    DEFAULT_CLASSES.push(g + 'Б');
 }
-CLASSES.push('10');
-CLASSES.push('11');
+DEFAULT_CLASSES.push('10');
+DEFAULT_CLASSES.push('11');
+
+// Список классов школы. Загружается из settings/classes, по умолчанию — DEFAULT_CLASSES.
+let CLASSES = [...DEFAULT_CLASSES];
 
 const DEFAULT_TEACHERS = [
     'Иванова А.П.','Петров С.В.','Сидорова М.К.','Кузнецов Д.А.',

@@ -9,7 +9,7 @@ async function changeLessonsCount(delta) {
     const previous = lessonsPerDay;
     lessonsPerDay = newCount;
     try {
-        await saveSettingsToFirestore();
+        await saveSettingsToFirestore({ lessonsPerDay });
     } catch (e) {
         console.error('Ошибка сохранения количества уроков:', e);
         lessonsPerDay = previous;

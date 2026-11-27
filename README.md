@@ -16,11 +16,12 @@
 
 ## Стек
 
-- Статический HTML, CSS, JavaScript без сборки.
+- Vite: сборка, dev-сервер, хеширование CSS.
+- HTML, CSS, JavaScript. Классические скрипты пока живут в `public/js` и подключаются как есть.
 - Firebase Hosting.
 - Firebase Authentication (email и пароль).
 - Cloud Firestore (compat SDK 10.7).
-- Node.js нужен только для тестов.
+- Node.js 20+ для сборки и тестов.
 
 ## Структура
 
@@ -29,27 +30,27 @@ school-schedulee/
   index.html            страница школы и панель администратора
   register.html         заявка на регистрацию школы
   superadmin.html       панель платформы
+  vite.config.mjs       сборка трёх HTML-страниц
+  package.json          dev, build, preview, test
   firebase.json         конфигурация Hosting и Firestore
   firestore.rules       правила доступа к базе
   firestore.indexes.json
-  css/styles.css
-  js/
-    config.js           дни, классы, значения по умолчанию
-    firebase-init.js    инициализация Firebase
-    state.js            глобальное состояние
-    db.js               чтение и запись Firestore
-    auth.js             вход, выход, проверка статуса
-    render.js           отрисовка расписания
-    admin-ops.js        операции администратора
-    escape.js           экранирование HTML
-    date-utils.js       разбор и форматирование дат
-    conflicts.js        поиск конфликтов учителей и кабинетов
-    overrides.js        замены на дату, слияние с шаблоном
-    pwa.js              регистрация service worker
-    ...
-  manifest.webmanifest  манифест PWA
-  sw.js                 service worker
-  icons/                иконки приложения
+  css/styles.css        обрабатывается Vite, попадает в /assets с хешем
+  public/
+    js/                 скрипты приложения (копируются как есть)
+      config.js         дни, классы, значения по умолчанию
+      classes.js        редактор классов, нормализация списка
+      firebase-init.js  инициализация Firebase
+      state.js          глобальное состояние
+      db.js             Firestore, транзакции, версии документов
+      auth.js           вход, выход, проверка доступа
+      render.js         отрисовка расписания
+      admin-ops.js      операции администратора
+      ...
+    manifest.webmanifest
+    sw.js               service worker
+    icons/              иконки приложения
+  dist/                 результат сборки (в git не попадает)
 tests/                  тесты на Node.js
 ```
 
@@ -62,10 +63,11 @@ schools/{schoolId}
 schools/{schoolId}/settings/main       { bellTimes, lessonsPerDay }
 schools/{schoolId}/settings/teachers   { list: [] }
 schools/{schoolId}/settings/subjects   { list: [] }
+schools/{schoolId}/settings/classes    { list: [] }
 schools/{schoolId}/schedule/{day}_{lesson}_{class}
   { class, day, lesson, subject, teacher, room, updatedAt }
 schools/{schoolId}/overrides/{date}_{lesson}_{class}
-  замены поверх шаблона
+  замены поверх шаблона, updatedAt
 schools/{schoolId}/private/contact     { adminEmail } — только супер-админ
 
 users/{uid}       { email, role, status, schoolId }
@@ -103,6 +105,14 @@ superAdmins/{uid} { } — пустой документ, только призн
 2. Заполнить предмет, учителей (можно несколько через `/`) и кабинет.
 3. **Добавить**. Клик по ячейке подставляет урок и класс в форму, правый клик открывает меню.
 
+Если урок одновременно изменил другой администратор, сохранение отменится с сообщением, а таблица обновится.
+
+### Классы
+
+1. Блок **Классы** в панели: поле и **Добавить класс**.
+2. Формат: 1–2 цифры и до двух букв, например `5В`, `10А`, `11`.
+3. **Удалить** убирает класс из таблицы и селектов. Уроки остаются в базе и вернутся, если класс добавить обратно.
+
 ### Поставить замену или отмену на дату
 
 1. В панели найти блок **Замена на дату**.
@@ -128,13 +138,22 @@ superAdmins/{uid} { } — пустой документ, только призн
 
 ## Локальный запуск
 
-Сборки нет, нужен любой статический сервер:
+```
+cd school-schedulee
+npm install
+npm run dev
+```
+
+Vite откроет `http://localhost:5173`; страницы школ — `/school-3` и т. п.
+
+Сборка и проверка собранного сайта:
 
 ```
-npx serve school-schedulee
+npm run build
+npm run preview
 ```
 
-Firebase CLI нужен для деплоя:
+Firebase CLI собирает сайт сам перед деплоем (`predeploy`):
 
 ```
 cd school-schedulee
@@ -149,6 +168,8 @@ node --test tests/*.test.js
 
 ## Безопасность
 
-- Ключ Firebase в `js/firebase-init.js` публичный по дизайну. Доступ ограничивают правила `firestore.rules`.
+- Ключ Firebase в `public/js/firebase-init.js` публичный по дизайну. Доступ ограничивают правила `firestore.rules`.
 - Контактный email администратора не хранится в публичном документе школы. Для старых записей есть кнопка миграции в панели супер-админа.
 - Любые данные, попадающие в `innerHTML`, проходят через `escapeHtml()`.
+- Запись урока и замены идёт транзакцией с проверкой версии `updatedAt`: одновременная правка двумя админами не затирается молча.
+- Настройки пишутся с `merge: true`, поэтому звонки и количество уроков не перетирают друг друга.

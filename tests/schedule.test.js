@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 function load(relativePath, extra = {}) {
-    const source = fs.readFileSync(path.join(__dirname, '..', 'school-schedulee', 'js', relativePath), 'utf8');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'school-schedulee', 'public', 'js', relativePath), 'utf8');
     const context = { ...extra };
     vm.createContext(context);
     vm.runInContext(source, context);

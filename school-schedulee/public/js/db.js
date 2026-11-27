@@ -45,6 +45,10 @@ async function loadAllFromFirestore() {
             subjectsList = [...DEFAULT_SUBJECTS];
         }
 
+        // Классы — только читаем
+        const classesDoc = await settingsCol().doc('classes').get();
+        CLASSES = classesDoc.exists ? applyClasses(classesDoc.data().list) : [...DEFAULT_CLASSES];
+
         await loadScheduleForDay(currentDay);
     } catch (e) {
         console.error('Ошибка загрузки из Firestore:', e);
@@ -79,12 +83,16 @@ async function loadPublicData() {
             subjectsList = [...DEFAULT_SUBJECTS];
         }
 
+        const classesDoc = await settingsCol().doc('classes').get();
+        CLASSES = classesDoc.exists ? applyClasses(classesDoc.data().list) : [...DEFAULT_CLASSES];
+
         await loadScheduleForDay(currentDay);
     } catch (e) {
         console.error('Ошибка загрузки публичных данных:', e);
         bellTimes = [...DEFAULT_BELL_TIMES];
         teachersList = [...DEFAULT_TEACHERS];
         subjectsList = [...DEFAULT_SUBJECTS];
+        CLASSES = [...DEFAULT_CLASSES];
         scheduleData = [];
     }
 }
@@ -101,11 +109,10 @@ async function loadScheduleForDay(day) {
 }
 
 // --- Сохранение настроек ---
-async function saveSettingsToFirestore() {
-    await settingsCol().doc('main').set({
-        bellTimes: bellTimes,
-        lessonsPerDay: lessonsPerDay
-    });
+// merge: true — два админа, меняющие разные поля, не перетирают друг друга.
+async function saveSettingsToFirestore(patch) {
+    const data = patch || { bellTimes: bellTimes, lessonsPerDay: lessonsPerDay };
+    await settingsCol().doc('main').set(data, { merge: true });
 }
 
 // --- Сохранение учителей ---
@@ -118,17 +125,49 @@ async function saveSubjectsToFirestore() {
     await settingsCol().doc('subjects').set({ list: subjectsList });
 }
 
+// --- Версии документов и конфликты ---
+function conflictError() {
+    const e = new Error('CONFLICT');
+    e.code = 'schedule-conflict';
+    return e;
+}
+
+function isConflictError(e) {
+    return !!e && e.code === 'schedule-conflict';
+}
+
+function sameVersion(a, b) {
+    if (a == null && b == null) return true;
+    if (a == null || b == null) return false;
+    const av = typeof a.toMillis === 'function' ? a.toMillis() : a;
+    const bv = typeof b.toMillis === 'function' ? b.toMillis() : b;
+    return av === bv;
+}
+
 // --- Сохранение занятия ---
-async function saveLessonToFirestore(lesson) {
+// expected: undefined — без проверки; null — документа быть не должно;
+// Timestamp — документ должен быть той же версии.
+async function saveLessonToFirestore(lesson, expected) {
     const docId = lesson.day + '_' + lesson.lesson + '_' + lesson.class;
-    await scheduleCol().doc(docId).set({
-        class: lesson.class,
-        day: lesson.day,
-        lesson: lesson.lesson,
-        subject: lesson.subject,
-        teacher: lesson.teacher,
-        room: lesson.room,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    const ref = scheduleCol().doc(docId);
+
+    await db.runTransaction(async (tx) => {
+        const snap = await tx.get(ref);
+
+        if (expected !== undefined) {
+            const current = snap.exists ? (snap.data().updatedAt || null) : null;
+            if (!sameVersion(current, expected)) throw conflictError();
+        }
+
+        tx.set(ref, {
+            class: lesson.class,
+            day: lesson.day,
+            lesson: lesson.lesson,
+            subject: lesson.subject,
+            teacher: lesson.teacher,
+            room: lesson.room,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
     });
 }
 
@@ -139,17 +178,28 @@ async function deleteLessonFromFirestore(day, lesson, cls) {
 }
 
 // --- Замены на дату ---
-async function saveOverrideToFirestore(override) {
+async function saveOverrideToFirestore(override, expected) {
     const docId = override.date + '_' + override.lesson + '_' + override.class;
-    await overridesCol().doc(docId).set({
-        date: override.date,
-        lesson: override.lesson,
-        class: override.class,
-        cancel: !!override.cancel,
-        subject: override.subject || '',
-        teacher: override.teacher || '',
-        room: override.room || '',
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    const ref = overridesCol().doc(docId);
+
+    await db.runTransaction(async (tx) => {
+        const snap = await tx.get(ref);
+
+        if (expected !== undefined) {
+            const current = snap.exists ? (snap.data().updatedAt || null) : null;
+            if (!sameVersion(current, expected)) throw conflictError();
+        }
+
+        tx.set(ref, {
+            date: override.date,
+            lesson: override.lesson,
+            class: override.class,
+            cancel: !!override.cancel,
+            subject: override.subject || '',
+            teacher: override.teacher || '',
+            room: override.room || '',
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
     });
 }
 
