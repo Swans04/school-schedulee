@@ -76,9 +76,7 @@ async function selectDate(iso) {
         currentDay = 0;
     }
 
-    document.querySelectorAll('.day-btn').forEach(btn => {
-        btn.classList.toggle('active', parseInt(btn.dataset.day) === currentDay);
-    });
+    syncDayButtons();
 
     const picker = document.getElementById('datePicker');
     if (picker) picker.value = currentDate || '';

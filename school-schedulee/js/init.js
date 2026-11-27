@@ -22,12 +22,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     console.log('Школа:', currentSchoolId);
 
+    // По умолчанию показываем сегодняшний день недели.
+    const todayIndex = weekdayIndex(todayISO());
+    currentDay = todayIndex <= 4 ? todayIndex : 0;
+
     initAdminSelects();
     initOverrideSelects();
     initMobileClassSelect();
     initFilters();
     setupContextMenu();
     setupKeyboard();
+    syncDayButtons();
 
     await loadPublicData();
     refreshUI();

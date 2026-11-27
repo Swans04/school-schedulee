@@ -1,13 +1,17 @@
 // ==================== ВЫБОР ДНЯ ====================
+function syncDayButtons() {
+    document.querySelectorAll('.day-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.day) === currentDay);
+    });
+}
+
 async function selectDay(day) {
     currentDay = day;
     currentDate = null;
     const picker = document.getElementById('datePicker');
     if (picker) picker.value = '';
 
-    document.querySelectorAll('.day-btn').forEach(btn => {
-        btn.classList.toggle('active', parseInt(btn.dataset.day) === day);
-    });
+    syncDayButtons();
 
     await loadScheduleForDay(day);
     overridesData = [];
