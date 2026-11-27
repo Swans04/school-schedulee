@@ -3,6 +3,19 @@ function syncDayButtons() {
     document.querySelectorAll('.day-btn').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.dataset.day) === currentDay);
     });
+
+    // На телефоне активный день может быть за краем: подкручиваем только полосу дней.
+    const active = document.querySelector('.day-btn.active');
+    if (active && active.parentElement) {
+        const strip = active.parentElement;
+        const left = active.offsetLeft;
+        const right = left + active.offsetWidth;
+        if (left < strip.scrollLeft) {
+            strip.scrollLeft = Math.max(0, left - 8);
+        } else if (right > strip.scrollLeft + strip.clientWidth) {
+            strip.scrollLeft = right - strip.clientWidth + 8;
+        }
+    }
 }
 
 async function selectDay(day) {
@@ -19,6 +32,7 @@ async function selectDay(day) {
     updateScheduleTitles();
     renderSchedule();
     renderMobileSchedule();
+    updateStats();
     updateConflicts();
 }
 
@@ -157,7 +171,7 @@ function renderSchedule() {
 
     const headerRow = document.createElement('tr');
     const thNum = document.createElement('th');
-    thNum.innerHTML = '<div>№</div><div style="font-size:0.7rem;font-weight:400;">время</div>';
+    thNum.innerHTML = '<div class="th-num">№</div><div class="th-time">время</div>';
     headerRow.appendChild(thNum);
 
     classesToShow.forEach(cls => {
@@ -216,12 +230,12 @@ function renderSchedule() {
                            teacherHtml +
                            roomHtml +
                            original;
-                }).join('<hr style="border:none;border-top:1px solid var(--color-border);margin:0.3rem 0;">');
-                if (filterTeacher) cell.style.backgroundColor = '#D6E8F5';
+                }).join('<hr class="lesson-separator">');
+                if (filterTeacher) cell.classList.add('teacher-match');
                 if (filtered.some(l => l.override)) cell.classList.add('override');
             } else {
                 cell.classList.add('empty');
-                cell.innerHTML = '<span style="color:#ccc;font-size:0.8rem;">—</span>';
+                cell.innerHTML = '<span class="cell-empty-mark">—</span>';
             }
 
             cell.dataset.day = currentDay;

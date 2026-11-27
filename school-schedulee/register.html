@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1C1B18">
+    <meta name="description" content="Заявка на регистрацию школы на платформе «Школьное Расписание».">
     <title>Регистрация школы — Школьное Расписание</title>
     <script>
         (function () {
@@ -32,17 +34,17 @@
             <!-- Форма -->
             <div id="registerForm">
                 <div class="register-field">
-                    <label>Название школы *</label>
+                    <label for="regName">Название школы *</label>
                     <input type="text" id="regName" placeholder="Школа №5" autocomplete="off">
                 </div>
 
                 <div class="register-field">
-                    <label>Город *</label>
+                    <label for="regCity">Город *</label>
                     <input type="text" id="regCity" placeholder="Москва" autocomplete="off">
                 </div>
 
                 <div class="register-field">
-                    <label>Короткий ID школы *</label>
+                    <label for="regShortId">Короткий ID школы *</label>
                     <input type="text" id="regShortId" placeholder="school-5" autocomplete="off">
                     <span class="register-hint">
                         Латиница, цифры, дефис. Только строчные буквы. Например: <code>gimnazia-12</code>.<br>
@@ -52,7 +54,7 @@
                 </div>
 
                 <div class="register-field">
-                    <label>Email администратора *</label>
+                    <label for="regEmail">Email администратора *</label>
                     <input type="email" id="regEmail" placeholder="director@school5.ru" autocomplete="off">
                     <span class="register-hint">
                         На этот email вы будете входить в панель управления школой.
@@ -60,12 +62,12 @@
                 </div>
 
                 <div class="register-field">
-                    <label>Пароль *</label>
+                    <label for="regPassword">Пароль *</label>
                     <input type="password" id="regPassword" placeholder="Минимум 6 символов" autocomplete="new-password">
                 </div>
 
                 <div class="register-field">
-                    <label>Пароль ещё раз *</label>
+                    <label for="regPassword2">Пароль ещё раз *</label>
                     <input type="password" id="regPassword2" placeholder="Повторите пароль" autocomplete="new-password">
                 </div>
 

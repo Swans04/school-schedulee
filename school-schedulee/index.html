@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#4A90D9">
+    <meta name="theme-color" content="#1C1B18">
+    <meta name="description" content="Расписание уроков школы: замены на дату, каникулы, фильтры по классам и учителям. Бесплатная платформа для школ.">
     <title>Школьное Расписание</title>
     <script>
         (function () {
@@ -37,18 +38,31 @@
                 <button class="btn btn-primary btn-large" onclick="openLoginModal()">Войти как администратор</button>
                 <a href="register.html" class="btn btn-secondary btn-large">Зарегистрировать школу</a>
             </div>
-            <div class="landing-features">
-                <div class="feature-card">
-                    <h3>Все классы и учителя</h3>
-                    <p>Учителя, предметы, кабинеты — в одной базе. Редактируйте в один клик.</p>
+            <div class="landing-preview" aria-hidden="true">
+                <div class="lp-bar">
+                    <span class="lp-title">Пятница · 5А</span>
+                    <span class="lp-chip">Замена</span>
                 </div>
-                <div class="feature-card">
-                    <h3>Адаптивно</h3>
-                    <p>Таблица на компьютере, карточки на телефоне. Работает с любого устройства.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Тёмная тема</h3>
-                    <p>Переключайте тему — светлую или тёмную, — чтобы глазам было комфортно.</p>
+                <div class="lp-grid">
+                    <div class="lp-corner">№</div>
+                    <div class="lp-head">5А</div>
+                    <div class="lp-head">5Б</div>
+                    <div class="lp-head">6А</div>
+
+                    <div class="lp-num">1<span>08:00</span></div>
+                    <div class="lp-cell"><b>Математика</b><span>Иванов И.И. · 305</span></div>
+                    <div class="lp-cell"><b>Литература</b><span>Попова О.В. · 203</span></div>
+                    <div class="lp-cell"><b>История</b><span>Кузнецов Д.А. · 210</span></div>
+
+                    <div class="lp-num">2<span>08:50</span></div>
+                    <div class="lp-cell lp-replace"><em>Замена</em><b>Физика</b><span>Петров П.П. · 204</span></div>
+                    <div class="lp-cell"><b>Биология</b><span>Новиков А.С. · 204</span></div>
+                    <div class="lp-cell"><b>Английский</b><span>Смирнова Е.Л. · 202</span></div>
+
+                    <div class="lp-num">3<span>09:50</span></div>
+                    <div class="lp-cell"><b>Русский язык</b><span>Петрова М.С. · 201</span></div>
+                    <div class="lp-cell"><b>География</b><span>Сидорова М.К. · 305</span></div>
+                    <div class="lp-cell"><b>Химия</b><span>Сидорова М.К. · 305</span></div>
                 </div>
             </div>
             <div class="landing-demo">
@@ -76,7 +90,7 @@
             </div>
         </header>
 
-        <div class="main-container">
+        <main class="main-container">
             <div class="stats-bar admin-only" id="statsBar">
                 <div class="stat-item"><span>Классов:</span><span class="stat-value" id="statClasses">0</span></div>
                 <div class="stat-item"><span>Учителей:</span><span class="stat-value" id="statTeachers">0</span></div>
@@ -84,179 +98,22 @@
                 <div class="stat-item"><span>Режим:</span><span class="stat-value" id="statMode">Просмотр</span></div>
             </div>
 
-            <!-- Панель администратора -->
-            <div id="adminPanel" class="admin-panel" style="display:none;">
-                <div class="admin-title">Панель администратора</div>
-
-                <div class="admin-section-title">Редактор занятий</div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label class="form-label">День</label>
-                        <select id="adminDay" class="form-select"></select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Урок</label>
-                        <select id="adminLesson" class="form-select"></select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Класс</label>
-                        <select id="adminClass" class="form-select"></select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Предмет</label>
-                        <input type="text" id="adminSubject" class="form-input" placeholder="Математика" list="subjectsList">
-                        <datalist id="subjectsList"></datalist>
-                        <datalist id="teachersDatalist"></datalist>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Учителя (можно несколько)</label>
-                        <div class="multiselect" id="teacherMultiselect" data-placeholder="Выберите учителей">
-                            <button type="button" class="multiselect-btn" onclick="toggleMultiselect('teacherMultiselect')">
-                                <span class="multiselect-text">Выберите учителей</span>
-                                <span class="multiselect-arrow">▾</span>
-                            </button>
-                            <div class="multiselect-dropdown" id="teacherMultiselectDropdown"></div>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Кабинет</label>
-                        <input type="text" id="adminRoom" class="form-input" placeholder="305 / Актовый зал">
-                    </div>
-                </div>
-                <div class="admin-actions">
-                    <button class="btn btn-success" onclick="addLesson()">Добавить</button>
-                    <button class="btn btn-primary" onclick="updateLesson()">Обновить</button>
-                    <button class="btn btn-danger" onclick="deleteLesson()">Удалить</button>
-                    <button class="btn btn-secondary" onclick="clearAdminForm()">Очистить</button>
-                </div>
-
-                <div class="admin-section-title">Расписание звонков</div>
-                <div class="bell-times-grid" id="bellTimesGrid"></div>
-                <div class="admin-actions">
-                    <button class="btn btn-primary" onclick="saveBellTimes()">Сохранить звонки</button>
-                    <button class="btn btn-secondary" onclick="resetBellTimes()">Сбросить по умолчанию</button>
-                </div>
-
-                <div class="admin-section-title">Количество уроков в день</div>
-                <div class="lessons-counter">
-                    <button onclick="changeLessonsCount(-1)">-</button>
-                    <span class="count-value" id="lessonsCountValue">7</span>
-                    <button onclick="changeLessonsCount(1)">+</button>
-                    <span style="color:var(--color-text-light);font-size:0.85rem;">(от 1 до 10)</span>
-                </div>
-
-                <div class="admin-section-title">Замена на дату</div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label class="form-label">Дата</label>
-                        <input type="date" id="overrideDate" class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Урок</label>
-                        <select id="overrideLesson" class="form-select"></select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Класс</label>
-                        <select id="overrideClass" class="form-select"></select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Тип</label>
-                        <select id="overrideType" class="form-select">
-                            <option value="replace">Замена</option>
-                            <option value="cancel">Отмена урока</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Предмет</label>
-                        <input type="text" id="overrideSubject" class="form-input" placeholder="Физика" list="subjectsList">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Учитель</label>
-                        <input type="text" id="overrideTeacher" class="form-input" placeholder="Иванов И.И." list="teachersDatalist">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Кабинет</label>
-                        <input type="text" id="overrideRoom" class="form-input" placeholder="305">
-                    </div>
-                </div>
-                <div class="admin-actions">
-                    <button class="btn btn-success" onclick="saveOverride()">Сохранить замену</button>
-                    <button class="btn btn-danger" onclick="deleteOverride()">Удалить замену</button>
-                </div>
-
-                <div class="admin-section-title">Классы</div>
-                <div class="list-editor" id="classesEditorList"></div>
-                <div class="list-editor-actions">
-                    <input type="text" id="newClassInput" placeholder="5В" maxlength="5">
-                    <button class="btn btn-success" onclick="addClass()">Добавить класс</button>
-                </div>
-                <p style="margin:0.4rem 0 0;font-size:0.8rem;color:var(--color-text-light);">
-                    Уроки удалённого класса остаются в базе. Добавьте класс обратно — они вернутся.
-                </p>
-
-                <div class="admin-section-title">Каникулы и нерабочие дни</div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label class="form-label">Начало</label>
-                        <input type="date" id="holidayStart" class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Конец</label>
-                        <input type="date" id="holidayEnd" class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Название</label>
-                        <input type="text" id="holidayName" class="form-input" placeholder="Осенние каникулы">
-                    </div>
-                </div>
-                <div class="admin-actions">
-                    <button class="btn btn-success" onclick="addHoliday()">Добавить каникулы</button>
-                </div>
-                <div class="list-editor" id="holidaysEditorList"></div>
-
-                <div class="admin-section-title">Списки учителей и предметов</div>
-                <div class="lists-grid">
-                    <div>
-                        <div class="form-label" style="margin-bottom:0.4rem;">Учителя</div>
-                        <div class="list-editor" id="teachersEditorList"></div>
-                        <div class="list-editor-actions">
-                            <input type="text" id="newTeacherInput" placeholder="Иванов И.И.">
-                            <button class="btn btn-success" onclick="addTeacher()">Добавить</button>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="form-label" style="margin-bottom:0.4rem;">Предметы</div>
-                        <div class="list-editor" id="subjectsEditorList"></div>
-                        <div class="list-editor-actions">
-                            <input type="text" id="newSubjectInput" placeholder="Математика">
-                            <button class="btn btn-success" onclick="addSubject()">Добавить</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="admin-actions" style="margin-top:1.5rem; border-top:1px solid var(--color-blue-pale); padding-top:1rem;">
-                    <button class="btn btn-secondary" onclick="exportData()">Экспорт JSON</button>
-                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">Импорт JSON</button>
-                    <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(this)">
-                </div>
-            </div>
-
             <!-- Выбор дня -->
             <div class="day-selector">
                 <span class="day-selector-label">День недели:</span>
-                <button class="day-btn active" data-day="0" onclick="selectDay(0)">Понедельник</button>
-                <button class="day-btn" data-day="1" onclick="selectDay(1)">Вторник</button>
-                <button class="day-btn" data-day="2" onclick="selectDay(2)">Среда</button>
-                <button class="day-btn" data-day="3" onclick="selectDay(3)">Четверг</button>
-                <button class="day-btn" data-day="4" onclick="selectDay(4)">Пятница</button>
+                <button class="day-btn active" data-day="0" onclick="selectDay(0)"><span class="day-full">Понедельник</span><span class="day-short">Пн</span></button>
+                <button class="day-btn" data-day="1" onclick="selectDay(1)"><span class="day-full">Вторник</span><span class="day-short">Вт</span></button>
+                <button class="day-btn" data-day="2" onclick="selectDay(2)"><span class="day-full">Среда</span><span class="day-short">Ср</span></button>
+                <button class="day-btn" data-day="3" onclick="selectDay(3)"><span class="day-full">Четверг</span><span class="day-short">Чт</span></button>
+                <button class="day-btn" data-day="4" onclick="selectDay(4)"><span class="day-full">Пятница</span><span class="day-short">Пт</span></button>
             </div>
 
             <!-- Выбор даты -->
             <div class="date-bar">
                 <label class="filter-label" for="datePicker">Дата:</label>
-                <button class="btn btn-secondary btn-small" onclick="shiftDate(-1)" title="Предыдущий день">‹</button>
+                <button class="btn btn-secondary btn-small" onclick="shiftDate(-1)" title="Предыдущий день" aria-label="Предыдущий день">←</button>
                 <input type="date" id="datePicker" class="form-input date-input" onchange="selectDate(this.value)">
-                <button class="btn btn-secondary btn-small" onclick="shiftDate(1)" title="Следующий день">›</button>
+                <button class="btn btn-secondary btn-small" onclick="shiftDate(1)" title="Следующий день" aria-label="Следующий день">→</button>
                 <button class="btn btn-secondary btn-small" onclick="selectDate('')">Шаблон недели</button>
                 <button class="btn btn-secondary btn-small" onclick="selectDate(todayISO())">Сегодня</button>
             </div>
@@ -264,19 +121,19 @@
             <!-- Фильтры -->
             <div class="filters-panel">
                 <div class="filter-group">
-                    <label class="filter-label">Класс</label>
+                    <label class="filter-label" for="filterClass">Класс</label>
                     <select id="filterClass" class="filter-select" onchange="applyFilters()">
                         <option value="">Все классы</option>
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label class="filter-label">Учитель</label>
+                    <label class="filter-label" for="filterTeacher">Учитель</label>
                     <select id="filterTeacher" class="filter-select" onchange="applyFilters()">
                         <option value="">Все учителя</option>
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label class="filter-label">Предмет</label>
+                    <label class="filter-label" for="filterSubject">Предмет</label>
                     <select id="filterSubject" class="filter-select" onchange="applyFilters()">
                         <option value="">Все предметы</option>
                     </select>
@@ -309,7 +166,164 @@
                 </div>
                 <div id="mobileScheduleList" class="mobile-schedule-list"></div>
             </div>
-        </div>
+            <!-- Панель администратора -->
+            <div id="adminPanel" class="admin-panel" style="display:none;">
+                <div class="admin-title">Панель администратора</div>
+
+                <div class="admin-section-title">Редактор занятий</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="adminDay">День</label>
+                        <select id="adminDay" class="form-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="adminLesson">Урок</label>
+                        <select id="adminLesson" class="form-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="adminClass">Класс</label>
+                        <select id="adminClass" class="form-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="adminSubject">Предмет</label>
+                        <input type="text" id="adminSubject" class="form-input" placeholder="Математика" list="subjectsList">
+                        <datalist id="subjectsList"></datalist>
+                        <datalist id="teachersDatalist"></datalist>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Учителя (можно несколько)</label>
+                        <div class="multiselect" id="teacherMultiselect" data-placeholder="Выберите учителей">
+                            <button type="button" class="multiselect-btn" onclick="toggleMultiselect('teacherMultiselect')">
+                                <span class="multiselect-text">Выберите учителей</span>
+                                <span class="multiselect-arrow">▾</span>
+                            </button>
+                            <div class="multiselect-dropdown" id="teacherMultiselectDropdown"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="adminRoom">Кабинет</label>
+                        <input type="text" id="adminRoom" class="form-input" placeholder="305 / Актовый зал">
+                    </div>
+                </div>
+                <div class="admin-actions">
+                    <button class="btn btn-success" onclick="addLesson()">Добавить</button>
+                    <button class="btn btn-primary" onclick="updateLesson()">Обновить</button>
+                    <button class="btn btn-danger" onclick="deleteLesson()">Удалить</button>
+                    <button class="btn btn-secondary" onclick="clearAdminForm()">Очистить</button>
+                </div>
+
+                <div class="admin-section-title">Расписание звонков</div>
+                <div class="bell-times-grid" id="bellTimesGrid"></div>
+                <div class="admin-actions">
+                    <button class="btn btn-primary" onclick="saveBellTimes()">Сохранить звонки</button>
+                    <button class="btn btn-secondary" onclick="resetBellTimes()">Сбросить по умолчанию</button>
+                </div>
+
+                <div class="admin-section-title">Количество уроков в день</div>
+                <div class="lessons-counter">
+                    <button onclick="changeLessonsCount(-1)">-</button>
+                    <span class="count-value" id="lessonsCountValue">7</span>
+                    <button onclick="changeLessonsCount(1)">+</button>
+                    <span style="color:var(--text-soft);font-size:0.85rem;">(от 1 до 10)</span>
+                </div>
+
+                <div class="admin-section-title">Замена на дату</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="overrideDate">Дата</label>
+                        <input type="date" id="overrideDate" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="overrideLesson">Урок</label>
+                        <select id="overrideLesson" class="form-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="overrideClass">Класс</label>
+                        <select id="overrideClass" class="form-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="overrideType">Тип</label>
+                        <select id="overrideType" class="form-select">
+                            <option value="replace">Замена</option>
+                            <option value="cancel">Отмена урока</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="overrideSubject">Предмет</label>
+                        <input type="text" id="overrideSubject" class="form-input" placeholder="Физика" list="subjectsList">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="overrideTeacher">Учитель</label>
+                        <input type="text" id="overrideTeacher" class="form-input" placeholder="Иванов И.И." list="teachersDatalist">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="overrideRoom">Кабинет</label>
+                        <input type="text" id="overrideRoom" class="form-input" placeholder="305">
+                    </div>
+                </div>
+                <div class="admin-actions">
+                    <button class="btn btn-success" onclick="saveOverride()">Сохранить замену</button>
+                    <button class="btn btn-danger" onclick="deleteOverride()">Удалить замену</button>
+                </div>
+
+                <div class="admin-section-title">Классы</div>
+                <div class="list-editor" id="classesEditorList"></div>
+                <div class="list-editor-actions">
+                    <input type="text" id="newClassInput" placeholder="5В" maxlength="5" aria-label="Новый класс">
+                    <button class="btn btn-success" onclick="addClass()">Добавить класс</button>
+                </div>
+                <p style="margin:0.4rem 0 0;font-size:0.8rem;color:var(--text-soft);">
+                    Уроки удалённого класса остаются в базе. Добавьте класс обратно — они вернутся.
+                </p>
+
+                <div class="admin-section-title">Каникулы и нерабочие дни</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="holidayStart">Начало</label>
+                        <input type="date" id="holidayStart" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="holidayEnd">Конец</label>
+                        <input type="date" id="holidayEnd" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="holidayName">Название</label>
+                        <input type="text" id="holidayName" class="form-input" placeholder="Осенние каникулы">
+                    </div>
+                </div>
+                <div class="admin-actions">
+                    <button class="btn btn-success" onclick="addHoliday()">Добавить каникулы</button>
+                </div>
+                <div class="list-editor" id="holidaysEditorList"></div>
+
+                <div class="admin-section-title">Списки учителей и предметов</div>
+                <div class="lists-grid">
+                    <div>
+                        <div class="form-label" style="margin-bottom:0.4rem;">Учителя</div>
+                        <div class="list-editor" id="teachersEditorList"></div>
+                        <div class="list-editor-actions">
+                            <input type="text" id="newTeacherInput" placeholder="Иванов И.И." aria-label="Новый учитель">
+                            <button class="btn btn-success" onclick="addTeacher()">Добавить</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="form-label" style="margin-bottom:0.4rem;">Предметы</div>
+                        <div class="list-editor" id="subjectsEditorList"></div>
+                        <div class="list-editor-actions">
+                            <input type="text" id="newSubjectInput" placeholder="Математика" aria-label="Новый предмет">
+                            <button class="btn btn-success" onclick="addSubject()">Добавить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-actions" style="margin-top:1.5rem; border-top:1px solid var(--border); padding-top:1rem;">
+                    <button class="btn btn-secondary" onclick="exportData()">Экспорт JSON</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">Импорт JSON</button>
+                    <input type="file" id="importFile" accept=".json" style="display:none;" aria-label="Файл импорта" onchange="importData(this)">
+                </div>
+            </div>
+
+        </main>
     </div>
 
     <!-- Модальное окно входа -->
@@ -318,11 +332,11 @@
             <div class="modal-header">Вход в систему</div>
             <div class="modal-body">
                 <div class="input-group">
-                    <label>Email</label>
+                    <label for="loginUsername">Email</label>
                     <input type="email" id="loginUsername" placeholder="admin@school.local" autocomplete="off">
                 </div>
                 <div class="input-group">
-                    <label>Пароль</label>
+                    <label for="loginPassword">Пароль</label>
                     <input type="password" id="loginPassword" placeholder="Введите пароль">
                 </div>
                 <div class="error-msg" id="loginError">Неверный email или пароль</div>

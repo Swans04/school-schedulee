@@ -46,6 +46,7 @@ function currentDayLessons() {
 function refreshScheduleViews() {
     renderSchedule();
     renderMobileSchedule();
+    updateStats();
     updateConflicts();
 }
 

@@ -21,10 +21,13 @@
 - Vite: сборка, dev-сервер, один хешированный JS-бандл на страницу и хешированный CSS.
 - JavaScript: исходники в `src/js`, каждый файл — ES-модуль; общие имена пока вынесены в `window`.
 - Firebase SDK ставится из npm и собирается Vite, CDN не используется. API пока compat.
+- Шрифт Onest (кириллица) из Fontsource, self-hosted.
 - Firebase Hosting.
 - Firebase Authentication (email и пароль).
 - Cloud Firestore (compat SDK 10.7).
 - Node.js 20+ для сборки и тестов.
+
+Дизайн-система — `docs/DESIGN.md`. Основа: Cal.com и Notion из awesome-design-md, шрифт выбран по taste-skill.
 
 ## Структура
 
