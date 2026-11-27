@@ -74,6 +74,11 @@ function renderMobileSchedule() {
         return;
     }
 
+    if (currentDay > 4 && overridesData.length === 0) {
+        list.innerHTML = '<div class="mobile-empty">Выходной день</div>';
+        return;
+    }
+
     const filterTeacher = document.getElementById('filterTeacher').value;
     const filterSubject = document.getElementById('filterSubject').value;
 

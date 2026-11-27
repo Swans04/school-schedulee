@@ -49,11 +49,20 @@ async function performLogin() {
         }
 
         // Если открыта школа, а пользователь не из неё
-        if (currentSchoolId && u.schoolId && u.schoolId !== currentSchoolId) {
-            await auth.signOut();
-            errEl.textContent = 'У вас нет доступа к этой школе';
-            errEl.style.display = 'block';
-            return;
+        if (currentSchoolId && u.schoolId !== currentSchoolId) {
+            // Супер-админ платформы может открыть любую школу.
+            let superAdmin = false;
+            try {
+                superAdmin = (await db.collection('superAdmins').doc(uid).get()).exists;
+            } catch (e) {
+                superAdmin = false;
+            }
+            if (!superAdmin) {
+                await auth.signOut();
+                errEl.textContent = 'У вас нет доступа к этой школе';
+                errEl.style.display = 'block';
+                return;
+            }
         }
 
         closeLoginModal();
@@ -69,6 +78,34 @@ async function logout() {
     await auth.signOut();
 }
 
+// Читает профиль пользователя из Firestore. Возвращает null, если доступа нет.
+async function resolveAccess(user) {
+    try {
+        const doc = await db.collection('users').doc(user.uid).get();
+        if (!doc.exists) return null;
+
+        const u = doc.data();
+        if (u.status !== 'active' || u.role !== 'admin') return null;
+
+        let superAdmin = false;
+        try {
+            superAdmin = (await db.collection('superAdmins').doc(user.uid).get()).exists;
+        } catch (e) {
+            superAdmin = false;
+        }
+
+        return {
+            uid: user.uid,
+            email: u.email || user.email,
+            schoolId: u.schoolId || '',
+            superAdmin
+        };
+    } catch (e) {
+        console.error('Не удалось прочитать профиль пользователя:', e);
+        return null;
+    }
+}
+
 auth.onAuthStateChanged(async (user) => {
     const loginBtn = document.getElementById('loginBtn');
     const logoutBtn = document.getElementById('logoutBtn');
@@ -80,11 +117,27 @@ auth.onAuthStateChanged(async (user) => {
     if (!loginBtn) return;
 
     if (user) {
-        currentUser = user;
+        const profile = await resolveAccess(user);
+
+        // Сессия осталась, а доступа уже нет: уволен, заблокирован, сменил школу.
+        if (!profile) {
+            await auth.signOut();
+            showNotification('Нет доступа к панели администратора', 'error');
+            return;
+        }
+
+        // Админ другой школы не должен видеть панель на чужой школе.
+        if (currentSchoolId && profile.schoolId !== currentSchoolId && !profile.superAdmin) {
+            await auth.signOut();
+            showNotification('У вас нет доступа к этой школе', 'error');
+            return;
+        }
+
+        currentUser = profile;
         loginBtn.style.display = 'none';
         logoutBtn.style.display = 'inline-flex';
         userBadge.style.display = 'inline-flex';
-        userBadge.textContent = user.email;
+        userBadge.textContent = profile.email;
         adminPanel.style.display = 'block';
         statsBar.classList.add('visible');
 

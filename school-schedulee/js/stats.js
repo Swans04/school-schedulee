@@ -1,6 +1,16 @@
 // ==================== СТАТИСТИКА ====================
 function updateStats() {
     document.getElementById('statClasses').textContent = CLASSES.length;
-    document.getElementById('statTeachers').textContent = new Set(scheduleData.map(l => l.teacher)).size;
+
+    const teachers = new Set();
+    scheduleData.forEach(l => {
+        String(l.teacher || '')
+            .split('/')
+            .map(s => s.trim())
+            .filter(Boolean)
+            .forEach(t => teachers.add(t));
+    });
+
+    document.getElementById('statTeachers').textContent = teachers.size;
     document.getElementById('statLessons').textContent = scheduleData.length;
 }

@@ -6,8 +6,16 @@ async function changeLessonsCount(delta) {
         showNotification('Количество уроков: от 1 до 10', 'error');
         return;
     }
+    const previous = lessonsPerDay;
     lessonsPerDay = newCount;
-    await saveSettingsToFirestore();
+    try {
+        await saveSettingsToFirestore();
+    } catch (e) {
+        console.error('Ошибка сохранения количества уроков:', e);
+        lessonsPerDay = previous;
+        showNotification('Не удалось сохранить количество уроков', 'error');
+        return;
+    }
     updateLessonsCountUI();
     renderBellTimesEditor();
     renderAdminLessonSelect();

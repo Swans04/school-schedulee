@@ -39,21 +39,16 @@ async function importData(input) {
             if (data.subjects) subjectsList = data.subjects;
             if (data.lessonsPerDay) lessonsPerDay = data.lessonsPerDay;
 
-            await saveSettingsToFirestore();
-            await saveTeachersToFirestore();
-            await saveSubjectsToFirestore();
-
-            // Удаляем старое расписание этой школы
+            // Сначала пишем новое расписание, потом удаляем лишнее.
+            // Так падение посередине не оставляет школу без расписания.
             const snap = await scheduleCol().get();
-            const batch = db.batch();
-            snap.docs.forEach(d => batch.delete(d.ref));
-            await batch.commit();
+            const incoming = new Set();
 
-            // Записываем новое
-            const batch2 = db.batch();
+            const batch = db.batch();
             data.schedule.forEach(l => {
                 const docId = l.day + '_' + l.lesson + '_' + l.class;
-                batch2.set(scheduleCol().doc(docId), {
+                incoming.add(docId);
+                batch.set(scheduleCol().doc(docId), {
                     class: l.class,
                     day: l.day,
                     lesson: l.lesson,
@@ -62,7 +57,14 @@ async function importData(input) {
                     room: l.room
                 });
             });
-            await batch2.commit();
+            snap.docs.forEach(d => {
+                if (!incoming.has(d.id)) batch.delete(d.ref);
+            });
+            await batch.commit();
+
+            await saveSettingsToFirestore();
+            await saveTeachersToFirestore();
+            await saveSubjectsToFirestore();
 
             await loadScheduleForDay(currentDay);
             refreshUI();

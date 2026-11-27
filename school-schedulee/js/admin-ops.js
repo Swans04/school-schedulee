@@ -8,6 +8,19 @@ async function addLesson() {
     const subject = document.getElementById('adminSubject').value.trim();
     const room = document.getElementById('adminRoom').value.trim();
 
+    if (!Number.isInteger(day) || day < 0 || day > 6) {
+        showNotification('Выберите день недели', 'error');
+        return;
+    }
+    if (!Number.isInteger(lesson) || lesson < 0 || lesson >= lessonsPerDay) {
+        showNotification('Выберите урок', 'error');
+        return;
+    }
+    if (!CLASSES.includes(cls)) {
+        showNotification('Выберите класс', 'error');
+        return;
+    }
+
     // Собираем учителей из чекбоксов
     const teachers = getSelectedTeachers();
     const teacher = teachers.join(' / ');

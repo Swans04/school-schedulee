@@ -153,6 +153,12 @@ async function saveOverride() {
     const room = document.getElementById('overrideRoom').value.trim();
 
     if (!date) { showNotification('Укажите дату замены', 'error'); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { showNotification('Неверная дата', 'error'); return; }
+    if (!CLASSES.includes(cls)) { showNotification('Выберите класс', 'error'); return; }
+    if (!Number.isInteger(lesson) || lesson < 0 || lesson >= lessonsPerDay) {
+        showNotification('Выберите урок', 'error');
+        return;
+    }
     if (!cancel && !subject) { showNotification('Укажите предмет', 'error'); return; }
 
     try {
@@ -178,6 +184,12 @@ async function deleteOverride() {
     const cls = document.getElementById('overrideClass').value;
 
     if (!date) { showNotification('Укажите дату', 'error'); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { showNotification('Неверная дата', 'error'); return; }
+    if (!CLASSES.includes(cls)) { showNotification('Выберите класс', 'error'); return; }
+    if (!Number.isInteger(lesson) || lesson < 0 || lesson >= lessonsPerDay) {
+        showNotification('Выберите урок', 'error');
+        return;
+    }
 
     try {
         await deleteOverrideFromFirestore(date, lesson, cls);

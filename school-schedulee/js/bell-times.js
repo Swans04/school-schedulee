@@ -31,8 +31,16 @@ async function saveBellTimes() {
         }
         newTimes.push(start + ' - ' + end);
     }
+    const previous = bellTimes;
     bellTimes = newTimes;
-    await saveSettingsToFirestore();
+    try {
+        await saveSettingsToFirestore();
+    } catch (e) {
+        console.error('Ошибка сохранения звонков:', e);
+        bellTimes = previous;
+        showNotification('Не удалось сохранить звонки', 'error');
+        return;
+    }
     renderSchedule();
     showNotification('Звонки сохранены', 'success');
 }
@@ -40,8 +48,16 @@ async function saveBellTimes() {
 async function resetBellTimes() {
     if (!checkAdmin()) return;
     if (!confirm('Сбросить звонки по умолчанию?')) return;
+    const previous = bellTimes;
     bellTimes = [...DEFAULT_BELL_TIMES];
-    await saveSettingsToFirestore();
+    try {
+        await saveSettingsToFirestore();
+    } catch (e) {
+        console.error('Ошибка сброса звонков:', e);
+        bellTimes = previous;
+        showNotification('Не удалось сбросить звонки', 'error');
+        return;
+    }
     renderBellTimesEditor();
     renderSchedule();
     showNotification('Звонки сброшены', 'success');
