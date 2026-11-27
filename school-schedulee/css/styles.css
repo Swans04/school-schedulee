@@ -40,10 +40,6 @@
     --shadow: 0 12px 32px rgba(28, 27, 24, 0.12);
 
     --snow-line: rgba(120, 170, 215, 0.5);
-    --snow-flake: #9dc1e4;
-    --snow-particle: rgba(110, 155, 200, 0.45);
-    --snow-pile: #F4FAFF;
-    --snow-shadow: rgba(105, 150, 195, 0.32);
 
     --font: "Onest Variable", Onest, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -83,10 +79,6 @@
     --shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
 
     --snow-line: rgba(255, 255, 255, 0.2);
-    --snow-flake: #e6f0fa;
-    --snow-particle: rgba(255, 255, 255, 0.65);
-    --snow-pile: #E9F3FE;
-    --snow-shadow: rgba(190, 220, 255, 0.25);
 }
 
 /* ---------- База ---------- */
@@ -2064,38 +2056,6 @@ button {
 }
 
 /* ---------- Новогодний сезон ---------- */
-#appView,
-.landing,
-.landing-header,
-.register-main,
-.superadmin-main {
-    position: relative;
-    z-index: 1;
-}
-
-.snow-layer {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.snowflake {
-    position: absolute;
-    top: -10vh;
-    color: var(--snow-particle);
-    line-height: 1;
-    animation: snow-fall linear infinite;
-    will-change: transform;
-}
-
-@keyframes snow-fall {
-    to {
-        transform: translate3d(var(--drift, 0), 120vh, 0) rotate(300deg);
-    }
-}
-
 .ny-greeting {
     display: inline-flex;
     align-items: center;
@@ -2115,62 +2075,19 @@ button {
     font-size: 14px;
 }
 
-[data-season="ny"] .schedule-container,
-[data-season="ny"] .schedule-container-mobile,
-[data-season="ny"] .landing-preview,
-[data-season="ny"] .register-card,
-[data-season="ny"] .sa-card,
-[data-season="ny"] .admin-panel {
-    position: relative;
-}
-
-[data-season="ny"] .schedule-container::before,
-[data-season="ny"] .schedule-container-mobile::before,
-[data-season="ny"] .landing-preview::before,
-[data-season="ny"] .register-card::before,
-[data-season="ny"] .sa-card::before,
-[data-season="ny"] .admin-panel::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 4;
-    height: 14px;
-    background:
-        radial-gradient(ellipse 21px 12px at 50% 100%, var(--snow-pile) 0 98%, transparent 100%) repeat-x 0 0 / 43px 14px,
-        radial-gradient(ellipse 14px 9px at 50% 100%, var(--snow-pile) 0 98%, transparent 100%) repeat-x 13px 0 / 29px 14px,
-        linear-gradient(var(--snow-pile), transparent) bottom / 100% 5px no-repeat;
-    filter: drop-shadow(0 2px 2px var(--snow-shadow));
-    opacity: 0.95;
+.snow-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
 }
 
-[data-season="ny"] .schedule-container::after,
-[data-season="ny"] .schedule-container-mobile::after,
-[data-season="ny"] .register-card::after,
-[data-season="ny"] .sa-card::after,
-[data-season="ny"] .admin-panel::after {
-    content: "❄";
-    position: absolute;
-    top: 9px;
-    right: 14px;
-    color: var(--snow-flake);
-    font-size: 14px;
-    line-height: 1;
-    opacity: 0.75;
-    pointer-events: none;
-}
-
-@media (max-width: 768px) {
-    .snowflake:nth-child(n + 17) {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .snow-layer {
-        display: none;
+@media print {
+    .snow-canvas,
+    .ny-greeting {
+        display: none !important;
     }
 }
 
@@ -2273,14 +2190,8 @@ button {
         color: #000 !important;
     }
 
-    .snow-layer,
-    .ny-greeting,
-    [data-season="ny"] .schedule-container::before,
-    [data-season="ny"] .schedule-container::after,
-    [data-season="ny"] .schedule-container-mobile::before,
-    [data-season="ny"] .schedule-container-mobile::after,
-    [data-season="ny"] .admin-panel::before,
-    [data-season="ny"] .admin-panel::after {
+    .snow-canvas,
+    .ny-greeting {
         display: none !important;
     }
 }
