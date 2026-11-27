@@ -1,18 +1,38 @@
 // ==================== ВЫБОР ДНЯ ====================
 async function selectDay(day) {
     currentDay = day;
+    currentDate = null;
+    const picker = document.getElementById('datePicker');
+    if (picker) picker.value = '';
+
     document.querySelectorAll('.day-btn').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.dataset.day) === day);
     });
 
-    const titleText = 'Расписание на ' + DAYS[day].toLowerCase();
-    document.getElementById('scheduleTitle').textContent = titleText;
-    const titleMobile = document.getElementById('scheduleTitleMobile');
-    if (titleMobile) titleMobile.textContent = titleText;
-
     await loadScheduleForDay(day);
+    overridesData = [];
+
+    updateScheduleTitles();
     renderSchedule();
     renderMobileSchedule();
+    updateConflicts();
+}
+
+// ==================== ЗАГОЛОВКИ ====================
+function updateScheduleTitles() {
+    let titleText;
+    if (currentDate) {
+        titleText = 'Расписание на ' + formatDateRu(currentDate);
+    } else if (currentDay > 4) {
+        titleText = 'Выходной день';
+    } else {
+        titleText = 'Расписание на ' + (DAYS_ACCUSATIVE[currentDay] || DAYS[currentDay].toLowerCase());
+    }
+
+    const title = document.getElementById('scheduleTitle');
+    if (title) title.textContent = titleText;
+    const titleMobile = document.getElementById('scheduleTitleMobile');
+    if (titleMobile) titleMobile.textContent = titleText;
 }
 
 // ==================== ФОРМАТИРОВАНИЕ УЧИТЕЛЕЙ ====================
@@ -57,9 +77,10 @@ function renderMobileSchedule() {
     const filterTeacher = document.getElementById('filterTeacher').value;
     const filterSubject = document.getElementById('filterSubject').value;
 
-    let lessons = scheduleData.filter(l =>
-        l.day === currentDay && l.class === cls
-    );
+    let lessons = [];
+    for (let n = 0; n < lessonsPerDay; n++) {
+        lessonsForCell(n, cls).forEach(l => lessons.push({ ...l, lesson: n }));
+    }
 
     if (filterTeacher) lessons = lessons.filter(l => lessonHasTeacher(l, filterTeacher));
     if (filterSubject) lessons = lessons.filter(l => l.subject === filterSubject);
@@ -87,8 +108,11 @@ function renderMobileSchedule() {
         html +=   '</div>';
         html +=   '<div class="mobile-lesson-body">';
         byLesson[num].forEach(l => {
-            html += '<div class="mobile-lesson-item">';
-            html +=   '<div class="mobile-subject">' + escapeHtml(l.subject) + '</div>';
+            const badge = l.override
+                ? '<span class="override-badge">' + (l.cancel ? 'Отмена' : 'Замена') + '</span>'
+                : '';
+            html += '<div class="mobile-lesson-item' + (l.override ? ' is-override' : '') + '">';
+            html +=   '<div class="mobile-subject">' + badge + escapeHtml(l.subject) + '</div>';
             if (l.teacher) html += '<div class="mobile-teacher">' + formatTeachers(l.teacher) + '</div>';
             if (l.room) html += '<div class="mobile-room">' + escapeHtml(l.room) + '</div>';
             html += '</div>';
@@ -125,6 +149,12 @@ function renderSchedule() {
     });
     thead.appendChild(headerRow);
 
+    // Выходной без единой замены: таблицу не рисуем.
+    if (currentDay > 4 && overridesData.length === 0) {
+        tbody.innerHTML = '<tr><td class="empty-day" colspan="' + (classesToShow.length + 1) + '">Выходной день</td></tr>';
+        return;
+    }
+
     for (let lessonNum = 0; lessonNum < lessonsPerDay; lessonNum++) {
         const row = document.createElement('tr');
         row.className = 'lesson-row';
@@ -138,29 +168,32 @@ function renderSchedule() {
             const cell = document.createElement('td');
             cell.className = 'lesson-cell';
 
-            const lessons = scheduleData.filter(l =>
-                l.day === currentDay &&
-                l.lesson === lessonNum &&
-                l.class === cls
-            );
+            let filtered = lessonsForCell(lessonNum, cls);
 
-            let filtered = lessons;
             if (filterTeacher) filtered = filtered.filter(l => lessonHasTeacher(l, filterTeacher));
             if (filterSubject) filtered = filtered.filter(l => l.subject === filterSubject);
 
             if (filtered.length > 0) {
                 cell.innerHTML = filtered.map(l => {
+                    const badge = l.override
+                        ? '<span class="override-badge">' + (l.cancel ? 'Отмена' : 'Замена') + '</span>'
+                        : '';
+                    const original = l.originalSubject
+                        ? '<div class="lesson-original">было: ' + escapeHtml(l.originalSubject) + '</div>'
+                        : '';
                     const teacherHtml = l.teacher
                         ? '<div class="lesson-teacher">' + formatTeachers(l.teacher) + '</div>'
                         : '';
                     const roomHtml = l.room
                         ? '<div class="lesson-room">' + escapeHtml(l.room) + '</div>'
                         : '';
-                    return '<div class="lesson-subject">' + escapeHtml(l.subject) + '</div>' +
+                    return '<div class="lesson-subject">' + badge + escapeHtml(l.subject) + '</div>' +
                            teacherHtml +
-                           roomHtml;
+                           roomHtml +
+                           original;
                 }).join('<hr style="border:none;border-top:1px solid var(--color-border);margin:0.3rem 0;">');
                 if (filterTeacher) cell.style.backgroundColor = '#D6E8F5';
+                if (filtered.some(l => l.override)) cell.classList.add('override');
             } else {
                 cell.classList.add('empty');
                 cell.innerHTML = '<span style="color:#ccc;font-size:0.8rem;">—</span>';
@@ -172,9 +205,13 @@ function renderSchedule() {
             cell.addEventListener('contextmenu', (e) => showContextMenu(e, currentDay, lessonNum, cls));
             cell.addEventListener('click', () => {
                 if (currentUser) {
-                    document.getElementById('adminDay').value = currentDay;
-                    document.getElementById('adminLesson').value = lessonNum;
-                    document.getElementById('adminClass').value = cls;
+                    if (currentDate) {
+                        fillOverrideForm(lessonNum, cls);
+                    } else {
+                        document.getElementById('adminDay').value = currentDay;
+                        document.getElementById('adminLesson').value = lessonNum;
+                        document.getElementById('adminClass').value = cls;
+                    }
                     document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
                 }
             });

@@ -9,6 +9,13 @@ function showContextMenu(e, day, lesson, cls) {
     if (!currentUser) return;
     e.preventDefault();
     contextTarget = { day, lesson, cls };
+
+    // В режиме даты копирование шаблона не имеет смысла.
+    const copy = document.getElementById('ctxCopy');
+    const paste = document.getElementById('ctxPaste');
+    if (copy) copy.classList.toggle('disabled', !!currentDate);
+    if (paste) paste.classList.toggle('disabled', !!currentDate);
+
     const menu = document.getElementById('contextMenu');
     menu.style.left = e.pageX + 'px';
     menu.style.top = e.pageY + 'px';
@@ -17,6 +24,15 @@ function showContextMenu(e, day, lesson, cls) {
 
 function editFromContext() {
     if (!contextTarget) return;
+    document.getElementById('contextMenu').classList.remove('active');
+
+    if (currentDate) {
+        fillOverrideForm(contextTarget.lesson, contextTarget.cls);
+        document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+        showNotification('Замена подставлена в форму. Измените и нажмите "Сохранить замену"');
+        return;
+    }
+
     const lesson = scheduleData.find(l =>
         l.day === contextTarget.day &&
         l.lesson === contextTarget.lesson &&
@@ -35,22 +51,41 @@ function editFromContext() {
         : [];
     setSelectedTeachers(teachers);
 
-    document.getElementById('contextMenu').classList.remove('active');
     document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
     showNotification('Данные подставлены в форму. Измените и нажмите "Добавить"');
 }
 
-function deleteFromContext() {
+async function deleteFromContext() {
     if (!contextTarget) return;
+    document.getElementById('contextMenu').classList.remove('active');
+
+    if (currentDate) {
+        if (!checkAdmin()) return;
+        try {
+            await deleteOverrideFromFirestore(currentDate, contextTarget.lesson, contextTarget.cls);
+            await loadOverridesForDate(currentDate);
+            refreshScheduleViews();
+            showNotification('Замена удалена', 'success');
+        } catch (e) {
+            console.error('Ошибка удаления замены:', e);
+            showNotification('Ошибка удаления замены', 'error');
+        }
+        return;
+    }
+
     document.getElementById('adminDay').value = contextTarget.day;
     document.getElementById('adminLesson').value = contextTarget.lesson;
     document.getElementById('adminClass').value = contextTarget.cls;
-    document.getElementById('contextMenu').classList.remove('active');
     deleteLesson();
 }
 
 function copyLesson() {
     if (!contextTarget) return;
+    if (currentDate) {
+        showNotification('В режиме даты копирование недоступно', 'error');
+        document.getElementById('contextMenu').classList.remove('active');
+        return;
+    }
     const lesson = scheduleData.find(l =>
         l.day === contextTarget.day &&
         l.lesson === contextTarget.lesson &&
@@ -68,6 +103,11 @@ function copyLesson() {
 async function pasteLesson() {
     if (!contextTarget || !clipboardLesson) {
         showNotification('Нечего вставлять', 'error');
+        return;
+    }
+    if (currentDate) {
+        showNotification('В режиме даты вставка недоступна', 'error');
+        document.getElementById('contextMenu').classList.remove('active');
         return;
     }
     try {

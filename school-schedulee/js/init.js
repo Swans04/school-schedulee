@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.log('Школа:', currentSchoolId);
 
     initAdminSelects();
+    initOverrideSelects();
     initMobileClassSelect();
     initFilters();
     setupContextMenu();

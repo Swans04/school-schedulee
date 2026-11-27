@@ -10,6 +10,9 @@ function settingsCol() {
 function scheduleCol() {
     return schoolRoot().collection('schedule');
 }
+function overridesCol() {
+    return schoolRoot().collection('overrides');
+}
 
 // --- Загрузка всех данных при входе админа (только чтение, без автосоздания) ---
 async function loadAllFromFirestore() {
@@ -133,4 +136,24 @@ async function saveLessonToFirestore(lesson) {
 async function deleteLessonFromFirestore(day, lesson, cls) {
     const docId = day + '_' + lesson + '_' + cls;
     await scheduleCol().doc(docId).delete();
+}
+
+// --- Замены на дату ---
+async function saveOverrideToFirestore(override) {
+    const docId = override.date + '_' + override.lesson + '_' + override.class;
+    await overridesCol().doc(docId).set({
+        date: override.date,
+        lesson: override.lesson,
+        class: override.class,
+        cancel: !!override.cancel,
+        subject: override.subject || '',
+        teacher: override.teacher || '',
+        room: override.room || '',
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+}
+
+async function deleteOverrideFromFirestore(date, lesson, cls) {
+    const docId = date + '_' + lesson + '_' + cls;
+    await overridesCol().doc(docId).delete();
 }

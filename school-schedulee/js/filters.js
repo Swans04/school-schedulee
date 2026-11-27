@@ -58,6 +58,17 @@ function updateFilterOptions() {
             subjectsDataList.appendChild(o);
         });
     }
+
+    // datalist учителей (для формы замен)
+    const teachersDataList = document.getElementById('teachersDatalist');
+    if (teachersDataList) {
+        teachersDataList.innerHTML = '';
+        allTeachers.forEach(t => {
+            const o = document.createElement('option');
+            o.value = t;
+            teachersDataList.appendChild(o);
+        });
+    }
 }
 
 function applyFilters() {

@@ -114,10 +114,18 @@ function refreshUI() {
     updateLessonsCountUI();
     renderBellTimesEditor();
     updateFilterOptions();
+    updateScheduleTitles();
     renderSchedule();
     renderMobileSchedule();
+    updateConflicts();
     updateStats();
     renderTeacherMultiselect([]);
+    initOverrideSelects();
+
+    const overrideDate = document.getElementById('overrideDate');
+    if (overrideDate && !overrideDate.value) {
+        overrideDate.value = currentDate || todayISO();
+    }
 }
 
 function checkAdmin() {

@@ -1103,21 +1103,62 @@ body {
 }
 /* ==================== ПЕЧАТЬ ==================== */
 @media print {
-    .header, .day-selector, .filters-panel, .admin-panel, .stats-bar, .notification {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .header, .day-selector, .filters-panel, .admin-panel, .stats-bar,
+    .notification, .modal-overlay, .context-menu, .landing,
+    .schedule-container-mobile, .mobile-only, .date-bar, .conflicts-box {
         display: none !important;
     }
+
+    .desktop-only { display: block !important; }
+    .main-container { max-width: none; padding: 0; }
+
     .schedule-container {
         border: 1px solid #000;
         overflow: visible;
+        box-shadow: none;
     }
-    .schedule-table { min-width: 0; font-size: 10pt; }
+
+    .schedule-title {
+        display: block;
+        font-size: 14pt;
+        margin-bottom: 4mm;
+        color: #000;
+    }
+
+    .schedule-table {
+        min-width: 0;
+        width: 100%;
+        font-size: 9pt;
+        table-layout: fixed;
+    }
+
     .schedule-table th {
         background-color: #ddd !important;
         color: #000 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
+
+    .schedule-table tr,
+    .schedule-table td,
+    .schedule-table th {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
     .lesson-cell { min-height: auto; }
+    .lesson-subject { color: #000; }
+    .lesson-teacher, .lesson-room { color: #333; }
 }
 /* ==================== MULTISELECT ==================== */
 .multiselect {
@@ -1712,4 +1753,75 @@ body {
     .sa-actions .btn {
         flex: 1 1 100%;
     }
+}
+/* ==================== ДАТА И ЗАМЕНЫ ==================== */
+.date-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 0.75rem 0;
+    padding: 0.6rem 0.8rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+}
+
+.date-input { max-width: 200px; }
+
+.override-badge {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #fff;
+    background: var(--color-accent);
+    vertical-align: middle;
+}
+
+.lesson-cell.override { background: var(--color-blue-light); }
+
+.lesson-original {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    text-decoration: line-through;
+}
+
+.empty-day {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--color-text-light);
+}
+
+.conflicts-box {
+    margin: 0.75rem 0;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #E0B252;
+    border-left: 4px solid #E0B252;
+    background: #FFF8E5;
+    color: #6B4E00;
+    font-size: 0.9rem;
+}
+
+.conflicts-box .conflicts-title { font-weight: 700; margin-bottom: 0.35rem; }
+.conflicts-box ul { margin: 0; padding-left: 1.1rem; }
+
+.mobile-lesson-item.is-override {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 0.5rem;
+}
+
+:root[data-theme="dark"] .conflicts-box {
+    background: #2E2A1C;
+    color: #F0D9A0;
+    border-color: #6B5A2A;
+}
+
+:root[data-theme="dark"] .date-bar { background: #1A1A1A; }
+.context-menu-item.disabled {
+    opacity: 0.4;
+    pointer-events: none;
 }

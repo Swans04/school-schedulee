@@ -1,0 +1,218 @@
+// ==================== ЗАМЕНЫ НА ДАТУ ====================
+
+// Слияние шаблона урока с заменой. Чистая функция, покрыта тестами.
+function applyOverride(baseLessons, override) {
+    if (!override) return baseLessons;
+
+    if (override.cancel) {
+        return [{ cancel: true, override: true, subject: 'Отмена урока', teacher: '', room: '' }];
+    }
+
+    const original = baseLessons[0] || null;
+    return [{
+        subject: override.subject || (original ? original.subject : ''),
+        teacher: override.teacher || (original ? original.teacher : ''),
+        room: override.room || (original ? original.room : ''),
+        override: true,
+        originalSubject: original && original.subject ? original.subject : ''
+    }];
+}
+
+function getOverrideFor(lesson, cls) {
+    if (!currentDate) return null;
+    return overridesData.find(o => o.lesson === lesson && o.class === cls) || null;
+}
+
+function lessonsForCell(lesson, cls) {
+    const base = scheduleData.filter(l =>
+        l.day === currentDay && l.lesson === lesson && l.class === cls
+    );
+    return applyOverride(base, getOverrideFor(lesson, cls));
+}
+
+// Все уроки выбранного дня после замен. Нужны для проверки конфликтов.
+function currentDayLessons() {
+    const lessons = [];
+    CLASSES.forEach(cls => {
+        for (let n = 0; n < lessonsPerDay; n++) {
+            lessonsForCell(n, cls).forEach(l => {
+                if (!l.cancel) lessons.push({ ...l, class: cls, lesson: n });
+            });
+        }
+    });
+    return lessons;
+}
+
+function refreshScheduleViews() {
+    renderSchedule();
+    renderMobileSchedule();
+    updateConflicts();
+}
+
+// ---------- Загрузка ----------
+
+async function loadOverridesForDate(date) {
+    if (!date) {
+        overridesData = [];
+        return;
+    }
+    try {
+        const snapshot = await overridesCol().where('date', '==', date).get();
+        overridesData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch (e) {
+        console.error('Ошибка загрузки замен:', e);
+        overridesData = [];
+    }
+}
+
+// ---------- Выбор даты ----------
+
+async function selectDate(iso) {
+    currentDate = iso || null;
+
+    if (currentDate) {
+        currentDay = weekdayIndex(currentDate);
+    } else if (currentDay > 4) {
+        currentDay = 0;
+    }
+
+    document.querySelectorAll('.day-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.day) === currentDay);
+    });
+
+    const picker = document.getElementById('datePicker');
+    if (picker) picker.value = currentDate || '';
+
+    await loadScheduleForDay(currentDay);
+    await loadOverridesForDate(currentDate);
+
+    updateScheduleTitles();
+    refreshScheduleViews();
+}
+
+function initOverrideSelects() {
+    const lessonSel = document.getElementById('overrideLesson');
+    if (lessonSel) {
+        const current = lessonSel.value;
+        lessonSel.innerHTML = '';
+        for (let i = 0; i < lessonsPerDay; i++) {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.textContent = (i + 1) + ' урок';
+            lessonSel.appendChild(opt);
+        }
+        if (current) lessonSel.value = current;
+    }
+
+    const classSel = document.getElementById('overrideClass');
+    if (classSel) {
+        const current = classSel.value;
+        classSel.innerHTML = '';
+        CLASSES.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c;
+            opt.textContent = c;
+            classSel.appendChild(opt);
+        });
+        if (current) classSel.value = current;
+    }
+}
+
+// Подставляет урок из таблицы в форму замены.
+function fillOverrideForm(lesson, cls) {
+    const set = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
+    };
+
+    const override = getOverrideFor(lesson, cls);
+    const base = scheduleData.find(l =>
+        l.day === currentDay && l.lesson === lesson && l.class === cls
+    ) || {};
+
+    set('overrideDate', currentDate || todayISO());
+    set('overrideLesson', lesson);
+    set('overrideClass', cls);
+    set('overrideType', override && override.cancel ? 'cancel' : 'replace');
+    set('overrideSubject', override && !override.cancel ? override.subject : (base.subject || ''));
+    set('overrideTeacher', override && !override.cancel ? override.teacher : (base.teacher || ''));
+    set('overrideRoom', override && !override.cancel ? override.room : (base.room || ''));
+}
+
+// ---------- Сохранение ----------
+
+async function saveOverride() {
+    if (!checkAdmin()) return;
+
+    const date = document.getElementById('overrideDate').value;
+    const lesson = parseInt(document.getElementById('overrideLesson').value);
+    const cls = document.getElementById('overrideClass').value;
+    const cancel = document.getElementById('overrideType').value === 'cancel';
+    const subject = document.getElementById('overrideSubject').value.trim();
+    const teacher = document.getElementById('overrideTeacher').value.trim();
+    const room = document.getElementById('overrideRoom').value.trim();
+
+    if (!date) { showNotification('Укажите дату замены', 'error'); return; }
+    if (!cancel && !subject) { showNotification('Укажите предмет', 'error'); return; }
+
+    try {
+        await saveOverrideToFirestore({
+            date, lesson, class: cls, cancel, subject, teacher, room
+        });
+        if (currentDate === date) {
+            await loadOverridesForDate(date);
+            refreshScheduleViews();
+        }
+        showNotification('Замена сохранена', 'success');
+    } catch (e) {
+        console.error('Ошибка сохранения замены:', e);
+        showNotification('Ошибка сохранения замены', 'error');
+    }
+}
+
+async function deleteOverride() {
+    if (!checkAdmin()) return;
+
+    const date = document.getElementById('overrideDate').value;
+    const lesson = parseInt(document.getElementById('overrideLesson').value);
+    const cls = document.getElementById('overrideClass').value;
+
+    if (!date) { showNotification('Укажите дату', 'error'); return; }
+
+    try {
+        await deleteOverrideFromFirestore(date, lesson, cls);
+        if (currentDate === date) {
+            await loadOverridesForDate(date);
+            refreshScheduleViews();
+        }
+        showNotification('Замена удалена', 'success');
+    } catch (e) {
+        console.error('Ошибка удаления замены:', e);
+        showNotification('Ошибка удаления замены', 'error');
+    }
+}
+
+// ---------- Конфликты ----------
+
+function updateConflicts() {
+    const box = document.getElementById('conflictsBox');
+    if (!box) return;
+
+    if (!currentUser) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+    }
+
+    const conflicts = findConflicts(currentDayLessons());
+    if (conflicts.length === 0) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+    }
+
+    box.style.display = 'block';
+    box.innerHTML =
+        '<div class="conflicts-title">Конфликты в расписании</div>' +
+        '<ul>' + conflicts.map(c => '<li>' + escapeHtml(conflictText(c)) + '</li>').join('') + '</ul>';
+}
