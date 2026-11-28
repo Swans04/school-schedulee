@@ -1,6 +1,8 @@
 // ==================== ГОРЯЧИЕ КЛАВИШИ ====================
 function setupKeyboard() {
-    document.addEventListener('keydown', trapLoginFocus);
+    document.addEventListener('keydown', (e) => {
+        if (typeof trapLoginFocus === 'function') trapLoginFocus(e);
+    });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeLoginModal();

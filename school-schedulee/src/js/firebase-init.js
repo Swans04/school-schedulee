@@ -22,4 +22,4 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 // Эти три имени нужны остальным модулям и inline-обработчикам.
-Object.assign(window, { firebase, auth, db });
+Object.assign(window, { firebase, auth, db, __firebaseReady: true });

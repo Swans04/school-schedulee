@@ -3,7 +3,7 @@
 // Хешированные бандлы (/assets) кешируются в рантайме при первой загрузке.
 // Firestore и Firebase — живые данные и чужие домены, их не трогаем.
 
-const CACHE = 'school-schedule-v4';
+const CACHE = 'school-schedule-v5';
 
 const ASSETS = [
     '/',
@@ -41,8 +41,26 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
+    // Хешированные бандлы и шрифты не меняются: отдаём из кеша сразу.
+    if (url.pathname.startsWith('/assets/')) {
+        event.respondWith(cacheFirst(request));
+        return;
+    }
+
     event.respondWith(networkFirst(request));
 });
+
+async function cacheFirst(request) {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+
+    const response = await fetch(request);
+    if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE).then((cache) => cache.put(request, copy));
+    }
+    return response;
+}
 
 async function networkFirst(request) {
     try {

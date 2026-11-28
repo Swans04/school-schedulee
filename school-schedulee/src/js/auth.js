@@ -171,6 +171,7 @@ auth.onAuthStateChanged(async (user) => {
         }
 
         currentUser = profile;
+        try { localStorage.setItem('schedule.admin', '1'); } catch (e) { /* приватный режим */ }
         loginBtn.style.display = 'none';
         logoutBtn.style.display = 'inline-flex';
         userBadge.style.display = 'inline-flex';
@@ -185,6 +186,7 @@ auth.onAuthStateChanged(async (user) => {
         refreshUI();
     } else {
         currentUser = null;
+        try { localStorage.removeItem('schedule.admin'); } catch (e) { /* приватный режим */ }
         loginBtn.style.display = 'inline-flex';
         logoutBtn.style.display = 'none';
         userBadge.style.display = 'none';
@@ -198,37 +200,7 @@ auth.onAuthStateChanged(async (user) => {
     }
 });
 
-function refreshUI() {
-    renderTeachersEditor();
-    renderSubjectsEditor();
-    renderClassesEditor();
-    renderHolidaysEditor();
-    updateLessonsCountUI();
-    renderBellTimesEditor();
-    updateFilterOptions();
-    updateScheduleTitles();
-    renderSchedule();
-    renderMobileSchedule();
-    updateConflicts();
-    updateStats();
-    renderTeacherMultiselect([]);
-    initOverrideSelects();
-
-    const overrideDate = document.getElementById('overrideDate');
-    if (overrideDate && !overrideDate.value) {
-        overrideDate.value = currentDate || todayISO();
-    }
-}
-
-function checkAdmin() {
-    if (!currentUser) {
-        showNotification('Необходимо войти в систему', 'error');
-        return false;
-    }
-    return true;
-}
-
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    openLoginModal, closeLoginModal, performLogin, logout, resetPassword, resolveAccess, refreshUI, checkAdmin, trapLoginFocus
+    openLoginModal, closeLoginModal, performLogin, logout, resetPassword, resolveAccess, trapLoginFocus
 });

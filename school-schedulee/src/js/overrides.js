@@ -58,8 +58,14 @@ async function loadOverridesForDate(date) {
         return;
     }
     try {
-        const snapshot = await overridesCol().where('date', '==', date).get();
-        overridesData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        let rows;
+        if (window.__firebaseReady && typeof db !== 'undefined' && db) {
+            const snapshot = await overridesCol().where('date', '==', date).get();
+            rows = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        } else {
+            rows = await restQuery('overrides', 'date', { stringValue: date });
+        }
+        overridesData = rows;
     } catch (e) {
         console.error('Ошибка загрузки замен:', e);
         overridesData = [];

@@ -14,6 +14,127 @@ function overridesCol() {
     return schoolRoot().collection('overrides');
 }
 
+// ==================== ПУБЛИЧНОЕ ЧТЕНИЕ ЧЕРЕЗ REST ====================
+// Гость не грузит Firebase SDK: читаем те же документы обычным fetch.
+const REST_BASE = 'https://firestore.googleapis.com/v1/projects/school-schedulee/databases/(default)/documents';
+const PUBLIC_CACHE_TTL = 60 * 1000;
+
+function decodeFsValue(value) {
+    if (!value) return null;
+    if ('stringValue' in value) return value.stringValue;
+    if ('integerValue' in value) return Number(value.integerValue);
+    if ('doubleValue' in value) return Number(value.doubleValue);
+    if ('booleanValue' in value) return value.booleanValue;
+    if ('timestampValue' in value) return value.timestampValue;
+    if ('nullValue' in value) return null;
+    if ('arrayValue' in value) return (value.arrayValue.values || []).map(decodeFsValue);
+    if ('mapValue' in value) return decodeFsFields(value.mapValue.fields || {});
+    return null;
+}
+
+function decodeFsFields(fields) {
+    const data = {};
+    Object.keys(fields || {}).forEach(key => {
+        data[key] = decodeFsValue(fields[key]);
+    });
+    return data;
+}
+
+function decodeFsDoc(doc) {
+    if (!doc || !doc.name) return null;
+    return {
+        id: doc.name.split('/').pop(),
+        ...decodeFsFields(doc.fields || {})
+    };
+}
+
+function publicCacheKey(part) {
+    return 'schedule.cache.' + currentSchoolId + '.' + part;
+}
+
+function readPublicCache(part, maxAge) {
+    try {
+        const raw = localStorage.getItem(publicCacheKey(part));
+        if (!raw) return null;
+        const entry = JSON.parse(raw);
+        if (maxAge != null && Date.now() - entry.ts > maxAge) return null;
+        return entry.data;
+    } catch (e) {
+        return null;
+    }
+}
+
+function writePublicCache(part, data) {
+    try {
+        localStorage.setItem(publicCacheKey(part), JSON.stringify({ ts: Date.now(), data: data }));
+    } catch (e) {
+        /* приватный режим или переполнение */
+    }
+}
+
+function clearPublicCache() {
+    try {
+        Object.keys(localStorage)
+            .filter(key => key.startsWith('schedule.cache.'))
+            .forEach(key => localStorage.removeItem(key));
+    } catch (e) { /* приватный режим */ }
+}
+
+async function restGetDoc(path) {
+    const response = await fetch(REST_BASE + '/' + path);
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error('Firestore REST ' + response.status);
+    return decodeFsDoc(await response.json());
+}
+
+async function restGetCollection(path) {
+    const response = await fetch(REST_BASE + '/' + path);
+    if (response.status === 404) return [];
+    if (!response.ok) throw new Error('Firestore REST ' + response.status);
+    const body = await response.json();
+    return (body.documents || []).map(decodeFsDoc).filter(Boolean);
+}
+
+async function restQuery(collectionId, fieldPath, value) {
+    const body = {
+        structuredQuery: {
+            from: [{ collectionId: collectionId }],
+            where: {
+                fieldFilter: {
+                    field: { fieldPath: fieldPath },
+                    op: 'EQUAL',
+                    value: value
+                }
+            }
+        }
+    };
+
+    const response = await fetch(REST_BASE + '/schools/' + currentSchoolId + ':runQuery', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+    });
+    if (!response.ok) throw new Error('Firestore REST ' + response.status);
+
+    const rows = await response.json();
+    return rows
+        .filter(row => row.document)
+        .map(row => decodeFsDoc(row.document));
+}
+
+function applySettingsData(settings) {
+    bellTimes = settings.bellTimes && settings.bellTimes.length
+        ? settings.bellTimes
+        : [...DEFAULT_BELL_TIMES];
+    lessonsPerDay = settings.lessonsPerDay || 7;
+    teachersList = settings.teachers || [...DEFAULT_TEACHERS];
+    subjectsList = settings.subjects || [...DEFAULT_SUBJECTS];
+    CLASSES = settings.classes && settings.classes.length
+        ? applyClasses(settings.classes)
+        : [...DEFAULT_CLASSES];
+    holidaysData = normalizeHolidays(settings.holidays || []);
+}
+
 // --- Загрузка всех данных при входе админа (только чтение, без автосоздания) ---
 async function loadAllFromFirestore() {
     try {
@@ -60,39 +181,34 @@ async function loadAllFromFirestore() {
     }
 }
 
-// --- Загрузка данных для гостя (только чтение) ---
+// --- Загрузка данных для гостя: REST, без Firebase SDK ---
 async function loadPublicData() {
     try {
-        const settingsDoc = await settingsCol().doc('main').get();
-        if (settingsDoc.exists) {
-            const data = settingsDoc.data();
-            bellTimes = data.bellTimes || [...DEFAULT_BELL_TIMES];
-            lessonsPerDay = data.lessonsPerDay || 7;
-        } else {
-            bellTimes = [...DEFAULT_BELL_TIMES];
-            lessonsPerDay = 7;
+        let settings = readPublicCache('settings', PUBLIC_CACHE_TTL);
+
+        if (!settings) {
+            const docs = await restGetCollection('schools/' + currentSchoolId + '/settings');
+            const byId = {};
+            docs.forEach(doc => { byId[doc.id] = doc; });
+
+            const main = byId.main || {};
+            const teachers = byId.teachers || {};
+            const subjects = byId.subjects || {};
+            const classes = byId.classes || {};
+            const holidays = byId.holidays || {};
+
+            settings = {
+                bellTimes: main.bellTimes ? main.bellTimes : [...DEFAULT_BELL_TIMES],
+                lessonsPerDay: main.lessonsPerDay ? main.lessonsPerDay : 7,
+                teachers: teachers.list ? teachers.list : [...DEFAULT_TEACHERS],
+                subjects: subjects.list ? subjects.list : [...DEFAULT_SUBJECTS],
+                classes: classes.list ? classes.list : [...DEFAULT_CLASSES],
+                holidays: holidays.ranges ? holidays.ranges : []
+            };
+            writePublicCache('settings', settings);
         }
 
-        const teachersDoc = await settingsCol().doc('teachers').get();
-        if (teachersDoc.exists) {
-            teachersList = teachersDoc.data().list || [];
-        } else {
-            teachersList = [...DEFAULT_TEACHERS];
-        }
-
-        const subjectsDoc = await settingsCol().doc('subjects').get();
-        if (subjectsDoc.exists) {
-            subjectsList = subjectsDoc.data().list || [];
-        } else {
-            subjectsList = [...DEFAULT_SUBJECTS];
-        }
-
-        const classesDoc = await settingsCol().doc('classes').get();
-        CLASSES = classesDoc.exists ? applyClasses(classesDoc.data().list) : [...DEFAULT_CLASSES];
-
-        const holidaysDoc = await settingsCol().doc('holidays').get();
-        holidaysData = holidaysDoc.exists ? normalizeHolidays(holidaysDoc.data().ranges) : [];
-
+        applySettingsData(settings);
         await loadScheduleForDay(currentDay);
     } catch (e) {
         console.error('Ошибка загрузки публичных данных:', e);
@@ -107,14 +223,44 @@ async function loadPublicData() {
 }
 
 // --- Загрузка расписания на конкретный день ---
-async function loadScheduleForDay(day) {
+async function loadScheduleForDay(day, force) {
     scheduleStatus = 'loading';
     scheduleData = [];
     refreshScheduleViews();
 
     try {
-        const snapshot = await scheduleCol().where('day', '==', day).get();
-        scheduleData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        // После входа админ читает через SDK. Гость — через REST и кеш.
+        if (window.__firebaseReady && typeof db !== 'undefined' && db) {
+            const snapshot = await scheduleCol().where('day', '==', day).get();
+            scheduleData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            scheduleStatus = 'ready';
+            refreshScheduleViews();
+            return;
+        }
+
+        const cachePart = 'day.' + day;
+        const cached = force ? null : readPublicCache(cachePart, null);
+        if (cached) {
+            scheduleData = cached;
+            scheduleStatus = 'ready';
+            refreshScheduleViews();
+
+            // Показываем кеш сразу, свежее подтягиваем в фоне.
+            restQuery('schedule', 'day', { integerValue: String(day) })
+                .then(fresh => {
+                    if (currentDay !== day) return;
+                    writePublicCache(cachePart, fresh);
+                    scheduleData = fresh;
+                    scheduleStatus = 'ready';
+                    refreshScheduleViews();
+                })
+                .catch(error => console.warn('Фоновое обновление не удалось:', error));
+            return;
+        }
+
+        const rows = await restQuery('schedule', 'day', { integerValue: String(day) });
+        writePublicCache(cachePart, rows);
+        scheduleData = rows;
         scheduleStatus = 'ready';
     } catch (e) {
         console.error('Ошибка загрузки расписания:', e);
@@ -126,7 +272,7 @@ async function loadScheduleForDay(day) {
 
 // Повторная загрузка после ошибки.
 async function retrySchedule() {
-    await loadScheduleForDay(currentDay);
+    await loadScheduleForDay(currentDay, true);
     if (currentDate) await loadOverridesForDate(currentDate);
     refreshScheduleViews();
 }
@@ -233,5 +379,5 @@ async function deleteOverrideFromFirestore(date, lesson, cls) {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    schoolRoot, settingsCol, scheduleCol, overridesCol, loadAllFromFirestore, loadPublicData, loadScheduleForDay, retrySchedule, saveSettingsToFirestore, saveTeachersToFirestore, saveSubjectsToFirestore, conflictError, isConflictError, sameVersion, saveLessonToFirestore, deleteLessonFromFirestore, saveOverrideToFirestore, deleteOverrideFromFirestore
+    schoolRoot, settingsCol, scheduleCol, overridesCol, restGetDoc, restGetCollection, restQuery, clearPublicCache, loadAllFromFirestore, loadPublicData, loadScheduleForDay, retrySchedule, saveSettingsToFirestore, saveTeachersToFirestore, saveSubjectsToFirestore, conflictError, isConflictError, sameVersion, saveLessonToFirestore, deleteLessonFromFirestore, saveOverrideToFirestore, deleteOverrideFromFirestore
 });
