@@ -148,6 +148,7 @@ auth.onAuthStateChanged(async (user) => {
     const logoutBtn = document.getElementById('logoutBtn');
     const userBadge = document.getElementById('userBadge');
     const adminPanel = document.getElementById('adminPanel');
+    const adminToggle = document.getElementById('adminToggle');
     const statsBar = document.getElementById('statsBar');
 
     // На лендинге кнопки могут не существовать
@@ -177,6 +178,7 @@ auth.onAuthStateChanged(async (user) => {
         userBadge.style.display = 'inline-flex';
         userBadge.textContent = profile.email;
         adminPanel.style.display = 'block';
+        if (adminToggle) adminToggle.style.display = 'inline-flex';
         statsBar.classList.add('visible');
 
         // Если открыт лендинг — не грузим данные школы
@@ -191,6 +193,11 @@ auth.onAuthStateChanged(async (user) => {
         logoutBtn.style.display = 'none';
         userBadge.style.display = 'none';
         adminPanel.style.display = 'none';
+        adminPanel.classList.remove('open');
+        document.body.classList.remove('admin-open');
+        const backdrop = document.getElementById('adminBackdrop');
+        if (backdrop) backdrop.classList.remove('show');
+        if (adminToggle) adminToggle.style.display = 'none';
         statsBar.classList.remove('visible');
 
         if (!currentSchoolId) return;

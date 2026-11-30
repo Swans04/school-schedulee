@@ -2345,3 +2345,230 @@ button {
 @media (max-width: 480px) {
     #printBtn { display: none; }
 }
+
+/* ---------- 1. Отмена не похожа на замену ---------- */
+.override-badge.cancel { background: var(--danger); }
+.lesson-cell.cancel { background: var(--danger-soft); }
+.lesson-cell.cancel .lesson-original { color: var(--danger); }
+.mobile-lesson-item.is-cancel { background: var(--danger-soft); }
+.mobile-lesson-item.is-cancel .mobile-subject { color: var(--danger); }
+
+/* ---------- 2. Строка статуса дня ---------- */
+.schedule-title {
+    border-bottom: 0;
+    padding-bottom: 4px;
+}
+
+.day-status {
+    padding: 0 20px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* ---------- 3. Мобильный таймлайн ---------- */
+@media (max-width: 768px) {
+    .mobile-lesson-card {
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr);
+    }
+
+    .mobile-lesson-head {
+        grid-column: 1;
+        grid-row: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 4px;
+        padding: 10px 6px;
+        border-right: 1px solid var(--border);
+        border-bottom: 0;
+        background: var(--surface-muted);
+    }
+
+    .mobile-lesson-body {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 8px 10px;
+    }
+
+    .mobile-lesson-item + .mobile-lesson-item {
+        margin-top: 6px;
+        padding-top: 6px;
+    }
+
+    .mobile-schedule-list { gap: 8px; }
+
+    .mobile-lesson-time {
+        font-size: 10.5px;
+        text-align: center;
+    }
+
+    .mobile-lesson-num {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+
+    /* ---------- 4. Липкая панель дня/класса/даты ---------- */
+    .mobile-sticky {
+        position: sticky;
+        top: var(--header-h);
+        z-index: 30;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.7fr) minmax(0, 1.1fr) auto;
+        gap: 6px;
+        order: -1;
+        margin-bottom: 10px;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+    }
+
+    .mobile-sticky select,
+    .mobile-sticky input {
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 6px 8px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 12.5px;
+    }
+
+    .mobile-sticky .btn {
+        min-height: 38px;
+        padding: 0 9px;
+        font-size: 12px;
+    }
+
+    .day-selector,
+    .date-bar,
+    .mobile-class-selector {
+        display: none !important;
+    }
+}
+
+/* ---------- 5. Скелетон загрузки ---------- */
+.skeleton {
+    display: block;
+    width: 100%;
+    height: 9px;
+    border-radius: 4px;
+    background: var(--surface-sunken);
+    animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton + .skeleton { margin-top: 6px; }
+.skeleton.short { width: 58%; }
+.skeleton-num { width: 20px; height: 20px; border-radius: 50%; margin: 0 auto; }
+.skeleton-time { width: 34px; height: 7px; margin: 6px auto 0; }
+.skeleton-row td { padding: 12px 10px; }
+.skeleton-row .row-head { background: var(--surface); }
+
+.skeleton-card {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.skeleton-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 6px;
+    border-right: 1px solid var(--border);
+    background: var(--surface-muted);
+}
+
+.skeleton-body { padding: 10px; }
+
+@keyframes skeleton-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+}
+
+@media print {
+    .day-status { display: none !important; }
+}
+/* ---------- 6. Админка в drawer ---------- */
+body.admin-open { overflow: hidden; }
+
+.admin-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    background: rgba(10, 16, 28, 0.38);
+}
+
+.admin-backdrop.show { display: block; }
+
+.admin-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    width: min(560px, 100%);
+    height: 100vh;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-right: 0;
+    border-radius: 0;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+    transform: translateX(105%);
+    transition: transform 0.2s ease;
+}
+
+.admin-panel.open { transform: none; }
+
+.admin-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.admin-drawer-head .admin-title { margin-bottom: 0; }
+
+@media (max-width: 768px) {
+    .admin-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 92vh;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        border-radius: 16px 16px 0 0;
+        transform: translateY(105%);
+        padding: 16px;
+    }
+
+    .admin-panel.open { transform: none; }
+}
+@media (min-width: 769px) {
+    .mobile-sticky { display: none; }
+}
+@media print {
+    .mobile-sticky { display: none !important; }
+}
+.logo-icon svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}

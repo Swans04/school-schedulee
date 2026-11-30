@@ -56,6 +56,7 @@ function refreshScheduleViews() {
     renderSchedule();
     renderMobileSchedule();
     updateStats();
+    updateDayStatus();
     updateConflicts();
 }
 

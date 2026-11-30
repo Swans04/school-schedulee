@@ -40,6 +40,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initAdminSelects();
     initOverrideSelects();
     initMobileClassSelect();
+    initMobileSticky();
     initFilters();
     setupContextMenu();
     setupKeyboard();

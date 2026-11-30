@@ -28,7 +28,7 @@ function editFromContext() {
 
     if (currentDate) {
         fillOverrideForm(contextTarget.lesson, contextTarget.cls);
-        document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+        openAdminPanel();
         showNotification('Замена подставлена в форму. Измените и нажмите "Сохранить замену"');
         return;
     }
@@ -52,7 +52,7 @@ function editFromContext() {
     setSelectedTeachers(teachers);
     updateAdminContext();
 
-    document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+    openAdminPanel();
     showNotification('Данные подставлены в форму. Измените и нажмите «Сохранить урок»');
 }
 

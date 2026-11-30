@@ -24,7 +24,7 @@
     <div id="landingView" class="landing" style="display:none;">
         <header class="landing-header">
             <div class="logo">
-                <div class="logo-icon">Р</div>
+                <div class="logo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="7.5" y="13" width="3.5" height="3" rx="0.8" fill="var(--accent)"/><rect x="13" y="13" width="3.5" height="3" rx="0.8" fill="currentColor" opacity="0.5"/></svg></div>
                 <span>Школьное Расписание</span>
             </div>
         </header>
@@ -77,10 +77,11 @@
         <header class="header">
             <div class="header-content">
                 <div class="logo">
-                    <div class="logo-icon">Р</div>
+                    <div class="logo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="7.5" y="13" width="3.5" height="3" rx="0.8" fill="var(--accent)"/><rect x="13" y="13" width="3.5" height="3" rx="0.8" fill="currentColor" opacity="0.5"/></svg></div>
                     <span>Школьное Расписание</span>
                 </div>
                 <div class="auth-section">
+                    <button id="adminToggle" class="btn btn-secondary" style="display:none;" onclick="openAdminPanel()">Управление</button>
                     <button id="printBtn" class="btn btn-secondary" onclick="window.print()">Печать</button>
                     <button id="themeBtn" class="btn btn-secondary theme-btn" onclick="toggleTheme()">Тёмная</button>
                     <span id="userBadge" class="user-badge" style="display:none;"></span>
@@ -92,6 +93,13 @@
 
         <main class="main-container">
             <h1 class="visually-hidden">Расписание уроков школы</h1>
+
+            <div class="mobile-sticky">
+                <select id="stickyDay" aria-label="День недели"></select>
+                <select id="stickyClass" aria-label="Класс"></select>
+                <input type="date" id="stickyDate" aria-label="Дата">
+                <button type="button" class="btn btn-secondary btn-small" onclick="selectDate('')">Неделя</button>
+            </div>
             <div class="stats-bar admin-only" id="statsBar">
                 <div class="stat-item"><span>Классов:</span><span class="stat-value" id="statClasses">0</span></div>
                 <div class="stat-item"><span>Учителей:</span><span class="stat-value" id="statTeachers">0</span></div>
@@ -152,6 +160,7 @@
             <div class="schedule-container desktop-only">
                 <div class="print-school" id="printSchool"></div>
                 <div class="schedule-title" id="scheduleTitle">Расписание на понедельник</div>
+                <div class="day-status" id="dayStatus"></div>
                 <table class="schedule-table" id="scheduleTable">
                     <caption class="visually-hidden">Расписание уроков школы</caption>
                     <thead id="scheduleHead"></thead>
@@ -162,6 +171,7 @@
             <!-- Расписание (мобильное) -->
             <div class="schedule-container-mobile mobile-only">
                 <div class="schedule-title" id="scheduleTitleMobile">Расписание на понедельник</div>
+                <div class="day-status" id="dayStatusMobile"></div>
                 <div class="mobile-class-selector">
                     <label for="mobileClassSelect">Класс:</label>
                     <select id="mobileClassSelect" onchange="onMobileClassChange()"></select>
@@ -169,8 +179,12 @@
                 <div id="mobileScheduleList" class="mobile-schedule-list"></div>
             </div>
             <!-- Панель администратора -->
-            <div id="adminPanel" class="admin-panel" style="display:none;">
-                <div class="admin-title">Панель администратора</div>
+            <div id="adminBackdrop" class="admin-backdrop" onclick="closeAdminPanel()"></div>
+            <div id="adminPanel" class="admin-panel" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+                <div class="admin-drawer-head">
+                    <div class="admin-title" id="adminTitle">Панель администратора</div>
+                    <button class="btn btn-secondary btn-small" onclick="closeAdminPanel()">Закрыть</button>
+                </div>
                 <div id="adminContext" class="admin-context">Новый урок</div>
 
                 <div class="admin-section-title">Редактор занятий</div>

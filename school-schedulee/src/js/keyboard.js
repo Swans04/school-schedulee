@@ -5,6 +5,7 @@ function setupKeyboard() {
     });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+            if (typeof closeAdminPanel === 'function') closeAdminPanel();
             closeLoginModal();
             document.getElementById('contextMenu').classList.remove('active');
         }

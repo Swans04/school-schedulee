@@ -79,6 +79,7 @@ function applyFilters() {
         if (mobileSel) mobileSel.value = classFilter.value;
     }
     updateUrlState();
+    updateSchoolIdentity();
     renderSchedule();
     renderMobileSchedule();
 }
@@ -88,6 +89,7 @@ function resetFilters() {
     document.getElementById('filterTeacher').value = '';
     document.getElementById('filterSubject').value = '';
     updateUrlState();
+    updateSchoolIdentity();
     renderSchedule();
     renderMobileSchedule();
 }

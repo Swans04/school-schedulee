@@ -8,6 +8,7 @@ function syncDayButtons() {
         btn.classList.toggle('is-today', day === today);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    syncStickyControls();
 
     // На телефоне активный день может быть за краем: подкручиваем только полосу дней.
     const active = document.querySelector('.day-btn.active');
@@ -59,6 +60,45 @@ async function selectDay(day) {
     updateAdminContext();
 }
 
+// ==================== СТАТУС ДНЯ ====================
+function plural(n, one, few, many) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+    return many;
+}
+
+function updateDayStatus() {
+    const parts = [];
+    const holiday = currentDate ? holidayForDate(currentDate) : null;
+
+    if (currentDate) {
+        parts.push(holiday ? (holiday.name || 'Каникулы') : formatDateRu(currentDate));
+    } else if (currentDay > 4) {
+        parts.push('Выходной день');
+    } else {
+        parts.push(DAYS[currentDay]);
+    }
+
+    if (!holiday && scheduleStatus === 'ready' && scheduleData.length > 0) {
+        const dayLessons = new Set(scheduleData.map(l => l.lesson)).size;
+        parts.push(dayLessons + ' ' + plural(dayLessons, 'урок', 'урока', 'уроков'));
+    }
+    if (currentDate && overridesData.length > 0) {
+        parts.push(overridesData.length + ' ' + plural(overridesData.length, 'замена', 'замены', 'замен'));
+    }
+    if (!currentDate && currentDay <= 4) {
+        parts.push('шаблон недели');
+    }
+
+    const text = parts.join(' · ');
+    const desktop = document.getElementById('dayStatus');
+    if (desktop) desktop.textContent = text;
+    const mobile = document.getElementById('dayStatusMobile');
+    if (mobile) mobile.textContent = text;
+}
+
 // ==================== ЗАГОЛОВКИ ====================
 function updateScheduleTitles() {
     let titleText;
@@ -80,6 +120,8 @@ function updateScheduleTitles() {
     if (titleMobile) titleMobile.textContent = titleText;
 
     if (schoolName) document.title = schoolName + ' — ' + titleText;
+    updateDayStatus();
+    syncStickyControls();
 
     const chip = document.getElementById('modeChip');
     if (chip) {
@@ -115,7 +157,65 @@ function initMobileClassSelect() {
     });
     const saved = getSavedClass();
     if (saved && CLASSES.includes(saved)) sel.value = saved;
+    syncStickyClassOptions();
     renderMobileSchedule();
+}
+
+// Компактная липкая панель на телефоне: день, класс, дата.
+function syncStickyClassOptions() {
+    const sticky = document.getElementById('stickyClass');
+    const source = document.getElementById('mobileClassSelect');
+    if (!sticky || !source) return;
+
+    sticky.innerHTML = '';
+    CLASSES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        sticky.appendChild(opt);
+    });
+    if (source.value && CLASSES.includes(source.value)) sticky.value = source.value;
+}
+
+function syncStickyControls() {
+    const day = document.getElementById('stickyDay');
+    if (day) day.value = String(currentDay);
+
+    const cls = document.getElementById('stickyClass');
+    const source = document.getElementById('mobileClassSelect');
+    if (cls && source && source.value) cls.value = source.value;
+
+    const date = document.getElementById('stickyDate');
+    if (date) date.value = currentDate || '';
+}
+
+function initMobileSticky() {
+    const day = document.getElementById('stickyDay');
+    if (day) {
+        day.innerHTML = '';
+        DAYS.forEach((name, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'][index] || name;
+            day.appendChild(opt);
+        });
+        day.onchange = () => selectDay(parseInt(day.value));
+    }
+
+    const cls = document.getElementById('stickyClass');
+    if (cls) {
+        syncStickyClassOptions();
+        cls.onchange = () => {
+            const mobile = document.getElementById('mobileClassSelect');
+            if (mobile) mobile.value = cls.value;
+            onMobileClassChange();
+        };
+    }
+
+    const date = document.getElementById('stickyDate');
+    if (date) date.onchange = () => selectDate(date.value);
+
+    syncStickyControls();
 }
 
 // Выбранный класс запоминается и попадает в URL.
@@ -140,6 +240,8 @@ function onMobileClassChange() {
         const filter = document.getElementById('filterClass');
         if (filter) filter.value = '';
     }
+    const sticky = document.getElementById('stickyClass');
+    if (sticky && sel) sticky.value = sel.value;
     updateUrlState();
     renderMobileSchedule();
 }
@@ -151,7 +253,12 @@ function renderMobileSchedule() {
     if (!list || !sel) return;
 
     if (scheduleStatus === 'loading') {
-        list.innerHTML = '<div class="mobile-empty">Загружаем расписание…</div>';
+        list.innerHTML = Array.from({ length: 3 }, () =>
+            '<div class="skeleton-card">' +
+                '<div class="skeleton-rail"><span class="skeleton skeleton-num"></span><span class="skeleton skeleton-time"></span></div>' +
+                '<div class="skeleton-body"><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>' +
+            '</div>'
+        ).join('');
         return;
     }
     if (scheduleStatus === 'error') {
@@ -217,9 +324,9 @@ function renderMobileSchedule() {
         html +=   '<div class="mobile-lesson-body">';
         byLesson[num].forEach(l => {
             const badge = l.override
-                ? '<span class="override-badge">' + (l.cancel ? 'Отмена' : 'Замена') + '</span>'
+                ? '<span class="override-badge' + (l.cancel ? ' cancel' : '') + '">' + (l.cancel ? 'Отмена' : 'Замена') + '</span>'
                 : '';
-            html += '<div class="mobile-lesson-item' + (l.override ? ' is-override' : '') + '">';
+            html += '<div class="mobile-lesson-item' + (l.override ? ' is-override' : '') + (l.cancel ? ' is-cancel' : '') + '">';
             html +=   '<div class="mobile-subject">' + badge + escapeHtml(l.subject) + '</div>';
             if (l.teacher) html += '<div class="mobile-teacher">' + formatTeachers(l.teacher) + '</div>';
             if (l.originalSubject) html += '<div class="mobile-teacher">было: ' + escapeHtml(l.originalSubject) + '</div>';
@@ -264,7 +371,15 @@ function renderSchedule() {
     const stateRow = (html) => '<tr><td class="empty-day" colspan="' + colspan + '">' + html + '</td></tr>';
 
     if (scheduleStatus === 'loading') {
-        tbody.innerHTML = stateRow('Загружаем расписание…');
+        let skeleton = '';
+        for (let row = 0; row < 4; row++) {
+            skeleton += '<tr class="skeleton-row"><td class="row-head"><span class="skeleton skeleton-num"></span></td>';
+            classesToShow.forEach(() => {
+                skeleton += '<td><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></td>';
+            });
+            skeleton += '</tr>';
+        }
+        tbody.innerHTML = skeleton;
         return;
     }
     if (scheduleStatus === 'error') {
@@ -328,7 +443,7 @@ function renderSchedule() {
             if (filtered.length > 0) {
                 cell.innerHTML = filtered.map(l => {
                     const badge = l.override
-                        ? '<span class="override-badge">' + (l.cancel ? 'Отмена' : 'Замена') + '</span>'
+                        ? '<span class="override-badge' + (l.cancel ? ' cancel' : '') + '">' + (l.cancel ? 'Отмена' : 'Замена') + '</span>'
                         : '';
                     const original = l.originalSubject
                         ? '<div class="lesson-original">было: ' + escapeHtml(l.originalSubject) + '</div>'
@@ -346,6 +461,7 @@ function renderSchedule() {
                 }).join('<hr class="lesson-separator">');
                 if (filterTeacher) cell.classList.add('teacher-match');
                 if (filtered.some(l => l.override)) cell.classList.add('override');
+                if (filtered.some(l => l.cancel)) cell.classList.add('cancel');
             } else {
                 cell.classList.add('empty');
                 cell.innerHTML = '<span class="cell-empty-mark">—</span>';
@@ -364,7 +480,7 @@ function renderSchedule() {
                 } else {
                     prefillAdminForm(lessonNum, cls);
                 }
-                document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+                openAdminPanel();
             };
 
             cell.addEventListener('contextmenu', (e) => showContextMenu(e, currentDay, lessonNum, cls));
@@ -385,5 +501,5 @@ function renderSchedule() {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    syncDayButtons, selectDay, updateScheduleTitles, formatTeachers, lessonHasTeacher, formatTimeRange, setDateControls, initMobileClassSelect, renderMobileSchedule, renderSchedule, getSavedClass, saveClassChoice, onMobileClassChange
+    syncDayButtons, selectDay, updateScheduleTitles, updateDayStatus, formatTeachers, lessonHasTeacher, formatTimeRange, setDateControls, initMobileClassSelect, initMobileSticky, syncStickyControls, renderMobileSchedule, renderSchedule, getSavedClass, saveClassChoice, onMobileClassChange
 });
