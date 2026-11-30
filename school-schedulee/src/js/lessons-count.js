@@ -19,6 +19,7 @@ async function changeLessonsCount(delta) {
     updateLessonsCountUI();
     renderBellTimesEditor();
     renderAdminLessonSelect();
+    initOverrideSelects();
     renderSchedule();
     updateStats();
     showNotification('Уроков в день: ' + lessonsPerDay, 'success');

@@ -20,6 +20,7 @@ async function checkShortIdAvailability(val) {
     const errEl = document.getElementById('errShortId');
     if (!val || val.length < 3) {
         errEl.textContent = val ? 'Слишком короткий ID (минимум 3 символа)' : '';
+        errEl.className = 'register-error';
         return;
     }
     if (shortIdTimer) clearTimeout(shortIdTimer);

@@ -237,7 +237,9 @@ async function deleteSchool(schoolId) {
         // Удаляем данные школы
         const scheduleSnap = await db.collection('schools').doc(schoolId).collection('schedule').get();
         const settingsSnap = await db.collection('schools').doc(schoolId).collection('settings').get();
-        const all = [...scheduleSnap.docs, ...settingsSnap.docs];
+        const overridesSnap = await db.collection('schools').doc(schoolId).collection('overrides').get();
+        const privateSnap = await db.collection('schools').doc(schoolId).collection('private').get();
+        const all = [...scheduleSnap.docs, ...settingsSnap.docs, ...overridesSnap.docs, ...privateSnap.docs];
         for (let i = 0; i < all.length; i += 400) {
             const batch = db.batch();
             all.slice(i, i + 400).forEach(d => batch.delete(d.ref));

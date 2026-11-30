@@ -43,6 +43,58 @@ function updateSchoolIdentity() {
     }
 }
 
+function refreshClassOptions() {
+    const fill = (select, values, placeholder) => {
+        if (!select) return;
+        const current = select.value;
+        select.innerHTML = '';
+        if (placeholder) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = placeholder;
+            select.appendChild(opt);
+        }
+        values.forEach(value => {
+            const opt = document.createElement('option');
+            opt.value = value;
+            opt.textContent = value;
+            select.appendChild(opt);
+        });
+        select.value = values.includes(current) ? current : (placeholder ? '' : (values[0] || ''));
+    };
+
+    fill(document.getElementById('adminClass'), CLASSES);
+    fill(document.getElementById('overrideClass'), CLASSES);
+    fill(document.getElementById('filterClass'), CLASSES, 'Все классы');
+
+    const mobile = document.getElementById('mobileClassSelect');
+    if (mobile) {
+        const preferred = mobile.value || getSavedClass();
+        fill(mobile, CLASSES);
+        if (CLASSES.includes(preferred)) mobile.value = preferred;
+    }
+
+    const sticky = document.getElementById('stickyClass');
+    if (sticky) {
+        const preferred = sticky.value || (mobile ? mobile.value : '');
+        fill(sticky, CLASSES);
+        if (CLASSES.includes(preferred)) sticky.value = preferred;
+    }
+
+    const lesson = document.getElementById('adminLesson');
+    if (lesson) {
+        const current = lesson.value;
+        lesson.innerHTML = '';
+        for (let i = 0; i < lessonsPerDay; i++) {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.textContent = (i + 1) + ' урок';
+            lesson.appendChild(opt);
+        }
+        if (current !== '' && parseInt(current) < lessonsPerDay) lesson.value = current;
+    }
+}
+
 function refreshUI() {
     updateSchoolIdentity();
     renderTeachersEditor();
@@ -50,6 +102,7 @@ function refreshUI() {
     renderClassesEditor();
     renderHolidaysEditor();
     updateLessonsCountUI();
+    refreshClassOptions();
     renderBellTimesEditor();
     updateFilterOptions();
     updateScheduleTitles();
@@ -75,5 +128,5 @@ function checkAdmin() {
 }
 
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    openAdminPanel, closeAdminPanel, updateSchoolIdentity, refreshUI, checkAdmin
+    openAdminPanel, closeAdminPanel, updateSchoolIdentity, refreshClassOptions, refreshUI, checkAdmin
 });

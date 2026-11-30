@@ -4,6 +4,22 @@
 
 const IMPORT_OVERRIDE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+function isValidImportLesson(l) {
+    if (!l || typeof l !== 'object') return false;
+    if (!Number.isInteger(l.day) || l.day < 0 || l.day > 6) return false;
+    if (!Number.isInteger(l.lesson) || l.lesson < 0 || l.lesson > 20) return false;
+    if (typeof l.class !== 'string' || !l.class.trim() || l.class.length > 30) return false;
+    return true;
+}
+
+function isValidImportOverride(o) {
+    if (!o || typeof o !== 'object') return false;
+    if (!IMPORT_OVERRIDE_DATE_RE.test(String(o.date || ''))) return false;
+    if (!Number.isInteger(o.lesson) || o.lesson < 0 || o.lesson > 20) return false;
+    if (typeof o.class !== 'string' || !o.class.trim() || o.class.length > 30) return false;
+    return true;
+}
+
 function lessonToBackup(doc) {
     const d = doc.data();
     return {
@@ -83,6 +99,8 @@ async function importData(input) {
         try {
             const data = JSON.parse(e.target.result);
             if (!data.schedule || !Array.isArray(data.schedule)) throw new Error('Invalid');
+            if (!data.schedule.every(isValidImportLesson)) throw new Error('Invalid lesson');
+            if (Array.isArray(data.overrides) && !data.overrides.every(isValidImportOverride)) throw new Error('Invalid override');
 
             const overridesIncluded = Array.isArray(data.overrides);
             const classesIncluded = Array.isArray(data.classes);
@@ -100,10 +118,10 @@ async function importData(input) {
                 return;
             }
 
-            if (data.bellTimes) bellTimes = data.bellTimes;
-            if (data.teachers) teachersList = data.teachers;
-            if (data.subjects) subjectsList = data.subjects;
-            if (data.lessonsPerDay) lessonsPerDay = data.lessonsPerDay;
+            if (Array.isArray(data.bellTimes)) bellTimes = data.bellTimes.map(String);
+            if (Array.isArray(data.teachers)) teachersList = data.teachers.map(String);
+            if (Array.isArray(data.subjects)) subjectsList = data.subjects.map(String);
+            if (Number.isInteger(data.lessonsPerDay) && data.lessonsPerDay >= 1 && data.lessonsPerDay <= 10) lessonsPerDay = data.lessonsPerDay;
             if (classesIncluded) CLASSES = applyClasses(data.classes);
             if (holidaysIncluded) holidaysData = normalizeHolidays(data.holidays);
 
@@ -143,6 +161,7 @@ async function importData(input) {
                     if (!IMPORT_OVERRIDE_DATE_RE.test(String(o.date || ''))) return;
                     if (!Number.isInteger(o.lesson)) return;
                     if (!CLASSES.includes(o.class)) return;
+                    if (o.lesson >= lessonsPerDay) return;
 
                     const docId = o.date + '_' + o.lesson + '_' + o.class;
                     incomingOverrides.add(docId);
@@ -188,5 +207,5 @@ async function importData(input) {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    lessonToBackup, overrideToBackup, commitInChunks, exportData, importData
+    isValidImportLesson, isValidImportOverride, lessonToBackup, overrideToBackup, commitInChunks, exportData, importData
 });

@@ -31,6 +31,7 @@ function holidayForDate(iso) {
 
 async function saveHolidaysToFirestore() {
     await settingsCol().doc('holidays').set({ ranges: holidaysData });
+    clearPublicCache();
 }
 
 // ---------- Редактор ----------

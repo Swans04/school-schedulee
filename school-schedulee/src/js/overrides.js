@@ -85,7 +85,16 @@ async function loadOverridesForDate(date) {
 // ---------- Выбор даты ----------
 
 async function selectDate(iso) {
-    currentDate = iso || null;
+    const nextDate = iso || null;
+    if (nextDate !== currentDate) overridesData = [];
+    currentDate = nextDate;
+
+    // Режим переключаем сразу, не дожидаясь сети.
+    const chip = document.getElementById('modeChip');
+    if (chip) {
+        chip.textContent = currentDate ? 'Режим: дата' : 'Режим: шаблон';
+        chip.classList.toggle('is-date', !!currentDate);
+    }
 
     if (currentDate) {
         currentDay = weekdayIndex(currentDate);
@@ -200,6 +209,7 @@ async function saveOverride() {
         await saveOverrideToFirestore({
             date, lesson, class: cls, cancel, subject, teacher, room
         }, expected);
+        if (date === todayISO()) await loadTodayOverridesCount();
         if (currentDate === date) {
             await loadOverridesForDate(date);
             refreshScheduleViews();
@@ -245,6 +255,7 @@ async function deleteOverride() {
         if (!confirm('Удалить замену ' + cls + ' на ' + formatDateRu(date) + ', ' + (lesson + 1) + '-й урок?')) return;
 
         await deleteOverrideFromFirestore(date, lesson, cls);
+        if (date === todayISO()) await loadTodayOverridesCount();
         if (currentDate === date) {
             await loadOverridesForDate(date);
             refreshScheduleViews();

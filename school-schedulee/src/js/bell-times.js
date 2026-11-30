@@ -16,6 +16,15 @@ function renderBellTimesEditor() {
     }
 }
 
+const BELL_TIME_RE = /^([01]?\d|2[0-3]):[0-5]\d$/;
+
+function normalizeBellTime(value) {
+    const match = String(value || '').trim().match(BELL_TIME_RE);
+    if (!match) return null;
+    const [h, m] = String(value).trim().split(':');
+    return h.padStart(2, '0') + ':' + m;
+}
+
 async function saveBellTimes() {
     if (!checkAdmin()) return;
     const newTimes = [];
@@ -29,7 +38,17 @@ async function saveBellTimes() {
             showNotification('Заполните все интервалы', 'error');
             return;
         }
-        newTimes.push(start + ' - ' + end);
+        const startNorm = normalizeBellTime(start);
+        const endNorm = normalizeBellTime(end);
+        if (!startNorm || !endNorm) {
+            showNotification('Неверный формат времени в ' + (i + 1) + '-м уроке (ЧЧ:ММ)', 'error');
+            return;
+        }
+        if (startNorm >= endNorm) {
+            showNotification('В ' + (i + 1) + '-м уроке конец раньше начала', 'error');
+            return;
+        }
+        newTimes.push(startNorm + ' - ' + endNorm);
     }
     const previous = bellTimes;
     bellTimes = newTimes;

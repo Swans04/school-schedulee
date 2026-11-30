@@ -1644,7 +1644,7 @@ button {
 
 .register-hint {
     color: var(--text-soft);
-    font-size: 11.5px;
+    font-size: 12.5px;
     line-height: 1.45;
 }
 
@@ -1654,7 +1654,7 @@ button {
     background: var(--surface-sunken);
     color: var(--text-muted);
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .register-error {
@@ -1800,7 +1800,7 @@ button {
     border-radius: 4px;
     background: var(--surface-sunken);
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .sa-badge {
@@ -2145,10 +2145,37 @@ button {
         margin: 10mm;
     }
 
+    html,
     body {
         background: #fff !important;
         color: #000 !important;
         font-size: 9pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Тёмная тема не должна попадать на бумагу: принудительно светлый лист. */
+    .main-container,
+    .schedule-container,
+    .schedule-table,
+    .schedule-table thead,
+    .schedule-table tbody,
+    .schedule-table tr,
+    .schedule-table th,
+    .schedule-table td,
+    .lesson-row,
+    .lesson-row:nth-child(even),
+    .lesson-row:hover,
+    .lesson-row .row-head,
+    .lesson-row:nth-child(even) .row-head,
+    .lesson-row:hover .row-head,
+    .lesson-cell,
+    .lesson-cell.empty,
+    .lesson-cell.cancel,
+    .lesson-cell.override,
+    .lesson-time-cell {
+        background: #fff !important;
+        color: #000 !important;
     }
 
     .header,
@@ -2233,10 +2260,13 @@ button {
         background: #fff !important;
     }
 
-    .lesson-subject { color: #000; }
+    .lesson-subject { color: #000 !important; }
     .lesson-teacher,
     .lesson-time-cell,
-    .lesson-room { color: #333; }
+    .lesson-room { color: #333 !important; }
+    .lesson-number-cell,
+    .th-num,
+    .th-time { color: #000 !important; }
 
     .lesson-room,
     .override-badge {

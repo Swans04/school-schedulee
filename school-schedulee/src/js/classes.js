@@ -38,6 +38,7 @@ function applyClasses(raw) {
 
 async function saveClassesToFirestore() {
     await settingsCol().doc('classes').set({ list: CLASSES });
+    clearPublicCache();
 }
 
 // ---------- Редактор ----------

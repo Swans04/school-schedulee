@@ -75,6 +75,9 @@ function updateDayStatus() {
 
     if (currentDate) {
         parts.push(holiday ? (holiday.name || 'Каникулы') : formatDateRu(currentDate));
+        if (!holiday && weekdayIndex(currentDate) > 4 && scheduleStatus === 'ready' && scheduleData.length === 0) {
+            parts.push('выходной день');
+        }
     } else if (currentDay > 4) {
         parts.push('Выходной день');
     } else {

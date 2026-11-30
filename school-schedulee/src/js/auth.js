@@ -117,30 +117,42 @@ async function resetPassword() {
 
 // Читает профиль пользователя из Firestore. Возвращает null, если доступа нет.
 async function resolveAccess(user) {
-    try {
-        const doc = await db.collection('users').doc(user.uid).get();
-        if (!doc.exists) return null;
-
-        const u = doc.data();
-        if (u.status !== 'active' || u.role !== 'admin') return null;
-
-        let superAdmin = false;
+    // Сразу после подтверждения школы правило доступа может ещё видеть старый статус.
+    // Одна повторная попытка убирает ложный «Нет доступа» при первом входе.
+    for (let attempt = 0; attempt < 2; attempt++) {
         try {
-            superAdmin = (await db.collection('superAdmins').doc(user.uid).get()).exists;
-        } catch (e) {
-            superAdmin = false;
-        }
+            const doc = await db.collection('users').doc(user.uid).get();
+            if (!doc.exists) {
+                if (attempt === 0) { await new Promise(r => setTimeout(r, 700)); continue; }
+                return null;
+            }
 
-        return {
-            uid: user.uid,
-            email: u.email || user.email,
-            schoolId: u.schoolId || '',
-            superAdmin
-        };
-    } catch (e) {
-        console.error('Не удалось прочитать профиль пользователя:', e);
-        return null;
+            const u = doc.data();
+            if (u.status !== 'active' || u.role !== 'admin') {
+                if (attempt === 0) { await new Promise(r => setTimeout(r, 700)); continue; }
+                return null;
+            }
+
+            let superAdmin = false;
+            try {
+                superAdmin = (await db.collection('superAdmins').doc(user.uid).get()).exists;
+            } catch (e) {
+                superAdmin = false;
+            }
+
+            return {
+                uid: user.uid,
+                email: u.email || user.email,
+                schoolId: u.schoolId || '',
+                superAdmin
+            };
+        } catch (e) {
+            if (attempt === 0) { await new Promise(r => setTimeout(r, 700)); continue; }
+            console.error('Не удалось прочитать профиль пользователя:', e);
+            return null;
+        }
     }
+    return null;
 }
 
 auth.onAuthStateChanged(async (user) => {
@@ -153,6 +165,18 @@ auth.onAuthStateChanged(async (user) => {
 
     // На лендинге кнопки могут не существовать
     if (!loginBtn) return;
+
+    const showAdminUI = (profile) => {
+        currentUser = profile;
+        try { localStorage.setItem('schedule.admin', '1'); } catch (e) { /* приватный режим */ }
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-flex';
+        userBadge.style.display = 'inline-flex';
+        userBadge.textContent = profile.email;
+        adminPanel.style.display = 'block';
+        if (adminToggle) adminToggle.style.display = 'inline-flex';
+        statsBar.classList.add('visible');
+    };
 
     if (user) {
         const profile = await resolveAccess(user);
@@ -171,20 +195,15 @@ auth.onAuthStateChanged(async (user) => {
             return;
         }
 
-        currentUser = profile;
-        try { localStorage.setItem('schedule.admin', '1'); } catch (e) { /* приватный режим */ }
-        loginBtn.style.display = 'none';
-        logoutBtn.style.display = 'inline-flex';
-        userBadge.style.display = 'inline-flex';
-        userBadge.textContent = profile.email;
-        adminPanel.style.display = 'block';
-        if (adminToggle) adminToggle.style.display = 'inline-flex';
-        statsBar.classList.add('visible');
-
         // Если открыт лендинг — не грузим данные школы
-        if (!currentSchoolId) return;
+        if (!currentSchoolId) {
+            showAdminUI(profile);
+            return;
+        }
 
+        // Сначала данные, потом признак входа: экспорт/панель не увидят старое состояние.
         await loadAllFromFirestore();
+        showAdminUI(profile);
         refreshUI();
     } else {
         currentUser = null;

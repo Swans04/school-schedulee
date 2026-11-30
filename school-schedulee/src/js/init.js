@@ -13,6 +13,7 @@ function detectSchoolId() {
 
 document.addEventListener('DOMContentLoaded', async () => {
     currentSchoolId = detectSchoolId();
+    setupKeyboard();
 
     // Если это лендинг или специальная страница — не запускаем приложение
     if (!currentSchoolId) {
@@ -44,7 +45,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     initMobileSticky();
     initFilters();
     setupContextMenu();
-    setupKeyboard();
     bindAdminContext();
     updateAdminContext();
     foldAdminSections();

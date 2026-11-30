@@ -179,6 +179,15 @@ async function loadAllFromFirestore() {
         holidaysData = holidaysDoc.exists ? normalizeHolidays(holidaysDoc.data().ranges) : [];
 
         await loadScheduleForDay(currentDay);
+        writePublicCache('settings', {
+            schoolName: schoolName,
+            bellTimes: bellTimes,
+            lessonsPerDay: lessonsPerDay,
+            teachers: teachersList,
+            subjects: subjectsList,
+            classes: CLASSES,
+            holidays: holidaysData
+        });
         await loadTodayOverridesCount();
     } catch (e) {
         console.error('Ошибка загрузки из Firestore:', e);
@@ -266,9 +275,20 @@ async function loadScheduleForDay(day, force) {
     try {
         // После входа админ читает через SDK. Гость — через REST и кеш.
         if (window.__firebaseReady && typeof db !== 'undefined' && db) {
-            const snapshot = await scheduleCol().where('day', '==', day).get();
-            scheduleData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            scheduleStatus = 'ready';
+            try {
+                const snapshot = await scheduleCol().where('day', '==', day).get();
+                scheduleData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                writePublicCache('day.' + day, scheduleData);
+                scheduleStatus = 'ready';
+            } catch (error) {
+                const cached = readPublicCache('day.' + day, null);
+                if (cached) {
+                    scheduleData = cached;
+                    scheduleStatus = 'ready';
+                } else {
+                    throw error;
+                }
+            }
             refreshScheduleViews();
             return;
         }
@@ -317,16 +337,19 @@ async function retrySchedule() {
 async function saveSettingsToFirestore(patch) {
     const data = patch || { bellTimes: bellTimes, lessonsPerDay: lessonsPerDay };
     await settingsCol().doc('main').set(data, { merge: true });
+    clearPublicCache();
 }
 
 // --- Сохранение учителей ---
 async function saveTeachersToFirestore() {
     await settingsCol().doc('teachers').set({ list: teachersList });
+    clearPublicCache();
 }
 
 // --- Сохранение предметов ---
 async function saveSubjectsToFirestore() {
     await settingsCol().doc('subjects').set({ list: subjectsList });
+    clearPublicCache();
 }
 
 // --- Версии документов и конфликты ---
@@ -373,12 +396,14 @@ async function saveLessonToFirestore(lesson, expected) {
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
     });
+    clearPublicCache();
 }
 
 // --- Удаление занятия ---
 async function deleteLessonFromFirestore(day, lesson, cls) {
     const docId = day + '_' + lesson + '_' + cls;
     await scheduleCol().doc(docId).delete();
+    clearPublicCache();
 }
 
 // --- Замены на дату ---
@@ -405,14 +430,16 @@ async function saveOverrideToFirestore(override, expected) {
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
     });
+    clearPublicCache();
 }
 
 async function deleteOverrideFromFirestore(date, lesson, cls) {
     const docId = date + '_' + lesson + '_' + cls;
     await overridesCol().doc(docId).delete();
+    clearPublicCache();
 }
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    schoolRoot, settingsCol, scheduleCol, overridesCol, restGetDoc, restGetCollection, restQuery, clearPublicCache, loadAllFromFirestore, loadPublicData, loadScheduleForDay, retrySchedule, saveSettingsToFirestore, saveTeachersToFirestore, saveSubjectsToFirestore, conflictError, isConflictError, sameVersion, saveLessonToFirestore, deleteLessonFromFirestore, saveOverrideToFirestore, deleteOverrideFromFirestore
+    schoolRoot, settingsCol, scheduleCol, overridesCol, restGetDoc, restGetCollection, restQuery, clearPublicCache, loadAllFromFirestore, loadPublicData, loadScheduleForDay, loadTodayOverridesCount, retrySchedule, saveSettingsToFirestore, saveTeachersToFirestore, saveSubjectsToFirestore, conflictError, isConflictError, sameVersion, saveLessonToFirestore, deleteLessonFromFirestore, saveOverrideToFirestore, deleteOverrideFromFirestore
 });
