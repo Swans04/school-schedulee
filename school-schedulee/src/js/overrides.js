@@ -5,7 +5,16 @@ function applyOverride(baseLessons, override) {
     if (!override) return baseLessons;
 
     if (override.cancel) {
-        return [{ cancel: true, override: true, subject: 'Отмена урока', teacher: '', room: '' }];
+        const original = baseLessons[0] || null;
+        return [{
+            cancel: true,
+            override: true,
+            subject: 'Отмена урока',
+            teacher: '',
+            room: '',
+            originalSubject: original && original.subject ? original.subject : '',
+            originalTeacher: original && original.teacher ? original.teacher : ''
+        }];
     }
 
     const original = baseLessons[0] || null;

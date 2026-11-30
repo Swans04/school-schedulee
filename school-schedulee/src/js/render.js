@@ -79,6 +79,8 @@ function updateScheduleTitles() {
     const titleMobile = document.getElementById('scheduleTitleMobile');
     if (titleMobile) titleMobile.textContent = titleText;
 
+    if (schoolName) document.title = schoolName + ' — ' + titleText;
+
     const chip = document.getElementById('modeChip');
     if (chip) {
         chip.textContent = currentDate ? 'Режим: дата' : 'Режим: шаблон';
@@ -220,6 +222,7 @@ function renderMobileSchedule() {
             html += '<div class="mobile-lesson-item' + (l.override ? ' is-override' : '') + '">';
             html +=   '<div class="mobile-subject">' + badge + escapeHtml(l.subject) + '</div>';
             if (l.teacher) html += '<div class="mobile-teacher">' + formatTeachers(l.teacher) + '</div>';
+            if (l.originalSubject) html += '<div class="mobile-teacher">было: ' + escapeHtml(l.originalSubject) + '</div>';
             if (l.room) html += '<div class="mobile-room">' + escapeHtml(l.room) + '</div>';
             html += '</div>';
         });

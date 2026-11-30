@@ -48,6 +48,7 @@ test('applyOverride отменяет урок', () => {
     assert.equal(result.length, 1);
     assert.equal(result[0].cancel, true);
     assert.equal(result[0].subject, 'Отмена урока');
+    assert.equal(result[0].originalSubject, 'Математика');
 });
 
 test('applyOverride заменяет все поля', () => {

@@ -1,7 +1,23 @@
 // ==================== ОБЩИЙ UI ====================
 // Живёт отдельно от auth.js, чтобы публичная страница не грузила Firebase.
 
+function updateSchoolIdentity() {
+    const name = schoolName || 'Школьное Расписание';
+    const logo = document.querySelector('.header .logo span');
+    if (logo) logo.textContent = name;
+
+    const print = document.getElementById('printSchool');
+    if (print) print.textContent = schoolName || '';
+
+    if (schoolName) {
+        document.documentElement.style.setProperty('--school-name', JSON.stringify(schoolName));
+    } else {
+        document.documentElement.style.removeProperty('--school-name');
+    }
+}
+
 function refreshUI() {
+    updateSchoolIdentity();
     renderTeachersEditor();
     renderSubjectsEditor();
     renderClassesEditor();
@@ -32,5 +48,5 @@ function checkAdmin() {
 }
 
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    refreshUI, checkAdmin
+    updateSchoolIdentity, refreshUI, checkAdmin
 });

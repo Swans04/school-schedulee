@@ -123,6 +123,7 @@ async function restQuery(collectionId, fieldPath, value) {
 }
 
 function applySettingsData(settings) {
+    schoolName = settings.schoolName || '';
     bellTimes = settings.bellTimes && settings.bellTimes.length
         ? settings.bellTimes
         : [...DEFAULT_BELL_TIMES];
@@ -138,6 +139,9 @@ function applySettingsData(settings) {
 // --- Загрузка всех данных при входе админа (только чтение, без автосоздания) ---
 async function loadAllFromFirestore() {
     try {
+        const schoolDoc = await schoolRoot().get();
+        if (schoolDoc.exists) schoolName = schoolDoc.data().name || '';
+
         // settings/main — только читаем
         const settingsDoc = await settingsCol().doc('main').get();
         if (settingsDoc.exists) {
@@ -187,7 +191,10 @@ async function loadPublicData() {
         let settings = readPublicCache('settings', PUBLIC_CACHE_TTL);
 
         if (!settings) {
-            const docs = await restGetCollection('schools/' + currentSchoolId + '/settings');
+            const [docs, school] = await Promise.all([
+                restGetCollection('schools/' + currentSchoolId + '/settings'),
+                restGetDoc('schools/' + currentSchoolId)
+            ]);
             const byId = {};
             docs.forEach(doc => { byId[doc.id] = doc; });
 
@@ -198,6 +205,7 @@ async function loadPublicData() {
             const holidays = byId.holidays || {};
 
             settings = {
+                schoolName: school && school.name ? school.name : '',
                 bellTimes: main.bellTimes ? main.bellTimes : [...DEFAULT_BELL_TIMES],
                 lessonsPerDay: main.lessonsPerDay ? main.lessonsPerDay : 7,
                 teachers: teachers.list ? teachers.list : [...DEFAULT_TEACHERS],
@@ -206,6 +214,12 @@ async function loadPublicData() {
                 holidays: holidays.ranges ? holidays.ranges : []
             };
             writePublicCache('settings', settings);
+        } else if (!settings.schoolName) {
+            const school = await restGetDoc('schools/' + currentSchoolId);
+            if (school && school.name) {
+                settings.schoolName = school.name;
+                writePublicCache('settings', settings);
+            }
         }
 
         applySettingsData(settings);
