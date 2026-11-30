@@ -1,0 +1,4922 @@
+{
+  "version": "4.0",
+  "schoolId": "school-schedulee",
+  "schoolName": "Школа №2",
+  "exportedAt": "2026-11-30T18:26:15.965Z",
+  "schedule": [
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 0,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 0,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 0,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 0,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 0,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 0,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 0,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 0,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 0,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 0,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 0,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 0,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 1,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 1,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 1,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 2,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 3,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 3,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 3,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 3,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 3,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 3,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 3,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 3,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 3,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 3,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 3,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 3,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 4,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 4,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 4,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 4,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 4,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 4,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 4,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 4,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 4,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 4,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 4,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 4,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 5,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 5,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 6,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 6,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 6,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 7,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 7,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 7,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 7,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 7,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 7,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 7,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 7,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 7,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 7,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 7,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 7,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 8,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 8,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "10",
+      "day": 0,
+      "lesson": 9,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "11",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "5А",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "5Б",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "6А",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "6Б",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "7А",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "7Б",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "8А",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "8Б",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "9А",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "9Б",
+      "day": 0,
+      "lesson": 9,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 0,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 0,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 0,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 0,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 0,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 0,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 0,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 0,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 0,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 0,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 0,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 0,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 1,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 1,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 2,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 2,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 2,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 3,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 3,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 3,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 3,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 3,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 3,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 3,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 3,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 3,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 3,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 3,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 3,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 4,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 4,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 5,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 5,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 6,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 6,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 6,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 6,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 6,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 6,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 6,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 6,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 6,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 6,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 6,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 6,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 7,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 7,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 7,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 8,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "10",
+      "day": 1,
+      "lesson": 9,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "11",
+      "day": 1,
+      "lesson": 9,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "5А",
+      "day": 1,
+      "lesson": 9,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "5Б",
+      "day": 1,
+      "lesson": 9,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "6А",
+      "day": 1,
+      "lesson": 9,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "6Б",
+      "day": 1,
+      "lesson": 9,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "7А",
+      "day": 1,
+      "lesson": 9,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "7Б",
+      "day": 1,
+      "lesson": 9,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "8А",
+      "day": 1,
+      "lesson": 9,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "8Б",
+      "day": 1,
+      "lesson": 9,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "9А",
+      "day": 1,
+      "lesson": 9,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "9Б",
+      "day": 1,
+      "lesson": 9,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 0,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 0,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 0,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 1,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 2,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 2,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 2,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 2,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 2,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 2,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 2,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 2,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 2,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 2,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 2,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 2,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 3,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 3,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 3,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 3,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 3,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 3,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 3,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 3,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 3,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 3,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 3,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 3,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 4,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 4,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 5,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 5,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 5,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 5,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 5,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 5,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 5,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 5,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 5,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 5,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 5,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 5,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 6,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 6,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 6,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 6,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 6,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 6,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 6,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 6,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 6,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 6,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 6,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 6,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 7,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 7,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 8,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 8,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 8,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "10",
+      "day": 2,
+      "lesson": 9,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "11",
+      "day": 2,
+      "lesson": 9,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "5А",
+      "day": 2,
+      "lesson": 9,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "5Б",
+      "day": 2,
+      "lesson": 9,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "6А",
+      "day": 2,
+      "lesson": 9,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "6Б",
+      "day": 2,
+      "lesson": 9,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "7А",
+      "day": 2,
+      "lesson": 9,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "7Б",
+      "day": 2,
+      "lesson": 9,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "8А",
+      "day": 2,
+      "lesson": 9,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "8Б",
+      "day": 2,
+      "lesson": 9,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "9А",
+      "day": 2,
+      "lesson": 9,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "9Б",
+      "day": 2,
+      "lesson": 9,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 0,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 0,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 1,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 1,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 1,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 2,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 2,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 2,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 2,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 2,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 2,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 2,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 2,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 2,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 2,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 2,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 2,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 3,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 3,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 4,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 4,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 5,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 5,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 5,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 5,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 5,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 5,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 5,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 5,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 5,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 5,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 5,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 5,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 6,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 6,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 6,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 7,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 8,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 8,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 8,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 8,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 8,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 8,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 8,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 8,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 8,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 8,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 8,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 8,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "10",
+      "day": 3,
+      "lesson": 9,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "11",
+      "day": 3,
+      "lesson": 9,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "5А",
+      "day": 3,
+      "lesson": 9,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "5Б",
+      "day": 3,
+      "lesson": 9,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "6А",
+      "day": 3,
+      "lesson": 9,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "6Б",
+      "day": 3,
+      "lesson": 9,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "7А",
+      "day": 3,
+      "lesson": 9,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "7Б",
+      "day": 3,
+      "lesson": 9,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "8А",
+      "day": 3,
+      "lesson": 9,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "8Б",
+      "day": 3,
+      "lesson": 9,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "9А",
+      "day": 3,
+      "lesson": 9,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "9Б",
+      "day": 3,
+      "lesson": 9,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 0,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 0,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 1,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 1,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 1,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 1,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 1,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 1,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 1,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 1,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 1,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 1,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 1,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 1,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 2,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 2,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 2,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 3,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 4,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 4,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 4,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 4,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 4,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 4,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 4,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 4,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 4,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 4,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 4,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 4,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 5,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 5,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 5,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 5,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 5,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 5,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 5,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 5,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 5,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 5,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 5,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 5,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 6,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 6,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 7,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Англ. язык",
+      "teacher": "Шануков Д.Д.",
+      "room": "122"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Алгебра",
+      "teacher": "Бадмаева Н.Б.",
+      "room": "100"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Англ. язык",
+      "teacher": "Болтикова И.Ю.",
+      "room": "101"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Биология",
+      "teacher": "Бюрчиева Д.С.",
+      "room": "102"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 7,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 7,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 8,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 8,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 8,
+      "subject": "Вероятность и статистика",
+      "teacher": "Валетова А.А.",
+      "room": "103"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 8,
+      "subject": "География",
+      "teacher": "Гулиева А.Б.",
+      "room": "104"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 8,
+      "subject": "Геометрия",
+      "teacher": "Джалыкова А.А.",
+      "room": "105"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 8,
+      "subject": "ИЗО",
+      "teacher": "Донгруппова А.О.",
+      "room": "202"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 8,
+      "subject": "Инф. и ИКТ",
+      "teacher": "Ефимова Е.В.",
+      "room": "401"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 8,
+      "subject": "История",
+      "teacher": "Канаева Н.М.",
+      "room": "108"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 8,
+      "subject": "Калм. яз.",
+      "teacher": "Лелеева Е.Н.",
+      "room": "109"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 8,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 8,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 8,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "10",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Химия",
+      "teacher": "Филоненко Н.М.",
+      "room": "302"
+    },
+    {
+      "class": "11",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Алгебра",
+      "teacher": "Хатикова О.Ю.",
+      "room": "121"
+    },
+    {
+      "class": "5А",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Литература",
+      "teacher": "Мангаев О.Б.",
+      "room": "110"
+    },
+    {
+      "class": "5Б",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Математика",
+      "teacher": "Оджаева Е.Г.",
+      "room": "111"
+    },
+    {
+      "class": "6А",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Музыка",
+      "teacher": "Панфилова Л.А.",
+      "room": "201"
+    },
+    {
+      "class": "6Б",
+      "day": 4,
+      "lesson": 9,
+      "subject": "ОБЖ",
+      "teacher": "Пастарнаков В.А.",
+      "room": "113"
+    },
+    {
+      "class": "7А",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Обществознание",
+      "teacher": "Петушенко Г.М.",
+      "room": "114"
+    },
+    {
+      "class": "7Б",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Родн. рус.",
+      "teacher": "Поволоцкий С.Э.",
+      "room": "115"
+    },
+    {
+      "class": "8А",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Рус. язык",
+      "teacher": "Пугачева Т.П.",
+      "room": "116"
+    },
+    {
+      "class": "8Б",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Технология",
+      "teacher": "Санина А.Г.",
+      "room": "203"
+    },
+    {
+      "class": "9А",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "class": "9Б",
+      "day": 4,
+      "lesson": 9,
+      "subject": "Физкультура",
+      "teacher": "Свириденко Л.П.",
+      "room": "Спортзал"
+    }
+  ],
+  "overrides": [
+    {
+      "date": "2026-11-30",
+      "lesson": 2,
+      "class": "5А",
+      "cancel": false,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "date": "2026-11-30",
+      "lesson": 4,
+      "class": "6Б",
+      "cancel": true,
+      "subject": "",
+      "teacher": "",
+      "room": ""
+    },
+    {
+      "date": "2026-12-01",
+      "lesson": 2,
+      "class": "5А",
+      "cancel": false,
+      "subject": "Физика",
+      "teacher": "Сапарова С.Б.",
+      "room": "301"
+    },
+    {
+      "date": "2026-12-01",
+      "lesson": 4,
+      "class": "6Б",
+      "cancel": true,
+      "subject": "",
+      "teacher": "",
+      "room": ""
+    }
+  ],
+  "classes": [
+    "5А",
+    "5Б",
+    "6А",
+    "6Б",
+    "7А",
+    "7Б",
+    "8А",
+    "8Б",
+    "9А",
+    "9Б",
+    "10",
+    "11"
+  ],
+  "holidays": [],
+  "bellTimes": [
+    "08:00 - 08:40",
+    "08:50 - 09:30",
+    "09:50 - 10:30",
+    "10:50 - 11:30",
+    "11:40 - 12:20",
+    "12:30 - 13:20",
+    "13:20 - 14:00",
+    "14:10 - 14:50",
+    "15:00 - 15:40",
+    "15:50 - 16:30"
+  ],
+  "teachers": [
+    "Бадмаева Н.Б.",
+    "Болтикова И.Ю.",
+    "Бюрчиева Д.С.",
+    "Валетова А.А.",
+    "Гулиева А.Б.",
+    "Джалыкова А.А.",
+    "Донгруппова А.О.",
+    "Ефимова Е.В.",
+    "Канаева Н.М.",
+    "Лелеева Е.Н.",
+    "Мангаев О.Б.",
+    "Оджаева Е.Г.",
+    "Панфилова Л.А.",
+    "Пастарнаков В.А.",
+    "Петушенко Г.М.",
+    "Поволоцкий С.Э.",
+    "Пугачева Т.П.",
+    "Санина А.Г.",
+    "Сапарова С.Б.",
+    "Свириденко Л.П.",
+    "Филоненко Н.М.",
+    "Хатикова О.Ю.",
+    "Шануков Д.Д."
+  ],
+  "subjects": [
+    "Алгебра",
+    "Англ. язык",
+    "Биология",
+    "Вероятность и статистика",
+    "География",
+    "Геометрия",
+    "ИЗО",
+    "Инф. и ИКТ",
+    "История",
+    "Калм. яз.",
+    "Литература",
+    "Математика",
+    "Музыка",
+    "ОБЖ",
+    "Обществознание",
+    "Родн. рус.",
+    "Рус. язык",
+    "Технология",
+    "Физика",
+    "Физкультура",
+    "Химия"
+  ],
+  "lessonsPerDay": 10
+}
