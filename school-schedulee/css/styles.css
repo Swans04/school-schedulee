@@ -2572,3 +2572,18 @@ body.admin-open { overflow: hidden; }
     width: 22px;
     height: 22px;
 }
+.day-status-action {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.landing-demo .btn {
+    margin-top: 4px;
+}

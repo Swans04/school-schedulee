@@ -91,12 +91,20 @@ function updateDayStatus() {
     if (!currentDate && currentDay <= 4) {
         parts.push('шаблон недели');
     }
+    if (!currentDate && todayOverridesCount > 0) {
+        parts.push(todayOverridesCount + ' ' + plural(todayOverridesCount, 'замена', 'замены', 'замен') + ' сегодня');
+    }
 
     const text = parts.join(' · ');
+    const action = (!currentDate && todayOverridesCount > 0)
+        ? ' <button type="button" class="day-status-action" onclick="selectDate(todayISO())">Открыть</button>'
+        : '';
+    const html = escapeHtml(text) + action;
+
     const desktop = document.getElementById('dayStatus');
-    if (desktop) desktop.textContent = text;
+    if (desktop) desktop.innerHTML = html;
     const mobile = document.getElementById('dayStatusMobile');
-    if (mobile) mobile.textContent = text;
+    if (mobile) mobile.innerHTML = html;
 }
 
 // ==================== ЗАГОЛОВКИ ====================

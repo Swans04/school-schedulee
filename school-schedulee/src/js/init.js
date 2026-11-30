@@ -26,10 +26,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const params = new URLSearchParams(window.location.search);
     const dateParam = params.get('date');
     const dayParam = params.get('day');
+    const resolvedDate = dateParam === 'today' ? todayISO() : dateParam;
 
-    if (dateParam && parseISODate(dateParam)) {
-        currentDate = dateParam;
-        currentDay = weekdayIndex(dateParam);
+    if (resolvedDate && parseISODate(resolvedDate)) {
+        currentDate = resolvedDate;
+        currentDay = weekdayIndex(resolvedDate);
     } else if (dayParam !== null && Number.isInteger(parseInt(dayParam)) && parseInt(dayParam) >= 0 && parseInt(dayParam) <= 4) {
         currentDay = parseInt(dayParam);
     } else {

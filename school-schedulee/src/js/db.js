@@ -179,6 +179,7 @@ async function loadAllFromFirestore() {
         holidaysData = holidaysDoc.exists ? normalizeHolidays(holidaysDoc.data().ranges) : [];
 
         await loadScheduleForDay(currentDay);
+        await loadTodayOverridesCount();
     } catch (e) {
         console.error('Ошибка загрузки из Firestore:', e);
         showNotification('Ошибка загрузки данных', 'error');
@@ -223,7 +224,9 @@ async function loadPublicData() {
         }
 
         applySettingsData(settings);
+        const todayCount = loadTodayOverridesCount();
         await loadScheduleForDay(currentDay);
+        await todayCount;
     } catch (e) {
         console.error('Ошибка загрузки публичных данных:', e);
         bellTimes = [...DEFAULT_BELL_TIMES];
@@ -234,6 +237,24 @@ async function loadPublicData() {
         scheduleData = [];
         scheduleStatus = 'error';
     }
+}
+
+// Сколько замен на сегодня — для подсказки в шаблоне недели.
+async function loadTodayOverridesCount() {
+    try {
+        const today = todayISO();
+        let rows;
+        if (window.__firebaseReady && typeof db !== 'undefined' && db) {
+            const snapshot = await overridesCol().where('date', '==', today).get();
+            rows = snapshot.docs;
+        } else {
+            rows = await restQuery('overrides', 'date', { stringValue: today });
+        }
+        todayOverridesCount = rows.length;
+    } catch (e) {
+        todayOverridesCount = 0;
+    }
+    updateDayStatus();
 }
 
 // --- Загрузка расписания на конкретный день ---
