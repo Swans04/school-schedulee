@@ -61,6 +61,7 @@ async function exportData() {
             classes: [...CLASSES],
             holidays: [...holidaysData],
             bellTimes: [...bellTimes],
+            bellTimesByDay: normalizeBellTimesByDay(bellTimesByDay),
             teachers: [...teachersList],
             subjects: [...subjectsList],
             lessonsPerDay: lessonsPerDay
@@ -119,6 +120,7 @@ async function importData(input) {
             }
 
             if (Array.isArray(data.bellTimes)) bellTimes = data.bellTimes.map(String);
+            bellTimesByDay = normalizeBellTimesByDay(data.bellTimesByDay);
             if (Array.isArray(data.teachers)) teachersList = data.teachers.map(String);
             if (Array.isArray(data.subjects)) subjectsList = data.subjects.map(String);
             if (Number.isInteger(data.lessonsPerDay) && data.lessonsPerDay >= 1 && data.lessonsPerDay <= 10) lessonsPerDay = data.lessonsPerDay;
@@ -185,7 +187,7 @@ async function importData(input) {
                 await commitInChunks(overrideOps);
             }
 
-            await saveSettingsToFirestore({ bellTimes, lessonsPerDay });
+            await saveSettingsToFirestore({ bellTimes, bellTimesByDay, lessonsPerDay });
             await saveTeachersToFirestore();
             await saveSubjectsToFirestore();
             if (classesIncluded) await saveClassesToFirestore();

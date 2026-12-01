@@ -13,6 +13,7 @@ async function resetAllData() {
         await batch.commit();
 
         bellTimes = [...DEFAULT_BELL_TIMES];
+        bellTimesByDay = {};
         teachersList = [...DEFAULT_TEACHERS];
         subjectsList = [...DEFAULT_SUBJECTS];
         CLASSES = [...DEFAULT_CLASSES];
@@ -21,7 +22,7 @@ async function resetAllData() {
         scheduleData = [];
         overridesData = [];
 
-        await saveSettingsToFirestore({ bellTimes, lessonsPerDay });
+        await saveSettingsToFirestore({ bellTimes, bellTimesByDay, lessonsPerDay });
         await saveTeachersToFirestore();
         await saveSubjectsToFirestore();
         await saveClassesToFirestore();

@@ -326,7 +326,7 @@ function renderMobileSchedule() {
 
     let html = '';
     lessonNumbers.forEach(num => {
-        const time = bellTimes[num] || DEFAULT_BELL_TIMES[num] || '';
+        const time = getBellTimesForDay(currentDay)[num] || DEFAULT_BELL_TIMES[num] || '';
         html += '<div class="mobile-lesson-card">';
         html +=   '<div class="mobile-lesson-head">';
         html +=     '<div class="mobile-lesson-num">' + (num + 1) + '</div>';
@@ -438,7 +438,7 @@ function renderSchedule() {
         const numCell = document.createElement('th');
         numCell.scope = 'row';
         numCell.className = 'row-head';
-        const timeStr = bellTimes[lessonNum] || (DEFAULT_BELL_TIMES[lessonNum] || '');
+        const timeStr = getBellTimesForDay(currentDay)[lessonNum] || (DEFAULT_BELL_TIMES[lessonNum] || '');
         numCell.innerHTML = '<div class="lesson-number-cell">' + (lessonNum + 1) + '</div><div class="lesson-time-cell">' + escapeHtml(formatTimeRange(timeStr)) + '</div>';
         row.appendChild(numCell);
 

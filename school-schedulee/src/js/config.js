@@ -16,6 +16,41 @@ const DEFAULT_BELL_TIMES = [
     '15:50 - 16:30'
 ];
 
+const BELL_INTERVAL_RE = /^([01]?\d|2[0-3]):([0-5]\d)\s*-\s*([01]?\d|2[0-3]):([0-5]\d)$/;
+
+function normalizeBellInterval(value) {
+    const match = String(value || '').trim().match(BELL_INTERVAL_RE);
+    if (!match) return null;
+    const pad = part => String(part).padStart(2, '0');
+    return pad(match[1]) + ':' + match[2] + ' - ' + pad(match[3]) + ':' + match[4];
+}
+
+// Звонки по дням: объект { "0": [...], "1": [...] }. Дни без своего
+// расписания отсутствуют и используют общий шаблон.
+function normalizeBellTimesByDay(raw) {
+    const result = { '0': [], '1': [], '2': [], '3': [], '4': [] };
+    if (!raw || typeof raw !== 'object') return result;
+
+    for (let day = 0; day < 5; day++) {
+        const value = Array.isArray(raw) ? raw[day] : (raw[day] ?? raw[String(day)]);
+        if (!Array.isArray(value) || value.length === 0) continue;
+        const times = value.map(normalizeBellInterval).filter(Boolean);
+        if (times.length) result[String(day)] = times;
+    }
+    return result;
+}
+
+function getBellTimesForDay(day) {
+    const key = String(Number(day));
+    const byDay = GLOBAL.bellTimesByDay;
+    const own = byDay && typeof byDay === 'object' ? byDay[key] : null;
+    if (Array.isArray(own) && own.length) return own;
+
+    const common = GLOBAL.bellTimes;
+    if (Array.isArray(common) && common.length) return common;
+    return DEFAULT_BELL_TIMES;
+}
+
 const DEFAULT_CLASSES = [];
 for (let g = 5; g <= 9; g++) {
     DEFAULT_CLASSES.push(g + 'А');
@@ -45,5 +80,6 @@ const DEFAULT_SUBJECTS = [
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    DAYS, DAYS_ACCUSATIVE, DEFAULT_BELL_TIMES, DEFAULT_CLASSES, GLOBAL, DEFAULT_TEACHERS, DEFAULT_SUBJECTS
+    DAYS, DAYS_ACCUSATIVE, DEFAULT_BELL_TIMES, DEFAULT_CLASSES, GLOBAL, DEFAULT_TEACHERS, DEFAULT_SUBJECTS,
+    normalizeBellInterval, normalizeBellTimesByDay, getBellTimesForDay
 });

@@ -230,10 +230,15 @@
                 </div>
 
                 <div class="admin-section-title">Расписание звонков</div>
+                <div class="bell-day-picker">
+                    <label class="form-label" for="bellDaySelect">День недели</label>
+                    <select id="bellDaySelect" class="form-select" onchange="onBellDayChange()"></select>
+                    <div class="bell-day-hint" id="bellDayHint"></div>
+                </div>
                 <div class="bell-times-grid" id="bellTimesGrid"></div>
                 <div class="admin-actions">
                     <button class="btn btn-primary" onclick="saveBellTimes()">Сохранить звонки</button>
-                    <button class="btn btn-secondary" onclick="resetBellTimes()">Сбросить по умолчанию</button>
+                    <button class="btn btn-secondary" id="resetBellBtn" onclick="resetBellTimes()">Сбросить всё</button>
                 </div>
 
                 <div class="admin-section-title">Количество уроков в день</div>

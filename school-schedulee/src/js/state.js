@@ -11,6 +11,7 @@ GLOBAL.currentDate = null;       // выбранная дата YYYY-MM-DD; null
 GLOBAL.scheduleData = [];
 GLOBAL.overridesData = [];
 GLOBAL.bellTimes = [];
+GLOBAL.bellTimesByDay = {};
 GLOBAL.teachersList = [];
 GLOBAL.subjectsList = [];
 GLOBAL.lessonsPerDay = 7;

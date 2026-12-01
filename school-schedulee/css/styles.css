@@ -973,6 +973,20 @@ button {
     gap: 8px;
 }
 
+.bell-day-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 320px;
+    margin-bottom: 10px;
+}
+
+.bell-day-hint {
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
 .bell-time-row {
     display: flex;
     align-items: center;
