@@ -205,7 +205,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="adminSubject">Предмет</label>
-                        <input type="text" id="adminSubject" class="form-input" placeholder="Математика" list="subjectsList">
+                        <div class="combo-field" id="subjectCombo">
+                            <input type="text" id="adminSubject" class="form-input" placeholder="Математика" autocomplete="off" oninput="onSubjectInput(this.value)" onkeydown="onSubjectKeyDown(event)">
+                            <button type="button" class="combo-arrow" aria-label="Показать список предметов" onclick="toggleSubjectCombo(event)">▾</button>
+                            <div class="combo-dropdown" id="subjectComboDropdown"></div>
+                        </div>
                         <datalist id="subjectsList"></datalist>
                         <datalist id="teachersDatalist"></datalist>
                     </div>

@@ -69,6 +69,8 @@ function updateFilterOptions() {
             teachersDataList.appendChild(o);
         });
     }
+
+    if (typeof renderSubjectCombo === 'function') renderSubjectCombo();
 }
 
 function applyFilters() {

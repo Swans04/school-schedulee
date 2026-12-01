@@ -1131,9 +1131,130 @@ button {
 }
 
 /* ---------- Мультиселект ---------- */
+/* ---------- Поле предмета с выпадающим списком ---------- */
+.combo-field {
+    position: relative;
+}
+
+.combo-field .form-input {
+    padding-right: 38px;
+}
+
+.combo-arrow {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.combo-arrow:hover {
+    background: var(--surface-sunken);
+    color: var(--text);
+}
+
+.combo-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 70;
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.combo-dropdown.open {
+    display: block;
+}
+
+.combo-option {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.combo-option:hover {
+    background: var(--surface-muted);
+}
+
+.combo-empty {
+    padding: 8px 10px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
 .multiselect {
     position: relative;
     width: 100%;
+}
+
+.multiselect-search {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 6px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.multiselect-search input {
+    width: 100%;
+    min-height: 34px;
+    padding: 7px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.multiselect-search input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.multiselect-add {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: transparent;
+    color: var(--accent);
+    text-align: left;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.multiselect-add:hover {
+    background: var(--surface-muted);
+}
+
+.multiselect-empty {
+    padding: 8px 10px;
+    color: var(--text-soft);
+    font-size: 12px;
 }
 
 .multiselect-btn {

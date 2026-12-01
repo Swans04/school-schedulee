@@ -25,6 +25,7 @@ import './js/conflicts.js';
 import './js/overrides.js';
 import './js/render.js';
 import './js/admin-ops.js';
+import './js/admin-fields.js';
 import './js/admin-draft.js';
 import './js/context-menu.js';
 import './js/import-export.js';
