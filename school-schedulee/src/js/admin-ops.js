@@ -106,6 +106,7 @@ async function addLesson() {
         renderMobileSchedule();
         updateStats();
         updateAdminContext();
+        if (typeof clearAdminDraft === 'function') clearAdminDraft();
         showNotification('Урок сохранён', 'success');
     } catch (e) {
         console.error(e);
@@ -178,6 +179,7 @@ function clearAdminForm() {
     document.getElementById('adminRoom').value = '';
     setSelectedTeachers([]);
     updateAdminContext();
+    if (typeof clearAdminDraft === 'function') clearAdminDraft();
 }
 
 // --- экспорт для inline-обработчиков и соседних модулей ---

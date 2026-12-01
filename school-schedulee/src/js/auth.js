@@ -91,6 +91,7 @@ async function performLogin() {
 }
 
 async function logout() {
+    if (typeof resetAdminDraftSession === 'function') resetAdminDraftSession();
     await auth.signOut();
 }
 
@@ -205,6 +206,7 @@ auth.onAuthStateChanged(async (user) => {
         await loadAllFromFirestore();
         showAdminUI(profile);
         refreshUI();
+        if (typeof restoreAdminDraft === 'function') restoreAdminDraft();
     } else {
         currentUser = null;
         try { localStorage.removeItem('schedule.admin'); } catch (e) { /* приватный режим */ }

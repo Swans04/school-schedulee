@@ -40,6 +40,7 @@ function handleTeacherCheckboxChange(input) {
         teacherSelectionOrder = teacherSelectionOrder.filter(item => item !== value);
     }
     updateMultiselectText('teacherMultiselect');
+    if (typeof scheduleAdminDraftSave === 'function') scheduleAdminDraftSave();
 }
 
 // Заполнить список учителей чекбоксами

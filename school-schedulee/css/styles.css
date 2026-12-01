@@ -2334,6 +2334,24 @@ button {
     font-weight: 600;
 }
 
+.admin-draft {
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.admin-draft .btn {
+    flex: 0 0 auto;
+}
+
 .admin-block {
     margin-top: 18px;
     border-top: 1px solid var(--border);
