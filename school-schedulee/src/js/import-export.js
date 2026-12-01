@@ -62,6 +62,8 @@ async function exportData() {
             holidays: [...holidaysData],
             bellTimes: [...bellTimes],
             bellTimesByDay: normalizeBellTimesByDay(bellTimesByDay),
+            bellTimesByClass: normalizeBellTimesByClass(bellTimesByClass),
+            bellTimesByClassDay: normalizeBellTimesByClassDay(bellTimesByClassDay),
             teachers: [...teachersList],
             subjects: [...subjectsList],
             lessonsPerDay: lessonsPerDay
@@ -127,6 +129,15 @@ async function importData(input) {
             if (classesIncluded) CLASSES = applyClasses(data.classes);
             if (holidaysIncluded) holidaysData = normalizeHolidays(data.holidays);
 
+            const clearedClass = {};
+            const clearedClassDay = {};
+            CLASSES.forEach(cls => {
+                clearedClass[cls] = [];
+                clearedClassDay[cls] = { '0': [], '1': [], '2': [], '3': [], '4': [] };
+            });
+            bellTimesByClass = Object.assign(clearedClass, normalizeBellTimesByClass(data.bellTimesByClass));
+            bellTimesByClassDay = Object.assign(clearedClassDay, normalizeBellTimesByClassDay(data.bellTimesByClassDay));
+
             // Расписание: сначала пишем новое, потом удаляем лишнее.
             const scheduleSnap = await scheduleCol().get();
             const incomingSchedule = new Set();
@@ -187,7 +198,7 @@ async function importData(input) {
                 await commitInChunks(overrideOps);
             }
 
-            await saveSettingsToFirestore({ bellTimes, bellTimesByDay, lessonsPerDay });
+            await saveSettingsToFirestore({ bellTimes, bellTimesByDay, bellTimesByClass, bellTimesByClassDay, lessonsPerDay });
             await saveTeachersToFirestore();
             await saveSubjectsToFirestore();
             if (classesIncluded) await saveClassesToFirestore();

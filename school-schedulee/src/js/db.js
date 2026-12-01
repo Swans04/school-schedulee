@@ -128,6 +128,8 @@ function applySettingsData(settings) {
         ? settings.bellTimes
         : [...DEFAULT_BELL_TIMES];
     bellTimesByDay = normalizeBellTimesByDay(settings.bellTimesByDay);
+    bellTimesByClass = normalizeBellTimesByClass(settings.bellTimesByClass);
+    bellTimesByClassDay = normalizeBellTimesByClassDay(settings.bellTimesByClassDay);
     lessonsPerDay = settings.lessonsPerDay || 7;
     teachersList = settings.teachers || [...DEFAULT_TEACHERS];
     subjectsList = settings.subjects || [...DEFAULT_SUBJECTS];
@@ -149,11 +151,15 @@ async function loadAllFromFirestore() {
             const data = settingsDoc.data();
             bellTimes = data.bellTimes || [...DEFAULT_BELL_TIMES];
             bellTimesByDay = normalizeBellTimesByDay(data.bellTimesByDay);
+            bellTimesByClass = normalizeBellTimesByClass(data.bellTimesByClass);
+            bellTimesByClassDay = normalizeBellTimesByClassDay(data.bellTimesByClassDay);
             lessonsPerDay = data.lessonsPerDay || 7;
         } else {
             // Нет документа — используем дефолты в памяти, НЕ пишем в базу
             bellTimes = [...DEFAULT_BELL_TIMES];
             bellTimesByDay = {};
+            bellTimesByClass = {};
+            bellTimesByClassDay = {};
             lessonsPerDay = 7;
         }
 
@@ -186,6 +192,8 @@ async function loadAllFromFirestore() {
             schoolName: schoolName,
             bellTimes: bellTimes,
             bellTimesByDay: bellTimesByDay,
+            bellTimesByClass: bellTimesByClass,
+            bellTimesByClassDay: bellTimesByClassDay,
             lessonsPerDay: lessonsPerDay,
             teachers: teachersList,
             subjects: subjectsList,
@@ -222,6 +230,8 @@ async function loadPublicData() {
                 schoolName: school && school.name ? school.name : '',
                 bellTimes: main.bellTimes ? main.bellTimes : [...DEFAULT_BELL_TIMES],
                 bellTimesByDay: normalizeBellTimesByDay(main.bellTimesByDay),
+                bellTimesByClass: normalizeBellTimesByClass(main.bellTimesByClass),
+                bellTimesByClassDay: normalizeBellTimesByClassDay(main.bellTimesByClassDay),
                 lessonsPerDay: main.lessonsPerDay ? main.lessonsPerDay : 7,
                 teachers: teachers.list ? teachers.list : [...DEFAULT_TEACHERS],
                 subjects: subjects.list ? subjects.list : [...DEFAULT_SUBJECTS],
@@ -245,6 +255,8 @@ async function loadPublicData() {
         console.error('Ошибка загрузки публичных данных:', e);
         bellTimes = [...DEFAULT_BELL_TIMES];
         bellTimesByDay = {};
+        bellTimesByClass = {};
+        bellTimesByClassDay = {};
         teachersList = [...DEFAULT_TEACHERS];
         subjectsList = [...DEFAULT_SUBJECTS];
         CLASSES = [...DEFAULT_CLASSES];
@@ -341,7 +353,13 @@ async function retrySchedule() {
 // --- Сохранение настроек ---
 // merge: true — два админа, меняющие разные поля, не перетирают друг друга.
 async function saveSettingsToFirestore(patch) {
-    const data = patch || { bellTimes: bellTimes, bellTimesByDay: bellTimesByDay, lessonsPerDay: lessonsPerDay };
+    const data = patch || {
+        bellTimes: bellTimes,
+        bellTimesByDay: bellTimesByDay,
+        bellTimesByClass: bellTimesByClass,
+        bellTimesByClassDay: bellTimesByClassDay,
+        lessonsPerDay: lessonsPerDay
+    };
     await settingsCol().doc('main').set(data, { merge: true });
     clearPublicCache();
 }

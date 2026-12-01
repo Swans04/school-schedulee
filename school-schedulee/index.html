@@ -230,11 +230,17 @@
                 </div>
 
                 <div class="admin-section-title">Расписание звонков</div>
-                <div class="bell-day-picker">
-                    <label class="form-label" for="bellDaySelect">День недели</label>
-                    <select id="bellDaySelect" class="form-select" onchange="onBellDayChange()"></select>
-                    <div class="bell-day-hint" id="bellDayHint"></div>
+                <div class="bell-schedule-picker">
+                    <div class="form-group">
+                        <label class="form-label" for="bellClassSelect">Класс</label>
+                        <select id="bellClassSelect" class="form-select" onchange="onBellDayChange()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="bellDaySelect">День недели</label>
+                        <select id="bellDaySelect" class="form-select" onchange="onBellDayChange()"></select>
+                    </div>
                 </div>
+                <div class="bell-day-hint" id="bellDayHint"></div>
                 <div class="bell-times-grid" id="bellTimesGrid"></div>
                 <div class="admin-actions">
                     <button class="btn btn-primary" onclick="saveBellTimes()">Сохранить звонки</button>

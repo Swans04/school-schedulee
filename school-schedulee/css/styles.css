@@ -615,6 +615,14 @@ button {
     white-space: nowrap;
 }
 
+.lesson-class-time {
+    margin-bottom: 2px;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
 .lesson-cell {
     min-height: 76px;
     padding: 9px 10px;
@@ -973,15 +981,16 @@ button {
     gap: 8px;
 }
 
-.bell-day-picker {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    max-width: 320px;
-    margin-bottom: 10px;
+.bell-schedule-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 520px;
+    margin-bottom: 6px;
 }
 
 .bell-day-hint {
+    margin-bottom: 10px;
     color: var(--text-soft);
     font-size: 12px;
     line-height: 1.4;
@@ -2281,6 +2290,7 @@ button {
     .lesson-number-cell,
     .th-num,
     .th-time { color: #000 !important; }
+    .lesson-class-time { color: #333 !important; }
 
     .lesson-room,
     .override-badge {

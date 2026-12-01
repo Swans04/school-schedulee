@@ -54,3 +54,40 @@ test('getBellTimesForDay возвращает дефолт, если нет ни
     config.GLOBAL.bellTimesByDay = {};
     assert.deepEqual(plain(config.getBellTimesForDay(2)), plain(config.DEFAULT_BELL_TIMES));
 });
+
+test('normalizeBellTimesByClass и ByClassDay хранят звонки классов', () => {
+    const classes = plain(config.normalizeBellTimesByClass({
+        '5А': ['8:00 - 8:40'],
+        '6Б': [],
+        '7В': ['abc']
+    }));
+    assert.deepEqual(classes, { '5А': ['08:00 - 08:40'] });
+
+    const classDays = plain(config.normalizeBellTimesByClassDay({
+        '5А': { 0: ['8:40 - 9:20'], 1: [] }
+    }));
+    assert.deepEqual(classDays['5А']['0'], ['08:40 - 09:20']);
+    assert.deepEqual(classDays['5А']['1'], []);
+});
+
+test('getBellTimesForClassDay: класс+день → класс → день → общий', () => {
+    config.GLOBAL.bellTimes = ['08:00 - 08:40'];
+    config.GLOBAL.bellTimesByDay = { '0': ['08:10 - 08:50'] };
+    config.GLOBAL.bellTimesByClass = { '5А': ['08:20 - 09:00'] };
+    config.GLOBAL.bellTimesByClassDay = { '5А': { '0': ['08:30 - 09:10'] } };
+
+    assert.deepEqual(plain(config.getBellTimesForClassDay('5А', 0)), ['08:30 - 09:10']);
+    assert.deepEqual(plain(config.getBellTimesForClassDay('5А', 1)), ['08:20 - 09:00']);
+    assert.deepEqual(plain(config.getBellTimesForClassDay('5Б', 0)), ['08:10 - 08:50']);
+    assert.deepEqual(plain(config.getBellTimesForClassDay('5Б', 1)), ['08:00 - 08:40']);
+});
+
+test('getBellTimesForClassDay без класса использует день и общий шаблон', () => {
+    config.GLOBAL.bellTimes = ['08:00 - 08:40'];
+    config.GLOBAL.bellTimesByDay = { '0': ['08:10 - 08:50'] };
+    config.GLOBAL.bellTimesByClass = { '5А': ['08:20 - 09:00'] };
+    config.GLOBAL.bellTimesByClassDay = { '5А': { '0': ['08:30 - 09:10'] } };
+
+    assert.deepEqual(plain(config.getBellTimesForClassDay(null, 0)), ['08:10 - 08:50']);
+    assert.deepEqual(plain(config.getBellTimesForClassDay('', 1)), ['08:00 - 08:40']);
+});

@@ -4932,5 +4932,7 @@
       "15:40 - 16:20",
       "16:30 - 17:10"
     ]
-  }
+  },
+  "bellTimesByClass": {},
+  "bellTimesByClassDay": {}
 }

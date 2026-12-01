@@ -326,7 +326,7 @@ function renderMobileSchedule() {
 
     let html = '';
     lessonNumbers.forEach(num => {
-        const time = getBellTimesForDay(currentDay)[num] || DEFAULT_BELL_TIMES[num] || '';
+        const time = getBellTimesForClassDay(cls, currentDay)[num] || DEFAULT_BELL_TIMES[num] || '';
         html += '<div class="mobile-lesson-card">';
         html +=   '<div class="mobile-lesson-head">';
         html +=     '<div class="mobile-lesson-num">' + (num + 1) + '</div>';
@@ -452,6 +452,10 @@ function renderSchedule() {
             if (filterSubject) filtered = filtered.filter(l => l.subject === filterSubject);
 
             if (filtered.length > 0) {
+                const classTimeStr = getBellTimesForClassDay(cls, currentDay)[lessonNum] || '';
+                const classTimeHtml = classTimeStr && classTimeStr !== timeStr
+                    ? '<div class="lesson-class-time">' + escapeHtml(formatTimeRange(classTimeStr)) + '</div>'
+                    : '';
                 cell.innerHTML = filtered.map(l => {
                     const badge = l.override
                         ? '<span class="override-badge' + (l.cancel ? ' cancel' : '') + '">' + (l.cancel ? 'Отмена' : 'Замена') + '</span>'
@@ -465,7 +469,8 @@ function renderSchedule() {
                     const roomHtml = l.room
                         ? '<div class="lesson-room">' + escapeHtml(l.room) + '</div>'
                         : '';
-                    return '<div class="lesson-subject">' + badge + escapeHtml(l.subject) + '</div>' +
+                    return classTimeHtml +
+                           '<div class="lesson-subject">' + badge + escapeHtml(l.subject) + '</div>' +
                            teacherHtml +
                            roomHtml +
                            original;

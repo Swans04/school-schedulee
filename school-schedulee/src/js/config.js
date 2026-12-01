@@ -41,10 +41,61 @@ function normalizeBellTimesByDay(raw) {
 }
 
 function getBellTimesForDay(day) {
-    const key = String(Number(day));
-    const byDay = GLOBAL.bellTimesByDay;
-    const own = byDay && typeof byDay === 'object' ? byDay[key] : null;
-    if (Array.isArray(own) && own.length) return own;
+    return getBellTimesForClassDay(null, day);
+}
+
+function normalizeBellTimesByClass(raw) {
+    const result = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return result;
+
+    Object.keys(raw).forEach(cls => {
+        const value = raw[cls];
+        if (!Array.isArray(value) || value.length === 0) return;
+        const times = value.map(normalizeBellInterval).filter(Boolean);
+        if (times.length) result[cls] = times;
+    });
+    return result;
+}
+
+function normalizeBellTimesByClassDay(raw) {
+    const result = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return result;
+
+    Object.keys(raw).forEach(cls => {
+        const value = raw[cls];
+        if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+        const days = { '0': [], '1': [], '2': [], '3': [], '4': [] };
+        for (let day = 0; day < 5; day++) {
+            const list = value[day] ?? value[String(day)];
+            if (!Array.isArray(list) || list.length === 0) continue;
+            const times = list.map(normalizeBellInterval).filter(Boolean);
+            if (times.length) days[String(day)] = times;
+        }
+        result[cls] = days;
+    });
+    return result;
+}
+
+// Приоритет: класс+день → класс → день → общий шаблон → дефолт.
+function getBellTimesForClassDay(cls, day) {
+    const classKey = cls ? String(cls) : null;
+    const dayKey = day === null || day === undefined || day === '' ? null : String(Number(day));
+
+    if (classKey && dayKey) {
+        const classDay = GLOBAL.bellTimesByClassDay && GLOBAL.bellTimesByClassDay[classKey];
+        const own = classDay ? classDay[dayKey] : null;
+        if (Array.isArray(own) && own.length) return own;
+    }
+
+    if (classKey) {
+        const own = GLOBAL.bellTimesByClass ? GLOBAL.bellTimesByClass[classKey] : null;
+        if (Array.isArray(own) && own.length) return own;
+    }
+
+    if (dayKey) {
+        const own = GLOBAL.bellTimesByDay ? GLOBAL.bellTimesByDay[dayKey] : null;
+        if (Array.isArray(own) && own.length) return own;
+    }
 
     const common = GLOBAL.bellTimes;
     if (Array.isArray(common) && common.length) return common;
@@ -81,5 +132,6 @@ const DEFAULT_SUBJECTS = [
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
     DAYS, DAYS_ACCUSATIVE, DEFAULT_BELL_TIMES, DEFAULT_CLASSES, GLOBAL, DEFAULT_TEACHERS, DEFAULT_SUBJECTS,
-    normalizeBellInterval, normalizeBellTimesByDay, getBellTimesForDay
+    normalizeBellInterval, normalizeBellTimesByDay, getBellTimesForDay,
+    normalizeBellTimesByClass, normalizeBellTimesByClassDay, getBellTimesForClassDay
 });

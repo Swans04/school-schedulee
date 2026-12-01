@@ -66,6 +66,7 @@ function refreshClassOptions() {
     fill(document.getElementById('adminClass'), CLASSES);
     fill(document.getElementById('overrideClass'), CLASSES);
     fill(document.getElementById('filterClass'), CLASSES, 'Все классы');
+    fill(document.getElementById('bellClassSelect'), CLASSES, 'Все классы');
 
     const mobile = document.getElementById('mobileClassSelect');
     if (mobile) {

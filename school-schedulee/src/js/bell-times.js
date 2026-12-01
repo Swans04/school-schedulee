@@ -1,6 +1,9 @@
 // ==================== РЕДАКТОР ЗВОНКОВ ====================
-// Общий шаблон лежит в bellTimes, переопределения по дням — в bellTimesByDay
-// (объект { "0": [...], "1": [...] }; отсутствующий день = общий шаблон).
+// Общий шаблон — bellTimes. Переопределения:
+//   bellTimesByDay      — для всех классов в конкретный день;
+//   bellTimesByClass    — для класса на все дни;
+//   bellTimesByClassDay — для класса в конкретный день (самый точный).
+// Приоритет: класс+день → класс → день → общий шаблон.
 
 function initBellDaySelect() {
     const select = document.getElementById('bellDaySelect');
@@ -20,6 +23,40 @@ function initBellDaySelect() {
     return select;
 }
 
+function initBellClassSelect() {
+    const select = document.getElementById('bellClassSelect');
+    if (!select) return select;
+
+    const current = select.value;
+    select.innerHTML = '';
+
+    const all = document.createElement('option');
+    all.value = '';
+    all.textContent = 'Все классы';
+    select.appendChild(all);
+
+    CLASSES.forEach(cls => {
+        const option = document.createElement('option');
+        option.value = cls;
+        option.textContent = cls;
+        select.appendChild(option);
+    });
+
+    select.value = CLASSES.includes(current) ? current : '';
+    return select;
+}
+
+function initBellSelectors() {
+    initBellDaySelect();
+    initBellClassSelect();
+}
+
+function getSelectedBellClass() {
+    const select = document.getElementById('bellClassSelect');
+    const value = select ? select.value : '';
+    return value || null;
+}
+
 function getSelectedBellDay() {
     const select = document.getElementById('bellDaySelect');
     if (!select || select.value === '') return null;
@@ -27,20 +64,51 @@ function getSelectedBellDay() {
     return Number.isInteger(day) && day >= 0 && day < 5 ? day : null;
 }
 
-function bellTimesForEditor(day) {
-    if (day === null) {
-        return Array.isArray(bellTimes) && bellTimes.length ? bellTimes : DEFAULT_BELL_TIMES;
+function emptyBellDayMap() {
+    return { '0': [], '1': [], '2': [], '3': [], '4': [] };
+}
+
+function clearedBellTimesByClass() {
+    const result = {};
+    CLASSES.forEach(cls => { result[cls] = []; });
+    return result;
+}
+
+function clearedBellTimesByClassDay() {
+    const result = {};
+    CLASSES.forEach(cls => { result[cls] = emptyBellDayMap(); });
+    return result;
+}
+
+function slotHasOwnTimes(cls, day) {
+    if (!cls && day === null) return true;
+    if (cls && day !== null) {
+        const classDays = bellTimesByClassDay ? bellTimesByClassDay[cls] : null;
+        return !!(classDays && Array.isArray(classDays[String(day)]) && classDays[String(day)].length);
     }
-    return getBellTimesForDay(day);
+    if (cls) {
+        const own = bellTimesByClass ? bellTimesByClass[cls] : null;
+        return !!(Array.isArray(own) && own.length);
+    }
+    const own = bellTimesByDay ? bellTimesByDay[String(day)] : null;
+    return !!(Array.isArray(own) && own.length);
+}
+
+function bellScopeLabel(cls, day) {
+    if (!cls && day === null) return 'общий шаблон';
+    if (cls && day !== null) return 'для ' + cls + ' на ' + DAYS[day].toLowerCase();
+    if (cls) return 'для ' + cls;
+    return 'на ' + DAYS[day].toLowerCase();
 }
 
 function renderBellTimesEditor() {
     const grid = document.getElementById('bellTimesGrid');
     if (!grid) return;
 
-    initBellDaySelect();
+    initBellSelectors();
+    const cls = getSelectedBellClass();
     const day = getSelectedBellDay();
-    const times = bellTimesForEditor(day);
+    const times = getBellTimesForClassDay(cls, day);
 
     grid.innerHTML = '';
     for (let i = 0; i < lessonsPerDay; i++) {
@@ -58,18 +126,21 @@ function renderBellTimesEditor() {
 
     const hint = document.getElementById('bellDayHint');
     if (hint) {
-        if (day === null) {
-            hint.textContent = 'Один шаблон для всех дней, у которых нет своих звонков.';
-        } else if (bellTimesByDay && Array.isArray(bellTimesByDay[String(day)]) && bellTimesByDay[String(day)].length) {
-            hint.textContent = 'Свои звонки для этого дня.';
+        if (!cls && day === null) {
+            hint.textContent = 'Один шаблон для всех классов и дней.';
+        } else if (slotHasOwnTimes(cls, day)) {
+            hint.textContent = 'Свои звонки ' + bellScopeLabel(cls, day) + '.';
         } else {
-            hint.textContent = 'Пока используется общий шаблон. Измените время и сохраните.';
+            hint.textContent = 'Пока используется расписание более общего уровня. Измените время и сохраните.';
         }
     }
 
     const resetBtn = document.getElementById('resetBellBtn');
     if (resetBtn) {
-        resetBtn.textContent = day === null ? 'Сбросить всё' : 'Сбросить день';
+        if (!cls && day === null) resetBtn.textContent = 'Сбросить всё';
+        else if (cls && day !== null) resetBtn.textContent = 'Сбросить класс+день';
+        else if (cls) resetBtn.textContent = 'Сбросить класс';
+        else resetBtn.textContent = 'Сбросить день';
     }
 }
 
@@ -118,31 +189,48 @@ function readBellTimesFromEditor() {
 async function saveBellTimes() {
     if (!checkAdmin()) return;
 
+    const cls = getSelectedBellClass();
     const day = getSelectedBellDay();
     const newTimes = readBellTimesFromEditor();
     if (!newTimes) return;
 
-    const previousCommon = bellTimes;
-    const previousByDay = bellTimesByDay;
+    const previous = {
+        common: bellTimes,
+        byDay: bellTimesByDay,
+        byClass: bellTimesByClass,
+        byClassDay: bellTimesByClassDay
+    };
 
-    if (day === null) {
+    let patch;
+    if (!cls && day === null) {
         bellTimes = newTimes;
-    } else {
+        patch = { bellTimes, lessonsPerDay };
+    } else if (!cls) {
         const next = normalizeBellTimesByDay(bellTimesByDay);
         next[String(day)] = newTimes;
         bellTimesByDay = next;
+        patch = { bellTimesByDay, lessonsPerDay };
+    } else if (day === null) {
+        const next = normalizeBellTimesByClass(bellTimesByClass);
+        next[cls] = newTimes;
+        bellTimesByClass = next;
+        patch = { bellTimesByClass, lessonsPerDay };
+    } else {
+        const next = normalizeBellTimesByClassDay(bellTimesByClassDay);
+        if (!next[cls]) next[cls] = emptyBellDayMap();
+        next[cls][String(day)] = newTimes;
+        bellTimesByClassDay = next;
+        patch = { bellTimesByClassDay, lessonsPerDay };
     }
 
     try {
-        await saveSettingsToFirestore(
-            day === null
-                ? { bellTimes, lessonsPerDay }
-                : { bellTimesByDay, lessonsPerDay }
-        );
+        await saveSettingsToFirestore(patch);
     } catch (e) {
         console.error('Ошибка сохранения звонков:', e);
-        bellTimes = previousCommon;
-        bellTimesByDay = previousByDay;
+        bellTimes = previous.common;
+        bellTimesByDay = previous.byDay;
+        bellTimesByClass = previous.byClass;
+        bellTimesByClassDay = previous.byClassDay;
         showNotification('Не удалось сохранить звонки', 'error');
         return;
     }
@@ -151,9 +239,9 @@ async function saveBellTimes() {
     renderSchedule();
     renderMobileSchedule();
     showNotification(
-        day === null
+        !cls && day === null
             ? 'Общие звонки сохранены'
-            : 'Звонки на ' + DAYS[day].toLowerCase() + ' сохранены',
+            : 'Звонки ' + bellScopeLabel(cls, day) + ' сохранены',
         'success'
     );
 }
@@ -161,30 +249,55 @@ async function saveBellTimes() {
 async function resetBellTimes() {
     if (!checkAdmin()) return;
 
+    const cls = getSelectedBellClass();
     const day = getSelectedBellDay();
-    const question = day === null
-        ? 'Сбросить общий шаблон и все звонки по дням?'
-        : 'Сбросить звонки на ' + DAYS[day].toLowerCase() + '? Будет использован общий шаблон.';
+    let question;
+    if (!cls && day === null) question = 'Сбросить общий шаблон и все звонки по дням и классам?';
+    else if (cls && day !== null) question = 'Сбросить звонки для ' + cls + ' на ' + DAYS[day].toLowerCase() + '?';
+    else if (cls) question = 'Сбросить звонки для ' + cls + '?';
+    else question = 'Сбросить звонки на ' + DAYS[day].toLowerCase() + ' для всех классов?';
     if (!confirm(question)) return;
 
-    const previousCommon = bellTimes;
-    const previousByDay = bellTimesByDay;
+    const previous = {
+        common: bellTimes,
+        byDay: bellTimesByDay,
+        byClass: bellTimesByClass,
+        byClassDay: bellTimesByClassDay
+    };
 
-    if (day === null) {
+    let patch;
+    if (!cls && day === null) {
         bellTimes = [...DEFAULT_BELL_TIMES];
         bellTimesByDay = normalizeBellTimesByDay({});
-    } else {
+        bellTimesByClass = clearedBellTimesByClass();
+        bellTimesByClassDay = clearedBellTimesByClassDay();
+        patch = { bellTimes, bellTimesByDay, bellTimesByClass, bellTimesByClassDay, lessonsPerDay };
+    } else if (!cls) {
         const next = normalizeBellTimesByDay(bellTimesByDay);
         next[String(day)] = [];
         bellTimesByDay = next;
+        patch = { bellTimesByDay, lessonsPerDay };
+    } else if (day === null) {
+        const next = normalizeBellTimesByClass(bellTimesByClass);
+        next[cls] = [];
+        bellTimesByClass = next;
+        patch = { bellTimesByClass, lessonsPerDay };
+    } else {
+        const next = normalizeBellTimesByClassDay(bellTimesByClassDay);
+        if (!next[cls]) next[cls] = emptyBellDayMap();
+        next[cls][String(day)] = [];
+        bellTimesByClassDay = next;
+        patch = { bellTimesByClassDay, lessonsPerDay };
     }
 
     try {
-        await saveSettingsToFirestore({ bellTimes, bellTimesByDay, lessonsPerDay });
+        await saveSettingsToFirestore(patch);
     } catch (e) {
         console.error('Ошибка сброса звонков:', e);
-        bellTimes = previousCommon;
-        bellTimesByDay = previousByDay;
+        bellTimes = previous.common;
+        bellTimesByDay = previous.byDay;
+        bellTimesByClass = previous.byClass;
+        bellTimesByClassDay = previous.byClassDay;
         showNotification('Не удалось сбросить звонки', 'error');
         return;
     }
@@ -193,13 +306,16 @@ async function resetBellTimes() {
     renderSchedule();
     renderMobileSchedule();
     showNotification(
-        day === null ? 'Общие звонки сброшены' : 'Звонки на день сброшены',
+        !cls && day === null
+            ? 'Все звонки сброшены'
+            : 'Звонки ' + bellScopeLabel(cls, day) + ' сброшены',
         'success'
     );
 }
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    initBellDaySelect, getSelectedBellDay, bellTimesForEditor, renderBellTimesEditor,
-    onBellDayChange, saveBellTimes, resetBellTimes
+    initBellDaySelect, initBellClassSelect, initBellSelectors, getSelectedBellClass,
+    getSelectedBellDay, bellScopeLabel, renderBellTimesEditor, onBellDayChange,
+    saveBellTimes, resetBellTimes
 });
