@@ -19,6 +19,7 @@ GLOBAL.subjectsList = [];
 GLOBAL.lessonsPerDay = 7;
 GLOBAL.holidaysData = [];
 GLOBAL.scheduleStatus = 'idle'; // idle | loading | ready | error
+GLOBAL.publicRevision = 0;      // версия публичных данных для автообновления
 GLOBAL.todayOverridesCount = 0;
 GLOBAL.clipboardLesson = null;
 GLOBAL.contextTarget = null;

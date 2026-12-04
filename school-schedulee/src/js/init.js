@@ -82,6 +82,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         adminClassSel.value = preferredClass;
     }
     updateAdminContext();
+
+    if (typeof startPublicSync === 'function') startPublicSync();
 });
 
 // Состояние страницы в URL: день/дата и класс. ny=... сохраняется.

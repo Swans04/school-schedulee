@@ -67,6 +67,11 @@ async function loadOverridesForDate(date) {
         overridesData = [];
         return;
     }
+    // Замены действуют только на свою дату. После неё — снова шаблон.
+    if (date < todayISO()) {
+        overridesData = [];
+        return;
+    }
     try {
         let rows;
         if (window.__firebaseReady && typeof db !== 'undefined' && db) {
@@ -82,8 +87,28 @@ async function loadOverridesForDate(date) {
     }
 }
 
-// ---------- Выбор даты ----------
+// Удаляет замены, чья дата уже прошла. Публичная страница и без этого
+// показывает шаблон для прошедших дат, а админ чистит базу при входе.
+async function cleanupExpiredOverrides() {
+    if (!window.__firebaseReady || typeof db === 'undefined' || !db) return 0;
 
+    try {
+        const today = todayISO();
+        const snapshot = await overridesCol().where('date', '<', today).get();
+        if (snapshot.empty) return 0;
+
+        const batch = db.batch();
+        snapshot.docs.forEach(doc => batch.delete(doc.ref));
+        await batch.commit();
+        clearPublicCache();
+        return snapshot.size;
+    } catch (e) {
+        console.error('Не удалось удалить просроченные замены:', e);
+        return 0;
+    }
+}
+
+// ---------- Выбор даты ----------
 async function selectDate(iso) {
     const nextDate = iso || null;
     if (nextDate !== currentDate) overridesData = [];
@@ -191,6 +216,7 @@ async function saveOverride() {
 
     if (!date) { showNotification('Укажите дату замены', 'error'); return; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { showNotification('Неверная дата', 'error'); return; }
+    if (date < todayISO()) { showNotification('Прошедшую дату менять нельзя', 'error'); return; }
     if (!CLASSES.includes(cls)) { showNotification('Выберите класс', 'error'); return; }
     if (!Number.isInteger(lesson) || lesson < 0 || lesson >= lessonsPerDay) {
         showNotification('Выберите урок', 'error');
@@ -312,5 +338,5 @@ function updateConflicts() {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    applyOverride, getOverrideFor, lessonsForCell, currentDayLessons, refreshScheduleViews, loadOverridesForDate, selectDate, shiftDate, initOverrideSelects, fillOverrideForm, saveOverride, deleteOverride, updateConflicts
+    applyOverride, getOverrideFor, lessonsForCell, currentDayLessons, refreshScheduleViews, loadOverridesForDate, cleanupExpiredOverrides, selectDate, shiftDate, initOverrideSelects, fillOverrideForm, saveOverride, deleteOverride, updateConflicts
 });

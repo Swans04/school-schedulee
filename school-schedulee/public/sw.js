@@ -3,7 +3,7 @@
 // Хешированные бандлы (/assets) кешируются в рантайме при первой загрузке.
 // Firestore и Firebase — живые данные и чужие домены, их не трогаем.
 
-const CACHE = 'school-schedule-v8';
+const CACHE = 'school-schedule-v9';
 
 const ASSETS = [
     '/',

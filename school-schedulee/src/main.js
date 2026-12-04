@@ -24,6 +24,7 @@ import './js/holidays.js';
 import './js/conflicts.js';
 import './js/overrides.js';
 import './js/render.js';
+import './js/sync.js';
 import './js/admin-ops.js';
 import './js/admin-fields.js';
 import './js/admin-draft.js';

@@ -72,7 +72,7 @@ function writePublicCache(part, data) {
     }
 }
 
-function clearPublicCache() {
+function clearPublicCacheOnly() {
     try {
         Object.keys(localStorage)
             .filter(key => key.startsWith('schedule.cache.'))
@@ -80,8 +80,15 @@ function clearPublicCache() {
     } catch (e) { /* приватный режим */ }
 }
 
+function clearPublicCache() {
+    clearPublicCacheOnly();
+    if (typeof schedulePublicUpdateNotification === 'function') {
+        schedulePublicUpdateNotification();
+    }
+}
+
 async function restGetDoc(path) {
-    const response = await fetch(REST_BASE + '/' + path);
+    const response = await fetch(REST_BASE + '/' + path, { cache: 'no-store' });
     if (response.status === 404) return null;
     if (!response.ok) throw new Error('Firestore REST ' + response.status);
     return decodeFsDoc(await response.json());
@@ -131,6 +138,7 @@ function applySettingsData(settings) {
     bellTimesByClass = normalizeBellTimesByClass(settings.bellTimesByClass);
     bellTimesByClassDay = normalizeBellTimesByClassDay(settings.bellTimesByClassDay);
     lessonsPerDay = settings.lessonsPerDay || 7;
+    publicRevision = settings.publicRevision != null ? Number(settings.publicRevision) : 0;
     teachersList = settings.teachers || [...DEFAULT_TEACHERS];
     subjectsList = settings.subjects || [...DEFAULT_SUBJECTS];
     CLASSES = settings.classes && settings.classes.length
@@ -154,6 +162,7 @@ async function loadAllFromFirestore() {
             bellTimesByClass = normalizeBellTimesByClass(data.bellTimesByClass);
             bellTimesByClassDay = normalizeBellTimesByClassDay(data.bellTimesByClassDay);
             lessonsPerDay = data.lessonsPerDay || 7;
+            publicRevision = data.publicRevision != null ? Number(data.publicRevision) : 0;
         } else {
             // Нет документа — используем дефолты в памяти, НЕ пишем в базу
             bellTimes = [...DEFAULT_BELL_TIMES];
@@ -161,6 +170,7 @@ async function loadAllFromFirestore() {
             bellTimesByClass = {};
             bellTimesByClassDay = {};
             lessonsPerDay = 7;
+            publicRevision = 0;
         }
 
         // Учителя — только читаем
@@ -187,6 +197,10 @@ async function loadAllFromFirestore() {
         const holidaysDoc = await settingsCol().doc('holidays').get();
         holidaysData = holidaysDoc.exists ? normalizeHolidays(holidaysDoc.data().ranges) : [];
 
+        if (typeof cleanupExpiredOverrides === 'function') {
+            await cleanupExpiredOverrides();
+        }
+
         await loadScheduleForDay(currentDay);
         writePublicCache('settings', {
             schoolName: schoolName,
@@ -195,6 +209,7 @@ async function loadAllFromFirestore() {
             bellTimesByClass: bellTimesByClass,
             bellTimesByClassDay: bellTimesByClassDay,
             lessonsPerDay: lessonsPerDay,
+            publicRevision: publicRevision,
             teachers: teachersList,
             subjects: subjectsList,
             classes: CLASSES,
@@ -233,6 +248,7 @@ async function loadPublicData() {
                 bellTimesByClass: normalizeBellTimesByClass(main.bellTimesByClass),
                 bellTimesByClassDay: normalizeBellTimesByClassDay(main.bellTimesByClassDay),
                 lessonsPerDay: main.lessonsPerDay ? main.lessonsPerDay : 7,
+                publicRevision: main.publicRevision != null ? Number(main.publicRevision) : 0,
                 teachers: teachers.list ? teachers.list : [...DEFAULT_TEACHERS],
                 subjects: subjects.list ? subjects.list : [...DEFAULT_SUBJECTS],
                 classes: classes.list ? classes.list : [...DEFAULT_CLASSES],
@@ -263,6 +279,7 @@ async function loadPublicData() {
         holidaysData = [];
         scheduleData = [];
         scheduleStatus = 'error';
+        publicRevision = 0;
     }
 }
 
@@ -465,5 +482,5 @@ async function deleteOverrideFromFirestore(date, lesson, cls) {
 
 // --- экспорт для inline-обработчиков и соседних модулей ---
 Object.assign(typeof window !== 'undefined' ? window : globalThis, {
-    schoolRoot, settingsCol, scheduleCol, overridesCol, restGetDoc, restGetCollection, restQuery, clearPublicCache, loadAllFromFirestore, loadPublicData, loadScheduleForDay, loadTodayOverridesCount, retrySchedule, saveSettingsToFirestore, saveTeachersToFirestore, saveSubjectsToFirestore, conflictError, isConflictError, sameVersion, saveLessonToFirestore, deleteLessonFromFirestore, saveOverrideToFirestore, deleteOverrideFromFirestore
+    schoolRoot, settingsCol, scheduleCol, overridesCol, restGetDoc, restGetCollection, restQuery, clearPublicCache, clearPublicCacheOnly, loadAllFromFirestore, loadPublicData, loadScheduleForDay, loadTodayOverridesCount, retrySchedule, saveSettingsToFirestore, saveTeachersToFirestore, saveSubjectsToFirestore, conflictError, isConflictError, sameVersion, saveLessonToFirestore, deleteLessonFromFirestore, saveOverrideToFirestore, deleteOverrideFromFirestore
 });
